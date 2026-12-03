@@ -94,9 +94,6 @@ service cloud.firestore {
     //     && uNew('paidCourses') == uOld('paidCourses').concat([e.cid]);
     function uOld(f) { return resource == null ? [] : resource.data.get(f, []); }
     function uNew(f) { return request.resource.data.get(f, []); }
-    // ROLE-UI: uiRole اختياري، ولو موجود لازم يكون واحدة من 3 قيم. (isSelf(uid) أصلاً بيحصر الكتابة على وثيقة المستخدم نفسه.)
-    // للتراجع: امسح الدالة دي + سطر '&& uiRoleOk()' في match /users.
-    function uiRoleOk() { return !('uiRole' in request.resource.data) || request.resource.data.uiRole in ['farmer', 'student', 'both']; }
     function uRdOk(uid) {
       let n = uNew('paidCourses');
       let c = n[n.size() - 1];
@@ -108,8 +105,7 @@ service cloud.firestore {
       allow read:  if true;
       allow create, update: if (isSelf(uid)
           && uNew('suspendedCourses') == uOld('suspendedCourses')
-          && (uNew('paidCourses') == uOld('paidCourses') || uRdOk(uid))
-          && uiRoleOk())   // ROLE-UI
+          && (uNew('paidCourses') == uOld('paidCourses') || uRdOk(uid)))
         || isAdmin();
       allow delete: if isSelf(uid) || isAdmin();
     }
@@ -321,7 +317,7 @@ service cloud.firestore {
     }
     function xpCourse(c) {
       return c in ['pest','mol-bio','food-quality','ag-english','food-safety','glp','land-reclamation','tissue-culture',
-                   'pesticide-tech','feed-mgmt','food-microbiology','plant-diseases','bioinformatics','landscape-design','hydroponics-professional','biofertilizers-professional'];
+                   'pesticide-tech','feed-mgmt','food-microbiology','plant-diseases','bioinformatics','landscape-design','hydroponics-professional','biofertilizers-professional','biochemistry-professional','general-genetics','entomology'];
     }
     function xpKeyOk(e) {
       return e.key.size() < 120 && (
@@ -333,7 +329,7 @@ service cloud.firestore {
         : e.type == 'mission_completed' ? e.m in ['m1','m2','m3'] && e.key == 'ms_' + string(xpDay()) + '_' + e.m
         : e.type == 'streak_bonus' ? e.key == 'st_' + string(e.n)
         : e.type == 'achievement_bonus' ? e.key == 'ach_' + e.aid
-        : e.type == 'reward_redemption' ? e.cid in ['mol-bio','food-safety','glp','tissue-culture','pesticide-tech','feed-mgmt','food-microbiology','plant-diseases','bioinformatics','landscape-design','hydroponics-professional','biofertilizers-professional'] && e.key == 'rd_' + e.cid
+        : e.type == 'reward_redemption' ? e.cid in ['mol-bio','food-safety','glp','tissue-culture','pesticide-tech','feed-mgmt','food-microbiology','plant-diseases','bioinformatics','landscape-design','hydroponics-professional','biofertilizers-professional','biochemistry-professional','general-genetics','entomology'] && e.key == 'rd_' + e.cid
         : e.type == 'daily_gift' ? e.key == 'dg_' + string(xpDay())
         : e.type == 'level_bonus' ? e.n is int && e.n >= 1 && e.n <= 6 && e.key == 'lv_' + string(e.n)
         : false);
@@ -359,34 +355,35 @@ service cloud.firestore {
       let a = request.resource.data;
       let e = getAfter(xpEv(a.last)).data;
       let d = xpDay();
-      let same = xpB('dn') == d;
-      let bx = same ? xpB('dx') : 0;
+      // XPCOST: the previous wallet is read once here (instead of ~25 helper calls) to stay well under the 1000-expression limit. Same values as before: missing doc/field => 0.
+      let o = resource == null ? {'_': 0} : resource.data;
+      let same = o.get('dn', 0) == d;
+      let bx = same ? o.get('dx', 0) : 0;
       let nom = xpNom(e);
-      let cap = e.type == 'mission_completed';
-      let amt = cap ? (bx + nom <= 50 ? nom : 50 - bx) : nom;
-      let cr = cap && bx < 10 && bx + amt >= 10;
+      let amt = e.type == 'mission_completed' ? (bx + nom <= 50 ? nom : 50 - bx) : nom;
+      let cr = e.type == 'mission_completed' && bx < 10 && bx + amt >= 10;
       return a.keys().hasOnly(['uid','nm','xp','spent','dn','dx','dl','dq','dz','lc','qc','zc','zs','cc','pc','st','sd','bs','ld','wk','wx','mo','mx','ac','sb','ml','last','vs','vb','vd','vg','rm','ru','lb'])
         && a.uid == uid && a.nm is string && a.nm.size() <= 20
         && !exists(xpEv(a.last)) && e.uid == uid && nom >= 0 && e.amt == amt && xpKeyOk(e) && xpCondOk(e, a)
-        && a.xp == xpB('xp') + e.amt
-        && a.dn == d && a.dx == bx + (cap ? amt : 0)
-        && a.dl == (same ? xpB('dl') : 0) + (e.type == 'lecture_completed' ? 1 : 0)
-        && a.dq == (same ? xpB('dq') : 0) + (e.type == 'question_correct' ? 1 : 0)
-        && a.dz == (same ? xpB('dz') : 0) + (e.type == 'quiz_completed' ? 1 : 0)
-        && a.lc == xpB('lc') + (e.type == 'lecture_completed' ? 1 : 0)
-        && a.qc == xpB('qc') + (e.type == 'question_correct' ? 1 : 0)
-        && a.zc == xpB('zc') + (e.type == 'quiz_completed' ? 1 : 0)
-        && a.zs == xpB('zs') + (e.type == 'quiz_completed' ? e.sc : 0)
-        && a.cc == xpB('cc') + (e.type == 'course_completed' ? 1 : 0)
-        && a.pc == xpB('pc') + (e.type == 'path_completed' ? 1 : 0)
-        && a.wk == math.floor((d + 3) / 7) && a.wx == (xpB('wk') == a.wk ? xpB('wx') : 0) + e.amt
-        && a.mo == xpMn() && a.mx == (xpB('mo') == a.mo ? xpB('mx') : 0) + e.amt
-        && a.sd == (cr ? d : xpB('sd'))
-        && a.st == (cr ? (xpB('sd') == d - 1 ? xpB('st') + 1 : 1) : xpB('st'))
-        && a.bs == (a.st > xpB('bs') ? a.st : xpB('bs'))
-        && a.ld == xpB('ld') + (cr ? 1 : 0)
-        && a.spent == xpB('spent') + (e.type == 'reward_redemption' ? 1000 : 0)
-        && a.get('lb', 0) == (e.type == 'level_bonus' ? e.n : xpB('lb'));
+        && a.xp == o.get('xp', 0) + e.amt
+        && a.dn == d && a.dx == bx + (e.type == 'mission_completed' ? amt : 0)
+        && a.dl == (same ? o.get('dl', 0) : 0) + (e.type == 'lecture_completed' ? 1 : 0)
+        && a.dq == (same ? o.get('dq', 0) : 0) + (e.type == 'question_correct' ? 1 : 0)
+        && a.dz == (same ? o.get('dz', 0) : 0) + (e.type == 'quiz_completed' ? 1 : 0)
+        && a.lc == o.get('lc', 0) + (e.type == 'lecture_completed' ? 1 : 0)
+        && a.qc == o.get('qc', 0) + (e.type == 'question_correct' ? 1 : 0)
+        && a.zc == o.get('zc', 0) + (e.type == 'quiz_completed' ? 1 : 0)
+        && a.zs == o.get('zs', 0) + (e.type == 'quiz_completed' ? e.sc : 0)
+        && a.cc == o.get('cc', 0) + (e.type == 'course_completed' ? 1 : 0)
+        && a.pc == o.get('pc', 0) + (e.type == 'path_completed' ? 1 : 0)
+        && a.wk == math.floor((d + 3) / 7) && a.wx == (o.get('wk', 0) == a.wk ? o.get('wx', 0) : 0) + e.amt
+        && a.mo == xpMn() && a.mx == (o.get('mo', 0) == a.mo ? o.get('mx', 0) : 0) + e.amt
+        && a.sd == (cr ? d : o.get('sd', 0))
+        && a.st == (cr ? (o.get('sd', 0) == d - 1 ? o.get('st', 0) + 1 : 1) : o.get('st', 0))
+        && a.bs == (a.st > o.get('bs', 0) ? a.st : o.get('bs', 0))
+        && a.ld == o.get('ld', 0) + (cr ? 1 : 0)
+        && a.spent == o.get('spent', 0) + (e.type == 'reward_redemption' ? 1000 : 0)
+        && a.get('lb', 0) == (e.type == 'level_bonus' ? e.n : o.get('lb', 0));
     }
     // Enthusiasm streak (separate doc so the wallet rule stays small): one daily_visit event + one xp_streak write per day.
     function xpStreakOk(uid) {
@@ -428,7 +425,7 @@ service cloud.firestore {
         && getAfter(xpEv(a.last)).data.uid == uid
         && getAfter(xpEv(a.last)).data.amt == 0
         && getAfter(xpEv(a.last)).data.key == 'rd_' + getAfter(xpEv(a.last)).data.cid
-        && getAfter(xpEv(a.last)).data.cid in ['mol-bio','food-safety','glp','tissue-culture','pesticide-tech','feed-mgmt','food-microbiology','plant-diseases','bioinformatics','landscape-design','hydroponics-professional','biofertilizers-professional'];
+        && getAfter(xpEv(a.last)).data.cid in ['mol-bio','food-safety','glp','tissue-culture','pesticide-tech','feed-mgmt','food-microbiology','plant-diseases','bioinformatics','landscape-design','hydroponics-professional','biofertilizers-professional','biochemistry-professional','general-genetics','entomology'];
     }
     // display-name sync: the owner may change only nm (leaderboard name) on an existing wallet doc
     function xpNameOk() {
@@ -642,6 +639,327 @@ service cloud.firestore {
           && request.resource.data.keys().hasOnly(['items', 'upd'])
           && (!('items' in request.resource.data) || (request.resource.data.items is map && request.resource.data.items.size() <= 30));
       allow delete: if isSelf(uid);
+    }
+
+    // ══════════════════════════════════════════════════════════════════════
+    // NABTEX ARENA (مسابقات متعددة اللاعبين) — كل المنطق الموثوق هنا. الجدول الزمني ثابت (يقرّره t0 بتاع السيرفر):
+    //   السؤال i بيفتح عند t0 + 5ث + i×26ث، وإجاباته بتتقبل 20ث بس، ومفتاحه (الإجابة الصحيحة + الشرح) مقفول لحد ما النافذة تتقفل.
+    //   مفيش مضيف بيتحكم في التقدّم: الكل بيمشي على نفس الجدول بتوقيت السيرفر. النقاط بتتحسب من إجابات اتسجّلت بتوقيت السيرفر
+    //   (مرة واحدة لكل سؤال) + المفاتيح، فمفيش رقم نقاط في أي مكان يقدر العميل يزوّره. للتراجع: امسح الكتلة دي كلها (arena_rooms).
+    // ══════════════════════════════════════════════════════════════════════
+    function arRoom(rid)    { return /databases/$(database)/documents/arena_rooms/$(rid); }
+    function arPl(rid, u)   { return /databases/$(database)/documents/arena_rooms/$(rid)/pl/$(u); }
+    function arQ(rid, i)    { return /databases/$(database)/documents/arena_rooms/$(rid)/q/$(i); }
+    function arK(rid, i)    { return /databases/$(database)/documents/arena_rooms/$(rid)/k/$(i); }
+    function arMember(rid)  { return isAuth() && exists(arPl(rid, request.auth.uid)); }
+    function arOpen(rid, i)  { return get(arRoom(rid)).data.t0 + duration.value(5 + i * 26, 's'); }
+    function arClose(rid, i) { return get(arRoom(rid)).data.t0 + duration.value(25 + i * 26, 's'); }
+    function arCanClean(rid) {
+      let r = get(arRoom(rid)).data;
+      return isAuth() && (request.time > r.exp || (r.host == request.auth.uid && (r.st == 'lobby' || request.time > r.t0 + duration.value(270, 's'))));
+    }
+    // إنشاء الغرفة (المضيف + لاعبه الأول في نفس الـ batch)
+    function arRoomCreate(rid) {
+      let n = request.resource.data;
+      return isAuth() && rid.matches('^[A-HJKMNP-Z2-9]{6}$')
+        && n.keys().hasOnly(['host', 'st', 'md', 'sp', 'mx', 'pc', 'na', 'nb', 'qr', 'exp', 'cr'])
+        && n.host == request.auth.uid && n.st == 'lobby' && n.md in ['s', 't']
+        && n.sp is string && n.sp.size() >= 2 && n.sp.size() <= 40
+        && n.mx is int && n.mx >= 2 && n.mx <= 6 && (n.md == 's' || n.mx % 2 == 0)
+        && n.pc == 1 && n.na == (n.md == 't' ? 1 : 0) && n.nb == 0 && n.qr == false
+        && n.cr == request.time && n.exp is timestamp && n.exp > request.time && n.exp <= request.time + duration.value(4, 'h')
+        && existsAfter(arPl(rid, request.auth.uid));
+    }
+    // بداية اللعبة: المضيف بس، الأسئلة جاهزة، 2+ لاعبين، وفي وضع الفرق: عدد زوجي وفريقين متساويين بالظبط
+    function arRoomStart() {
+      let o = resource.data; let n = request.resource.data;
+      return isAuth() && o.host == request.auth.uid && o.st == 'lobby' && request.time < o.exp
+        && n.diff(resource.data).affectedKeys().hasOnly(['st', 't0'])
+        && n.st == 'play' && n.t0 == request.time && o.qr == true && o.pc >= 2
+        && (o.md == 's' || (o.pc % 2 == 0 && o.na == o.nb));
+    }
+    // علامة «الأسئلة جاهزة» (بتتكتب في نفس commit إنشاء الأسئلة)
+    function arRoomReady(rid) {
+      let o = resource.data;
+      return isAuth() && o.host == request.auth.uid && o.st == 'lobby' && o.qr == false
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['qr']) && request.resource.data.qr == true
+        && existsAfter(arQ(rid, '0')) && existsAfter(arQ(rid, '9')) && existsAfter(arK(rid, '0')) && existsAfter(arK(rid, '9'));
+    }
+    // انضمام: الحد الأقصى للغرفة + توزيع الفريق الأصغر تلقائيًا (التوازن بيتفرض هنا)
+    function arRoomJoin(rid) {
+      let o = resource.data; let n = request.resource.data;
+      return isAuth() && o.st == 'lobby' && request.time < o.exp
+        && n.diff(resource.data).affectedKeys().hasOnly(['pc', 'na', 'nb'])
+        && n.pc == o.pc + 1 && n.pc <= o.mx
+        && !exists(arPl(rid, request.auth.uid)) && existsAfter(arPl(rid, request.auth.uid))
+        && (o.md == 's' ? (n.na == o.na && n.nb == o.nb)
+            : (o.na <= o.nb ? (n.na == o.na + 1 && n.nb == o.nb) : (n.nb == o.nb + 1 && n.na == o.na)));
+    }
+    // خروج من اللوبي
+    function arRoomLeave(rid) {
+      let o = resource.data; let n = request.resource.data;
+      let tm = get(arPl(rid, request.auth.uid)).data.tm;
+      return isAuth() && o.st == 'lobby' && exists(arPl(rid, request.auth.uid)) && !existsAfter(arPl(rid, request.auth.uid))
+        && n.diff(resource.data).affectedKeys().hasOnly(['pc', 'na', 'nb'])
+        && n.pc == o.pc - 1
+        && (o.md == 's' ? (n.na == o.na && n.nb == o.nb)
+            : (tm == 0 ? (n.na == o.na - 1 && n.nb == o.nb) : (n.nb == o.nb - 1 && n.na == o.na)));
+    }
+    // تبديل فريق (لاعب لنفسه، في اللوبي)
+    function arRoomSwitch(rid) {
+      let o = resource.data; let n = request.resource.data;
+      let tm = get(arPl(rid, request.auth.uid)).data.tm;
+      return isAuth() && o.st == 'lobby' && o.md == 't' && exists(arPl(rid, request.auth.uid))
+        && n.diff(resource.data).affectedKeys().hasOnly(['na', 'nb'])
+        && getAfter(arPl(rid, request.auth.uid)).data.tm == 1 - tm
+        && (tm == 0 ? (n.na == o.na - 1 && n.nb == o.nb + 1) : (n.na == o.na + 1 && n.nb == o.nb - 1));
+    }
+    // المضيف مش موجود: لاعب موجود ياخد الإدارة (المضيف خرج أو مختفي +75ث) أو المضيف بيسلّم للاعب
+    function arRoomHost(rid) {
+      let o = resource.data; let n = request.resource.data;
+      return isAuth() && o.st == 'lobby'
+        && n.diff(resource.data).affectedKeys().hasOnly(['host'])
+        && exists(arPl(rid, n.host))
+        && ((o.host == request.auth.uid)
+            || (n.host == request.auth.uid
+                && (!exists(arPl(rid, o.host)) || get(arPl(rid, o.host)).data.ls < request.time - duration.value(75, 's'))));
+    }
+    // لاعب: إنشاء (المضيف مع الغرفة، أو انضمام عادي)
+    function arPlCreate(rid, u) {
+      let n = request.resource.data;
+      return isSelf(u)
+        && n.keys().hasOnly(['n', 'ph', 'tm', 'ls', 'j'])
+        && n.n is string && n.n.size() >= 1 && n.n.size() <= 24
+        && n.ph is string && n.ph.size() <= 300
+        && n.tm in [0, 1] && n.ls == request.time && n.j == request.time
+        && ((!exists(arRoom(rid)) && existsAfter(arRoom(rid)) && getAfter(arRoom(rid)).data.host == u && n.tm == 0)
+            || (exists(arRoom(rid)) && get(arRoom(rid)).data.st == 'lobby' && !exists(arPl(rid, u))
+                && getAfter(arRoom(rid)).data.pc == get(arRoom(rid)).data.pc + 1
+                && n.tm == (get(arRoom(rid)).data.md == 's' ? 0 : (get(arRoom(rid)).data.na <= get(arRoom(rid)).data.nb ? 0 : 1))));
+    }
+    function arPlUpdate(rid, u) {
+      let n = request.resource.data;
+      return isSelf(u) && (
+        (n.diff(resource.data).affectedKeys().hasOnly(['ls']) && n.ls == request.time)
+        || (n.diff(resource.data).affectedKeys().hasOnly(['tm']) && get(arRoom(rid)).data.st == 'lobby' && get(arRoom(rid)).data.md == 't'
+            && n.tm == 1 - resource.data.tm
+            && getAfter(arRoom(rid)).data.na == get(arRoom(rid)).data.na + (n.tm == 0 ? 1 : -1)
+            && getAfter(arRoom(rid)).data.nb == get(arRoom(rid)).data.nb - (n.tm == 0 ? 1 : -1)));
+    }
+    function arPlDelete(rid, u) {
+      return isAuth() && (arCanClean(rid)   // الأول: عند حذف الغرفة نفسها في نفس الـ batch بيبقى getAfter(room) خطأ، فمش عايزينه يتقيّم قبل ده
+                          || (isSelf(u) && get(arRoom(rid)).data.st == 'lobby' && getAfter(arRoom(rid)).data.pc == get(arRoom(rid)).data.pc - 1));
+    }
+    // سؤال/مفتاح: بيتكتبوا مرة واحدة والغرفة لسه لوبي وقبل علامة qr (الخادم بيكتبهم بتوكن المضيف في commit واحد)
+    function arQkCreate(rid, i, k) {
+      let n = request.resource.data; let r = get(arRoom(rid)).data;
+      return isAuth() && i.matches('^[0-9]$') && r.host == request.auth.uid && r.st == 'lobby' && r.qr == false && request.time < r.exp
+        && (k == 'q'
+            ? (n.keys().hasOnly(['q', 'o', 'd']) && n.q is string && n.q.size() >= 6 && n.q.size() <= 320
+               && n.o is list && n.o.size() == 4 && n.o[0] is string && n.o[1] is string && n.o[2] is string && n.o[3] is string
+               && n.o[0].size() <= 160 && n.o[1].size() <= 160 && n.o[2].size() <= 160 && n.o[3].size() <= 160
+               && n.d in ['e', 'm', 'h'])
+            : (n.keys().hasOnly(['c', 'e']) && n.c is int && n.c >= 0 && n.c <= 3 && n.e is string && n.e.size() <= 420));
+    }
+    // إجابة: عضو، اللعبة شغالة، النافذة (20ث) مفتوحة بتوقيت السيرفر، مرة واحدة لكل سؤال (create-only)
+    function arAnsCreate(rid, aid) {
+      let n = request.resource.data;
+      return arMember(rid)
+        && n.keys().hasOnly(['u', 'i', 'c', 't'])
+        && n.u == request.auth.uid && n.i is int && n.i >= 0 && n.i <= 9
+        && aid == request.auth.uid + '_' + string(n.i)
+        && n.c is int && n.c >= 0 && n.c <= 3 && n.t == request.time
+        && get(arRoom(rid)).data.st == 'play'
+        && request.time >= arOpen(rid, n.i) && request.time < arClose(rid, n.i);
+    }
+
+    match /arena_rooms/{rid} {
+      allow get: if isAuth();
+      allow list: if (isAuth() && resource.data.host == request.auth.uid) || isAdmin();   // تنضيف غرف المضيف نفسه بس + الأدمن (عدّاد الغرف الشغّالة في admin.html)
+      allow create: if arRoomCreate(rid);
+      allow update: if arRoomStart() || arRoomReady(rid) || arRoomJoin(rid) || arRoomLeave(rid) || arRoomSwitch(rid) || arRoomHost(rid);
+      allow delete: if isAuth() && (resource.data.host == request.auth.uid || request.time > resource.data.exp);
+
+      match /pl/{u} {
+        allow get: if isAuth() && (request.auth.uid == u || arMember(rid));
+        allow list: if arMember(rid);
+        allow create: if arPlCreate(rid, u);
+        allow update: if arPlUpdate(rid, u);
+        allow delete: if arPlDelete(rid, u);
+      }
+      match /q/{i} {
+        allow get: if arMember(rid) && request.time >= arOpen(rid, int(i));
+        allow create: if arQkCreate(rid, i, 'q');
+        allow delete: if arCanClean(rid);
+      }
+      match /k/{i} {
+        allow get: if arMember(rid) && request.time >= arClose(rid, int(i));
+        allow create: if arQkCreate(rid, i, 'k');
+        allow delete: if arCanClean(rid);
+      }
+      match /ans/{aid} {
+        allow get: if arMember(rid) && (resource == null || resource.data.u == request.auth.uid || request.time >= arClose(rid, resource.data.i));   // resource == null: لاعب ما جاوبش → «مش موجود» بدل permission-denied
+        allow create: if arAnsCreate(rid, aid);
+        allow delete: if arCanClean(rid);
+      }
+    }
+
+    // ── ARENA PROFILE (بروفايل اللاعب + الألقاب + الإنجازات) — api/arena-profile.js ──────────────────────────
+    // arena_profiles/{uid}: الإحصائيات والإنجازات (m,w,ws,bs,c,pf,tw,dd,dc,ac,lt) بيكتبها الخادم بس (Admin SDK بيتخطّى القواعد)
+    // بعد ما يتحقق من نتيجة المباراة من pl/ans/k — مفيش أي مسار كتابة من العميل ليها. العميل يقدر يكتب حاجة واحدة بس: eq (اللقب المُجهّز)،
+    // وبشرط إن اللقب مفتوح فعلًا: إنجاز موجود في ac (اتكتب من الخادم) أو لقب مستوى lv0..lv6 مطابق لـ xp_wallet.xp (نفس عتبات NBXP.LV — XP الأكاديمية بتتقرا بس).
+    // arena_results/{rid_t0} (marker المباراة) متقفول بالكامل على العميل (بيتكتب من الخادم فقط، create-only) — بيمنع احتساب المباراة مرتين.
+    // الـ ids لازم تطابق ACH في api/arena-profile.js. للتراجع: امسح الكتلة دي.
+    function arLvXp(t) { return {'lv0': 0, 'lv1': 100, 'lv2': 300, 'lv3': 700, 'lv4': 1500, 'lv5': 3000, 'lv6': 5000}[t]; }
+    function arTitleOk(t, ac) {
+      return t is string && (t == ''
+        || (t in ['first_match','first_win','matches10','matches50','wins10','wins25','streak3','streak5','perfect','speed','team_win'] && t in ac)
+        || (t in ['lv0','lv1','lv2','lv3','lv4','lv5','lv6'] && (t == 'lv0'
+            || (exists(/databases/$(database)/documents/xp_wallet/$(request.auth.uid))
+                && get(/databases/$(database)/documents/xp_wallet/$(request.auth.uid)).data.get('xp', 0) >= arLvXp(t)))));
+    }
+    match /arena_profiles/{uid} {
+      allow get: if isAuth();
+      allow create: if isSelf(uid) && request.resource.data.keys().hasOnly(['eq']) && arTitleOk(request.resource.data.eq, []);
+      allow update: if isSelf(uid) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['eq'])
+          && arTitleOk(request.resource.data.eq, resource.data.get('ac', []));
+      allow delete: if false;
+    }
+    match /arena_results/{mid} {
+      allow read, write: if false;
+    }
+    // arena_stats/{YYYY-MM}: عدّاد الغرف اللي اتلعبت لكل يوم (حقل pDD) — بيكتبه الخادم بس (Admin SDK) من api/arena-profile.js، والأدمن بس يقراه (admin.html). للتراجع: امسح الكتلة دي.
+    match /arena_stats/{m} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+
+    // ── ARENA REMATCH (إعادة المباراة) — arena.js ─────────────────────────────────────────────────────────────
+    // arena_rematch/{rid}: دعوة إعادة لمباراة خلصت (rid = كود الغرفة القديمة، فدعوة واحدة بس لكل مباراة). بتتكتب مرة واحدة من لاعب كان في المباراة (by) وبتحمل نسخة من إعدادات الغرفة (md/sp/mx)
+    //   pl = أسماء اللاعبين السابقين (ثابتة) · rs = ردود اللاعبين {uid: 'y'|'n'} (اللي مالوش رد = في الانتظار) · ny = عدد اللي وافقوا · nr = كود الغرفة الجديدة ('' لحد ما تتعمل).
+    //   كل لاعب بيكتب رده هو بس (ومش قادر يكتب رد حد تاني)، والمُنشئ مقبوله تلقائيًا. الغرفة الجديدة بتتعمل في نفس الـ batch اللي بيكتب nr (مرة واحدة بس، ولما 2+ يكونوا وافقوا):
+    //   لو طلبين اتبعتوا مع بعض، التاني بيترفض كله (الغرفة معاه كمان) فمفيش غرفتين. الغرفة نفسها بتعدّي على قواعد arena_rooms زي أي غرفة — ما فيش تغيير فيها. مفيش أي لمس لـ arena_profiles/arena_results (المكافآت من الخادم بس).
+    // للتراجع: امسح الكتلة دي + كتلة arena في arena.js (ARENA-REMATCH).
+    function arRmCreate(rid) {
+      let n = request.resource.data; let r = get(arRoom(rid)).data;
+      return isAuth() && rid.matches('^[A-HJKMNP-Z2-9]{6}$') && arMember(rid)
+        && n.keys().hasOnly(['by', 't0', 'md', 'sp', 'mx', 'pl', 'rs', 'ny', 'nr', 'exp', 'cr'])
+        && n.by == request.auth.uid
+        && r.st == 'play' && request.time >= arClose(rid, 9)
+        && n.t0 == r.t0 && n.md == r.md && n.sp == r.sp && n.mx == r.mx
+        && n.ny == 1 && n.nr == ''
+        && n.rs is map && n.rs.size() == 1 && n.rs[request.auth.uid] == 'y'
+        && n.pl is map && n.pl.size() >= 2 && n.pl.size() <= 6 && n.pl.size() <= r.mx && request.auth.uid in n.pl
+        && n.cr == request.time && n.exp is timestamp && n.exp > request.time && n.exp <= request.time + duration.value(5, 'm');
+    }
+    // رد لاعب مدعو (قبول/رفض) على نفسه بس. الرفض ممكن يتحوّل لقبول لحد ما الغرفة تتعمل؛ القبول نهائي (عدّاد ny بيزيد بس).
+    function arRmRespond() {
+      let o = resource.data; let n = request.resource.data; let u = request.auth.uid;
+      return isAuth() && o.nr == '' && request.time < o.exp && u in o.pl && u != o.by
+        && n.diff(o).affectedKeys().hasOnly(['rs', 'ny'])
+        && n.rs.diff(o.rs).affectedKeys().hasOnly([u])
+        && ((u in o.rs) ? (o.rs[u] == 'n' && n.rs[u] == 'y') : (n.rs[u] in ['y', 'n']))
+        && n.ny == o.ny + (n.rs[u] == 'y' ? 1 : 0);
+    }
+    // إنشاء الغرفة الجديدة: المُنشئ بس، مرة واحدة، 2+ موافقين، والغرفة (بنفس الإعدادات ومضيفها هو) بتتكتب في نفس الـ batch
+    function arRmRoom() {
+      let o = resource.data; let n = request.resource.data; let nr = request.resource.data.nr;
+      return isAuth() && o.by == request.auth.uid && o.nr == '' && o.ny >= 2 && request.time < o.exp + duration.value(15, 's')
+        && n.diff(o).affectedKeys().hasOnly(['nr'])
+        && nr is string && nr.matches('^[A-HJKMNP-Z2-9]{6}$')
+        && !exists(arRoom(nr)) && existsAfter(arRoom(nr))
+        && getAfter(arRoom(nr)).data.host == request.auth.uid && getAfter(arRoom(nr)).data.md == o.md && getAfter(arRoom(nr)).data.mx == o.mx;
+    }
+    match /arena_rematch/{rid} {
+      allow get: if isAuth() && (resource == null || request.auth.uid in resource.data.pl);   // resource == null: لسه ما اتعملتش → «مش موجودة» بدل permission-denied
+      allow list: if isAuth() && resource.data.by == request.auth.uid;                        // تنضيف دعوات المُنشئ نفسه بس
+      allow create: if arRmCreate(rid);
+      allow update: if arRmRespond() || arRmRoom();
+      allow delete: if isAuth() && (resource.data.by == request.auth.uid || (request.time > resource.data.exp && request.auth.uid in resource.data.pl));
+    }
+
+    // ── LECTURE RATINGS · تقييم المحاضرات ───────────────────────────────────
+    //   courses/{c}/lectures/{l}/reviews/{uid}  review واحد لكل طالب (doc id = uid): rating 1-5, comment, name, createdAt, updatedAt
+    //   courses/{c}/lectures/{l}                إحصائيات المحاضرة: rc (العدد) rs (مجموع النجوم) d1..d5 (توزيع النجوم)
+    //   courses/{c}                             إحصائيات الكورس (نفس الحقول = مجموع محاضراته)
+    // الإحصائيات بتتكتب فقط في نفس الـ transaction بتاع تغيير الـ review، والقواعد بتفرض إن كل رقم = القديم + الـ delta
+    // الحقيقي للـ review ده بالظبط (ratingDelta). مفيش عميل يقدر يكتب رقم إحصائي لوحده.
+    // lt == request.time بيربط كتابة الإحصائيات بنفس الـ commit؛ lu = صاحب الـ review؛ ll = المحاضرة.
+    function rvFree(c) { return c in ['pest', 'food-quality', 'ag-english', 'land-reclamation']; }
+    function rvPaid(c) {
+      let u = get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+      return c in u.get('paidCourses', []) && !(c in u.get('suspendedCourses', []));
+    }
+    function rvEnrolled(c) { return rvFree(c) || rvPaid(c); }
+    function rvPath(c, l, u) { return /databases/$(database)/documents/courses/$(c)/lectures/$(l)/reviews/$(u); }
+    function rvOld(c, l, u) { return exists(rvPath(c, l, u)) ? get(rvPath(c, l, u)).data.rating : 0; }
+    function rvNew(c, l, u) { return existsAfter(rvPath(c, l, u)) ? getAfter(rvPath(c, l, u)).data.rating : 0; }
+    function rvB(f) { return resource == null ? 0 : resource.data.get(f, 0); }
+    function rvIs(x, i) { return x == i ? 1 : 0; }
+    function rvStatsOk(c, l) {
+      let d = request.resource.data;
+      let b = rvOld(c, l, d.lu);
+      let a = rvNew(c, l, d.lu);
+      return d.keys().hasOnly(['rc', 'rs', 'd1', 'd2', 'd3', 'd4', 'd5', 'lu', 'll', 'lt'])
+          && d.keys().hasAll(['rc', 'rs', 'd1', 'd2', 'd3', 'd4', 'd5', 'lu', 'll', 'lt'])
+          && d.lu is string && d.ll is string
+          && d.lt == request.time
+          && (d.lu == request.auth.uid || isAdmin())
+          && d.rc == rvB('rc') + (a > 0 ? 1 : 0) - (b > 0 ? 1 : 0)
+          && d.rs == rvB('rs') + a - b
+          && d.d1 == rvB('d1') + rvIs(a, 1) - rvIs(b, 1)
+          && d.d2 == rvB('d2') + rvIs(a, 2) - rvIs(b, 2)
+          && d.d3 == rvB('d3') + rvIs(a, 3) - rvIs(b, 3)
+          && d.d4 == rvB('d4') + rvIs(a, 4) - rvIs(b, 4)
+          && d.d5 == rvB('d5') + rvIs(a, 5) - rvIs(b, 5);
+    }
+    function rvReviewOk() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['rating', 'comment', 'name', 'createdAt', 'updatedAt'])
+          && d.keys().hasAll(['rating', 'comment', 'name', 'createdAt', 'updatedAt'])
+          && d.rating is int && d.rating >= 1 && d.rating <= 5
+          && d.comment is string && d.comment.size() <= 600
+          && d.name is string && d.name.size() <= 40;
+    }
+    // الأدمن يقدر يمسح نص تعليق بس (النجوم والباقي زي ما هما → مفيش أثر على الإحصائيات)
+    function rvModOk() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['rating', 'comment', 'name', 'createdAt', 'updatedAt'])
+          && d.comment == '' && d.rating == resource.data.rating && d.name == resource.data.name
+          && d.createdAt == resource.data.createdAt && d.updatedAt == resource.data.updatedAt;
+    }
+    // إحصائيات المحاضرة + الكورس لازم تتكتب في نفس الـ commit دايماً (بنفس lu/ll) مع أي تغيير في الـ review
+    function rvSynced(c, l, u) {
+      let ls = getAfter(/databases/$(database)/documents/courses/$(c)/lectures/$(l)).data;
+      let cs = getAfter(/databases/$(database)/documents/courses/$(c)).data;
+      return ls.lt == request.time && ls.lu == u
+          && cs.lt == request.time && cs.lu == u && cs.ll == l;
+    }
+
+    match /courses/{cid} {
+      allow read: if true;
+      allow create, update: if rvStatsOk(cid, request.resource.data.ll);
+      allow delete: if false;
+
+      match /lectures/{lid} {
+        allow read: if true;
+        allow create, update: if request.resource.data.ll == lid && rvStatsOk(cid, lid);
+        allow delete: if false;
+
+        match /reviews/{uid} {
+          allow read: if true;
+          allow create: if isSelf(uid) && rvEnrolled(cid) && rvReviewOk()
+                        && request.resource.data.createdAt == request.time
+                        && request.resource.data.updatedAt == request.time
+                        && rvSynced(cid, lid, uid);
+          allow update: if (isSelf(uid) && rvEnrolled(cid) && rvReviewOk()
+                            && request.resource.data.createdAt == resource.data.createdAt
+                            && request.resource.data.updatedAt == request.time
+                            && rvSynced(cid, lid, uid))
+                        || (isAdmin() && rvModOk());
+          allow delete: if (isSelf(uid) || isAdmin()) && rvSynced(cid, lid, uid);
+        }
+      }
     }
 
     match /{document=**} {

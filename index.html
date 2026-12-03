@@ -112,7 +112,7 @@
      downloading it in parallel while parsing <head>, instead of only discovering
      it once the parser reaches the <script src="academy-data.js"> tag mid-document.
      Does not change execution order/timing — same script tag, same position. -->
-<link rel="preload" as="script" href="academy-data.js?v=9">
+<link rel="preload" as="script" href="academy-data.js?v=10">
 
 <!-- Firebase SDKs moved to body — see just before Firebase initialization -->
 
@@ -6622,6 +6622,7 @@ body.modal-open { overflow: hidden; }
 .acad-card-top.bf{background:#062018 url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=1200&q=72') center/cover no-repeat}
 .acad-card-top.bc{background:#062730 url('https://images.unsplash.com/photo-1628595351029-c2bf17511435?auto=format&fit=crop&w=1200&q=72') center/cover no-repeat}
 .acad-card-top.gg{background:#0b1f3a url('https://images.unsplash.com/photo-1614935151651-0bea6508db6b?auto=format&fit=crop&w=1200&q=72') center/cover no-repeat}
+.acad-card-top.ent{background:#12200a url('https://images.unsplash.com/photo-1604839918397-846f50e754d1?auto=format&fit=crop&w=1200&q=72') center/cover no-repeat}
 .acad-share-btn{position:absolute;top:14px;left:14px;z-index:2;width:38px;height:38px;border-radius:50%;background:rgba(10,30,20,.4);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.28);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s,transform .15s;padding:0;appearance:none;-webkit-appearance:none;font:inherit;outline:none}
 .acad-share-btn:hover{background:rgba(10,30,20,.6);transform:translateY(-1px)}
 .acad-share-btn:active{transform:scale(.94)}
@@ -9021,6 +9022,13 @@ body.modal-open { overflow: hidden; }
   background-size:100% 100%, cover !important;
   background-position:center, center !important;
 }
+.acad-hero--entomology{
+  background-image:
+    linear-gradient(165deg,rgba(18,32,10,.90) 0%,rgba(18,32,10,.72) 35%,rgba(18,32,10,.62) 62%,rgba(18,32,10,.88) 100%),
+    url("https://images.unsplash.com/photo-1604839918397-846f50e754d1?auto=format&fit=crop&w=1400&q=75") !important;
+  background-size:100% 100%, cover !important;
+  background-position:center, center !important;
+}
 
 /* ── Per-Learning-Path hero backgrounds (distinct photos from the
    course heroes, matched to each path's own theme — kept in sync with
@@ -9813,7 +9821,118 @@ body.modal-open { overflow: hidden; }
 
 </div>
 
-<script src="academy-data.js?v=9"></script>
+<style id="acrv-css">
+/* ═══ LECTURE RATINGS · تقييم المحاضرات — كل الكلاسات scoped بـ .acrv* ═══ */
+.acrv{--acrv-off:#e7e2d6;--acrv-ink:#8a5a0c;margin:28px 0 6px;padding:22px 18px 20px;background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--s2);color:var(--ink);font-family:var(--f-ui)}
+[data-dark] .acrv{--acrv-off:#2c3a2f;--acrv-ink:#e5a343}
+.acrv *{box-sizing:border-box}
+.acrv-hd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:16px}
+.acrv-ttl{font-size:17px;font-weight:800;color:var(--ink)}
+.acrv-sub{font-size:12px;font-weight:600;color:var(--muted)}
+/* نجوم القراءة (تعبئة جزئية بالمتوسط الفعلي) */
+.acrv-i{width:var(--sz,16px);height:var(--sz,16px);flex:none;display:block}
+.acrv-i path{fill:var(--acrv-off,#e7e2d6);stroke:var(--acrv-off,#e7e2d6);stroke-width:1.2;stroke-linejoin:round;transition:fill .2s,stroke .2s}
+.acrv-ro{position:relative;display:inline-flex;vertical-align:middle;--sz:16px}
+.acrv-ro.lg{--sz:22px}.acrv-ro.sm{--sz:14px}
+.acrv-row{display:flex;gap:2px;width:max-content}
+.acrv-ro-f{position:absolute;top:0;bottom:0;inset-inline-start:0;overflow:hidden}
+.acrv-ro-f .acrv-i path{fill:url(#acrv-g);stroke:#c9871a;stroke-width:.9}
+/* الملخص */
+.acrv-sum{display:grid;grid-template-columns:1fr;gap:18px;align-items:center}
+.acrv-big{text-align:center}
+.acrv-avg{font-size:50px;line-height:1;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.acrv-avg.sm{font-size:34px}
+.acrv-big .acrv-ro{margin:10px 0 6px}
+.acrv-cnt{font-size:12.5px;font-weight:700;color:var(--muted)}
+.acrv-dist{display:grid;gap:7px}
+.acrv-dr{display:grid;grid-template-columns:34px 1fr 34px;align-items:center;gap:9px;font-size:12px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.acrv-dn{display:inline-flex;align-items:center;gap:3px}
+.acrv-dn .acrv-i{--sz:12px}.acrv-dn .acrv-i path{fill:#d4921c;stroke:#d4921c}
+.acrv-dc{text-align:end}
+.acrv-bar{display:block;height:8px;border-radius:99px;background:var(--acrv-off);overflow:hidden}
+.acrv-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#d4921c,#f4c258);transition:width .9s var(--ease-out)}
+.acrv-pn{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.acrv-chip{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:99px;font-size:12.5px;font-weight:800;border:1px solid transparent}
+.acrv-chip em{font-style:normal;font-weight:600;opacity:.8;font-size:11.5px}
+.acrv-chip.pos{background:var(--gold-pale);color:var(--acrv-ink);border-color:rgba(201,135,26,.28)}
+.acrv-chip.neg{background:#fbf1ef;color:#a4402f;border-color:rgba(192,57,43,.16)}
+[data-dark] .acrv-chip.neg{background:rgba(192,57,43,.14);color:#e58a7c}
+[data-dark] .acrv-chip.pos{background:rgba(201,135,26,.14)}
+.acrv-empty{display:grid;justify-items:center;gap:6px;padding:6px 0 4px;text-align:center}
+.acrv-empty .acrv-ro{--sz:26px;opacity:.7}
+.acrv-empty-t{font-size:15px;font-weight:800}
+.acrv-empty-s{font-size:12.5px;font-weight:600;color:var(--muted)}
+/* نموذج التقييم */
+.acrv-form{margin-top:20px;padding-top:18px;border-top:1px dashed var(--line2)}
+.acrv-ft{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14.5px;font-weight:800}
+.acrv-opt{font-size:11.5px;font-weight:700;color:var(--muted);background:var(--bg2);padding:3px 10px;border-radius:99px}
+.acrv-pick{display:flex;gap:4px;justify-content:center;margin:12px 0 4px}
+.acrv-s{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:transparent;transition:transform .2s var(--ease-spring),background .2s;touch-action:manipulation}
+.acrv-s .acrv-i{--sz:34px}
+.acrv-s.on .acrv-i path,.acrv-s.pv .acrv-i path{fill:url(#acrv-g);stroke:#c9871a;stroke-width:.9}
+.acrv-s.on{background:rgba(201,135,26,.07)}
+.acrv-s:active{transform:scale(.88)}
+.acrv-s:focus-visible{outline:2px solid #c9871a;outline-offset:2px}
+@media(hover:hover){.acrv-s:hover{transform:translateY(-2px)}}
+.acrv-s.pop .acrv-i{animation:acrvPop .55s var(--ease-spring)}
+@keyframes acrvPop{0%{transform:scale(.6) rotate(-14deg)}55%{transform:scale(1.28) rotate(7deg)}100%{transform:scale(1) rotate(0)}}
+.acrv-hint{min-height:20px;text-align:center;font-size:13px;font-weight:700;color:var(--acrv-ink);margin-bottom:10px}
+.acrv-ta{display:block;width:100%;min-height:88px;resize:vertical;padding:12px 14px;border:1.5px solid var(--line2);border-radius:16px;background:var(--bg);color:var(--ink);font:500 16px/1.7 var(--f-ui);transition:border-color .2s,box-shadow .2s}
+.acrv-ta::placeholder{color:var(--muted);opacity:.8}
+.acrv-ta:focus{border-color:#d4921c;box-shadow:0 0 0 3px rgba(212,146,28,.16)}
+.acrv-row2{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;flex-wrap:wrap}
+.acrv-cc{font-size:11.5px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.acrv-acts{display:flex;align-items:center;gap:10px;margin-inline-start:auto}
+.acrv .acrv-send{min-height:46px;padding:11px 26px;justify-content:center;position:relative}
+.acrv .acrv-send[disabled]{opacity:.42;cursor:not-allowed;box-shadow:none}
+.acrv .acrv-send.is-busy{color:transparent}
+.acrv .acrv-send.is-busy::after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;animation:acrvSpin .7s linear infinite}
+@keyframes acrvSpin{to{transform:rotate(360deg)}}
+.acrv-del{font-size:12.5px;font-weight:700;color:var(--muted);padding:10px 6px;text-decoration:underline;text-underline-offset:3px}
+.acrv-del.ask{color:#b4432f;text-decoration:none;font-weight:800}
+.acrv-msg{min-height:18px;margin-top:10px;font-size:12.5px;font-weight:700;color:var(--muted);text-align:center}
+.acrv-msg.ok{color:var(--brand)}.acrv-msg.err{color:#b4432f}
+.acrv-note{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:18px;padding:14px 16px;border-radius:18px;background:var(--bg2);border:1px solid var(--line)}
+.acrv-note b{display:block;font-size:13.5px;font-weight:800}
+.acrv-note span{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-top:2px}
+/* آراء الطلاب */
+.acrv-lst{margin-top:18px}
+.acrv-link{display:block;margin:0 auto;padding:10px 18px;font-size:13px;font-weight:800;color:var(--acrv-ink);border-radius:99px;background:var(--gold-pale);border:1px solid rgba(201,135,26,.25)}
+[data-dark] .acrv-link{background:rgba(201,135,26,.12)}
+#acrv-cards{display:grid;gap:10px;margin-top:12px}
+.acrv-card{display:flex;gap:12px;padding:14px;border:1px solid var(--line);border-radius:18px;background:var(--bg);animation:acrvIn .35s var(--ease-out) both}
+@keyframes acrvIn{from{opacity:0;transform:translateY(6px)}}
+.acrv-av{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;color:var(--acrv-ink);background:var(--gold-pale);border:1px solid rgba(201,135,26,.3)}
+.acrv-cb{min-width:0;flex:1}
+.acrv-ch{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.acrv-ch b{font-size:13.5px;font-weight:800}
+.acrv-me{font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:99px;background:var(--brand-mist);color:var(--brand)}
+.acrv-cd{font-size:11.5px;font-weight:600;color:var(--muted);margin-inline-start:auto}
+.acrv-ct{margin-top:7px;font-size:13.5px;line-height:1.8;color:var(--ink2);overflow-wrap:anywhere;white-space:pre-wrap}
+/* skeleton */
+.acrv-sk i{display:block;height:13px;border-radius:8px;margin:11px 0;background:linear-gradient(90deg,var(--line) 25%,var(--bg3) 50%,var(--line) 75%);background-size:200% 100%;animation:acrvSh 1.3s linear infinite}
+@keyframes acrvSh{to{background-position:-200% 0}}
+/* مؤشر رضا الطلاب على مستوى الكورس */
+#acrv-sat:not(:empty){margin-top:20px}
+.acrv-sat{display:flex;align-items:center;gap:18px;padding:16px 18px;background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--s2);font-family:var(--f-ui)}
+.acrv-sat-l{display:grid;justify-items:center;gap:6px;flex:none}
+.acrv-sat-r{min-width:0;flex:1}
+.acrv-sat-t{font-size:14px;font-weight:800}
+.acrv-sat-s{font-size:12px;font-weight:600;color:var(--muted);margin:3px 0 10px}
+.acrv-seg{display:flex;height:7px;border-radius:99px;overflow:hidden;gap:2px;background:var(--acrv-off,#e7e2d6)}
+.acrv-seg i{display:block;min-width:4px}
+.acrv-seg .s5{background:#d4921c}.acrv-seg .s4{background:#e6b04a}.acrv-seg .s3{background:#efd08e}.acrv-seg .s2{background:#e6b8ac}.acrv-seg .s1{background:#d58a7a}
+.acrv-cchip{color:#8a5a0c!important;background:var(--gold-pale)!important}
+.acrv-cchip .acrv-i{--sz:13px;width:13px;height:13px}.acrv-cchip .acrv-i path{fill:#d4921c;stroke:#d4921c}
+.acrv-cchip em,.acrv-mini em{font-style:normal;font-weight:600;opacity:.75}
+.acrv-mini{display:inline-flex;align-items:center;gap:3px;color:#8a5a0c;font-weight:800}
+.acrv-mini .acrv-i{--sz:12px}.acrv-mini .acrv-i path{fill:#d4921c;stroke:#d4921c}
+[data-dark] .acrv-cchip,[data-dark] .acrv-mini{color:#e5a343!important}
+@media(min-width:560px){.acrv{padding:26px 28px 24px}.acrv-sum{grid-template-columns:170px 1fr;gap:30px}}
+@media(max-width:380px){.acrv-s{width:44px;height:44px}.acrv-s .acrv-i{--sz:30px}.acrv-avg{font-size:44px}.acrv-sat{gap:12px;padding:14px}}
+@media(prefers-reduced-motion:reduce){.acrv *,.acrv-card{animation:none!important;transition:none!important}}
+</style>
+<script src="academy-data.js?v=10"></script>
 
 
 <div id="tw"></div>
@@ -10344,6 +10463,7 @@ const App = {
     if(cid==='biofertilizers-professional') return (typeof acBfStatus==='function') ? acBfStatus() : 'none';
     if(cid==='biochemistry-professional') return (typeof acBcStatus==='function') ? acBcStatus() : 'none';
     if(cid==='general-genetics') return (typeof acGgStatus==='function') ? acGgStatus() : 'none';
+    if(cid==='entomology') return (typeof acEntStatus==='function') ? acEntStatus() : 'none';
     return 'none';
   },
 
@@ -10368,6 +10488,7 @@ const App = {
     if(typeof BF_COURSE!=='undefined') reg.push({cid:'biofertilizers-professional', course:BF_COURSE, icon:'🦠', grad:'linear-gradient(135deg,#059669,#062018)', paid:true, price:200, oldPrice:400, img:'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=900&q=70'});
     if(typeof BC_COURSE!=='undefined') reg.push({cid:'biochemistry-professional', course:BC_COURSE, icon:'🧪', grad:'linear-gradient(135deg,#0891b2,#062730)', paid:true, price:150, oldPrice:300, img:'https://images.unsplash.com/photo-1628595351029-c2bf17511435?auto=format&fit=crop&w=900&q=70'});
     if(typeof GG_COURSE!=='undefined') reg.push({cid:'general-genetics', course:GG_COURSE, icon:'🧬', grad:'linear-gradient(135deg,#7c3aed,#0b1f3a)', paid:true, price:200, oldPrice:500, img:'https://images.unsplash.com/photo-1614935151651-0bea6508db6b?auto=format&fit=crop&w=900&q=70'});
+    if(typeof ENT_COURSE!=='undefined') reg.push({cid:'entomology', course:ENT_COURSE, icon:'🐞', grad:'linear-gradient(135deg,#4d7c0f,#12200a)', paid:true, price:200, oldPrice:500, img:'https://images.unsplash.com/photo-1604839918397-846f50e754d1?auto=format&fit=crop&w=900&q=70'});
     /* أسعار معدّلة من لوحة الإدارة (إن وُجدت) تحلّ محلّ الأرقام الافتراضية أعلاه */
     if(typeof window.acGetCoursePrice==='function'){
       reg.forEach(function(r){
@@ -11794,7 +11915,24 @@ document.addEventListener('DOMContentLoaded',()=>App.init());
   // ── رابط صفحة الدفع: #pg:academy:pay:COURSE_ID ──
   // مسجّل دخول → نافذة الدفع (أو الكورس لو مشترك بالفعل). زائر → نحفظ النية ونفتح تسجيل الدخول،
   // وبعد الدخول بيكمّل مباشرة على نافذة الدفع (نفس آلية زر «اشترك» في صفحة الدورة).
+  // PATH-PAY: #pg:academy:pay:path-<pathId> ← رابط صفحة دفع «المسار كامل». الأسعار بتوصل من course_config بعد لحظات فبنستنى لحد 6 ثواني.
+  function _openPathPayLink(pid){
+    var n = 0, iv = setInterval(function(){
+      var pr = (typeof window.acGetPathPrice === 'function') ? window.acGetPathPrice(pid) : null;
+      if(!pr && ++n < 30) return;
+      clearInterval(iv);
+      if(!pr){ if(typeof NAcademy !== 'undefined' && NAcademy.openPath) NAcademy.openPath(pid); return; }   // مفيش سعر للمسار → افتح المسار عادي
+      var done = false;
+      function fire(u){
+        if(done) return; done = true;
+        if(u || (typeof currentUser !== 'undefined' && currentUser)){ if(NAcademy.payPath) NAcademy.payPath(pid); }
+        else { if(typeof showToast === 'function') showToast('سجّل الدخول أولاً للاشتراك في المسار', 'inf'); if(typeof openAuth === 'function') openAuth('login'); }
+      }
+      try{ var un = auth.onAuthStateChanged(function(u){ try{ un(); }catch(e){} fire(u); }); }catch(e){ fire(null); }
+    }, 200);
+  }
   function _openPayLink(cid){
+    if(/^path-/.test(cid)){ _openPathPayLink(cid.slice(5)); return; }
     var pr = (typeof window.acGetCoursePrice === 'function') ? window.acGetCoursePrice(cid) : null;
     if(!pr || !(pr.price > 0)){   // مش كورس مدفوع معروف → افتحه كرابط دورة عادي
       if(typeof NAcademy !== 'undefined' && NAcademy.openCourse) NAcademy.openCourse(cid);
@@ -24799,6 +24937,129 @@ document.addEventListener('DOMContentLoaded', function() {
 </div>
 
 
+<div class="vcash-overlay" id="vcash17-overlay" onclick="if(event.target===this)acCloseEntPayModal()">
+  <div class="vcash-box">
+    <div class="vcash-head">
+      <button class="vcash-close-btn" onclick="acCloseEntPayModal()" aria-label="إغلاق"><svg class="nb-i" aria-hidden="true" focusable="false"><use href="#nb-i-x"/></svg></button>
+      <div class="vcash-head-logo">🐞</div>
+      <div class="vcash-head-title">أساسيات علم الحشرات</div>
+      <div class="vcash-head-sub">دورة شاملة في أساسيات علم الحشرات — اشترك الآن وابدأ التعلم فوراً</div>
+    </div>
+    <div class="vcash-body">
+      <!-- ── خطوة الدفع ── -->
+      <!-- ── خطوة اختيار وسيلة الدفع ── -->
+      <div class="vcash-steps on" id="vcash17-step-method">
+        <div class="vcash-info-card">
+          <div class="vcash-info-row">
+            <span class="vcash-info-lbl">السعر بعد خصم 60%</span>
+            <div><s style="font-size:12px;opacity:.65;margin-left:6px">500 جنيه</s><span class="vcash-info-val" id="vcash17-method-price-display">200 جنيه</span></div>
+          </div>
+        </div>
+        <div class="vcash-trust-line"><svg class="nb-i" aria-hidden="true" focusable="false"><use href="#nb-i-lock"/></svg> دفع آمن — تفعيل خلال لحظات</div>
+        <div class="vcash-method-card vodafone" onclick="acVcashSetStep('vcash17','pay')" role="button" tabindex="0">
+          <div class="vcash-method-ico" style="background:#fff"><img decoding="async" src="data:image/png;base64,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" width="26" height="32" alt="فودافون كاش" style="display:block"></div>
+          <div class="vcash-method-txt">
+            <div class="vcash-method-name">فودافون كاش</div>
+            <div class="vcash-method-sub">حوّل من محفظتك مباشرة</div>
+          </div>
+          <div class="vcash-method-arrow">‹</div>
+        </div>
+        <div class="vcash-method-card instapay" onclick="acVcashSetStep('vcash17','instapay')" role="button" tabindex="0">
+          <div class="vcash-method-ico" style="background:#fff"><img decoding="async" src="data:image/png;base64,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" width="34" height="14.5" alt="InstaPay" style="display:block"></div>
+          <div class="vcash-method-txt">
+            <div class="vcash-method-name">InstaPay</div>
+            <div class="vcash-method-sub">تحويل فوري من أي بنك</div>
+          </div>
+          <div class="vcash-method-arrow">‹</div>
+        </div>
+      </div>
+      <!-- ── خطوة الدفع (فودافون كاش) ── -->
+      <div class="vcash-steps" id="vcash17-step-pay">
+        <button class="vcash-back-link" onclick="acVcashSetStep('vcash17','method')">→ رجوع لاختيار وسيلة الدفع</button>
+        <div class="vcash-info-card">
+          <div class="vcash-info-row">
+            <span class="vcash-info-lbl">السعر بعد خصم 60%</span>
+            <div><s style="font-size:12px;opacity:.65;margin-left:6px">500 جنيه</s><span class="vcash-info-val" id="vcash17-price-display">200 جنيه</span></div>
+          </div>
+          <div class="vcash-info-divider"></div>
+          <div class="vcash-num-wrap">
+            <div class="vcash-num-lbl">أرسل على محفظة فودافون كاش</div>
+            <div class="vcash-num" id="vcash17-number">01095282573</div>
+            <button class="vcash-copy-btn" onclick="acCopyVcash17Num()"><svg class="nb-i" aria-hidden="true" focusable="false"><use href="#nb-i-copy"/></svg> نسخ الرقم</button>
+          </div>
+        </div>
+        <div class="vcash-steps-list">
+          <div class="vcash-step-item">
+            <div class="vcash-step-num">1</div>
+            <div class="vcash-step-txt"><strong>افتح تطبيق فودافون كاش</strong>اختار «تحويل لمحفظة» وأدخل الرقم أعلاه</div>
+          </div>
+          <div class="vcash-step-item">
+            <div class="vcash-step-num">2</div>
+            <div class="vcash-step-txt"><strong>أرسل المبلغ من رقم هاتفك</strong>تأكد من إرسال المبلغ بالكامل على الرقم أعلاه</div>
+          </div>
+          <div class="vcash-step-item">
+            <div class="vcash-step-num">3</div>
+            <div class="vcash-step-txt"><strong>أدخل التفاصيل هنا</strong>وسيُفعَّل الكورس خلال لحظات بعد التحقق</div>
+          </div>
+        </div>
+        <div class="vcash-field-lbl">رقم هاتفك المُرسِل (فودافون كاش)</div>
+        <input class="vcash-field" id="vcash17-phone" type="tel" placeholder="مثال: 01012345678" maxlength="11" inputmode="numeric">
+        <div class="vcash-field-lbl">رقم هاتفك الشخصي</div>
+        <input class="vcash-field" id="vcash17-ref" type="tel" placeholder="مثال: 01012345678" maxlength="11" inputmode="numeric">
+        <div class="vcash-field-lbl">كود المسوّق (اختياري)</div>
+        <input class="vcash-field" id="vcash17-refcode" type="text" placeholder="اتركه فارغاً لو معندكش كود" style="text-transform:uppercase">
+        <button class="vcash-btn-primary" id="vcash17-submit-btn" onclick="acSubmitEntPayment('vodafone_cash')">أرسل طلب التفعيل</button>
+        <div class="vcash-note">سيتم مراجعة طلبك خلال لحظات وتفعيل الكورس تلقائياً</div>
+      </div>
+      <!-- ── خطوة الدفع (InstaPay) ── -->
+      <div class="vcash-steps" id="vcash17-step-instapay">
+        <button class="vcash-back-link" onclick="acVcashSetStep('vcash17','method')">→ رجوع لاختيار وسيلة الدفع</button>
+        <div class="vcash-info-card instapay">
+          <div class="vcash-info-row">
+            <span class="vcash-info-lbl">السعر بعد خصم 60%</span>
+            <div><s style="font-size:12px;opacity:.65;margin-left:6px">500 جنيه</s><span class="vcash-info-val" id="vcash17-ip-price-display">200 جنيه</span></div>
+          </div>
+          <div class="vcash-info-divider"></div>
+          <div class="vcash-num-wrap" id="vcash17-ip-identifiers"></div>
+        </div>
+        <div class="vcash-steps-list">
+          <div class="vcash-step-item">
+            <div class="vcash-step-num instapay">1</div>
+            <div class="vcash-step-txt"><strong>افتح تطبيق InstaPay أو تطبيق بنكك</strong>اختار «تحويل» وأدخل البيانات أعلاه</div>
+          </div>
+          <div class="vcash-step-item">
+            <div class="vcash-step-num instapay">2</div>
+            <div class="vcash-step-txt"><strong>أرسل المبلغ من حسابك</strong>تأكد من إرسال المبلغ بالكامل</div>
+          </div>
+          <div class="vcash-step-item">
+            <div class="vcash-step-num instapay">3</div>
+            <div class="vcash-step-txt"><strong>أدخل تفاصيل الحساب هنا</strong>وسيفعل الكورس خلال لحظات بعد التحقق</div>
+          </div>
+        </div>
+        <div class="vcash-field-lbl">اسم حساب انستاباي (Username / IPA)</div>
+        <input class="vcash-field" id="vcash17-ip-phone" type="text" placeholder="example@instapay">
+        <div class="vcash-field-lbl">رقم هاتفك الشخصي</div>
+        <input class="vcash-field" id="vcash17-ip-ref" type="tel" placeholder="مثال: 01012345678" maxlength="11" inputmode="numeric">
+        <div class="vcash-field-lbl">كود المسوّق (اختياري)</div>
+        <input class="vcash-field" id="vcash17-ip-refcode" type="text" placeholder="اتركه فارغاً لو معندكش كود" style="text-transform:uppercase">
+        <button class="vcash-btn-primary" id="vcash17-ip-submit-btn" onclick="acSubmitEntPayment('instapay')">أرسل طلب التفعيل</button>
+        <div class="vcash-note">سيتم مراجعة طلبك خلال لحظات وتفعيل الكورس تلقائياً</div>
+      </div>
+      <!-- ── خطوة الانتظار ── -->
+      <div class="vcash-steps" id="vcash17-step-pending">
+        <div class="vcash-pending-state">
+          <div class="vcash-pending-ico">⏳</div>
+          <div class="vcash-pending-title">طلبك قيد المراجعة</div>
+          <div class="vcash-pending-desc">تلقينا طلبك بنجاح وسيتم مراجعة التحويل وتفعيل الكورس خلال لحظات. ستُفتح الدورة تلقائياً بعد التفعيل.</div>
+          <div class="vcash-pending-ref" id="vcash17-pending-ref-display"></div>
+          <div class="vcash-note">لو محصلش التفعيل فورًا، تواصل معنا عبر واتساب.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
 <!-- ═══ Nabtex Premium Checkout (additive layer) ═══════════════════════════
      يعيد تصميم واجهة نوافذ الدفع .vcash-overlay لكل الكورسات المدفوعة.
      لا يغيّر أي دالة دفع / Firestore: يملأ الحقول الأصلية ثم ينفّذ زر الإرسال الأصلي.
@@ -24902,9 +25163,9 @@ document.addEventListener('DOMContentLoaded', function() {
 <script id="nb-checkout-js">
 (function(){
 'use strict';
-var CID={vcash:'mol-bio',vcash2:'food-quality',vcash3:'ag-english',vcash4:'food-safety',vcash5:'tissue-culture',vcash6:'pesticide-tech',vcash7:'feed-mgmt',vcash8:'glp',vcash9:'food-microbiology',vcash10:'plant-diseases',vcash11:'bioinformatics',vcash12:'landscape-design',vcash13:'hydroponics-professional',vcash14:'biofertilizers-professional',vcash15:'biochemistry-professional',vcash16:'general-genetics'},
+var CID={vcash:'mol-bio',vcash2:'food-quality',vcash3:'ag-english',vcash4:'food-safety',vcash5:'tissue-culture',vcash6:'pesticide-tech',vcash7:'feed-mgmt',vcash8:'glp',vcash9:'food-microbiology',vcash10:'plant-diseases',vcash11:'bioinformatics',vcash12:'landscape-design',vcash13:'hydroponics-professional',vcash14:'biofertilizers-professional',vcash15:'biochemistry-professional',vcash16:'general-genetics',vcash17:'entomology'},
 /* صورة الكورس (نفس صور كروت الكورسات) — بتظهر مكان الأيقونة في أعلى صفحة الدفع */
- IMG={'mol-bio':'https://images.unsplash.com/photo-1681911046064-e663d5192921?auto=format&fit=crop&w=900&q=70','food-quality':'https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=900&q=70','ag-english':'https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&w=900&q=70','food-safety':'https://images.unsplash.com/photo-1551884170-09fb70a3a2ed?auto=format&fit=crop&w=900&q=70','tissue-culture':'https://images.unsplash.com/photo-1622210445956-ca3320a5e7c5?auto=format&fit=crop&w=900&q=70','pesticide-tech':'https://images.unsplash.com/photo-1715360378677-d6375ac03dbf?auto=format&fit=crop&w=900&q=70','feed-mgmt':'https://images.unsplash.com/photo-1752219346775-fe086c57081b?auto=format&fit=crop&w=900&q=70','glp':'https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=900&q=70','food-microbiology':'https://images.unsplash.com/photo-1631557677599-ee5fe0b3440b?auto=format&fit=crop&w=900&q=70','plant-diseases':'https://images.unsplash.com/photo-1692481060581-98c224124f12?auto=format&fit=crop&w=900&q=70','bioinformatics':'https://images.unsplash.com/photo-1643780668909-580822430155?auto=format&fit=crop&w=900&q=70','landscape-design':'https://images.unsplash.com/photo-1761637822930-fb1c1a3df94d?auto=format&fit=crop&w=900&q=70','hydroponics-professional':'https://images.unsplash.com/photo-1682629088819-95edaf226223?auto=format&fit=crop&w=900&q=70','biofertilizers-professional':'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=900&q=70','biochemistry-professional':'https://images.unsplash.com/photo-1628595351029-c2bf17511435?auto=format&fit=crop&w=900&q=70','general-genetics':'https://images.unsplash.com/photo-1614935151651-0bea6508db6b?auto=format&fit=crop&w=900&q=70'};
+ IMG={'mol-bio':'https://images.unsplash.com/photo-1681911046064-e663d5192921?auto=format&fit=crop&w=900&q=70','food-quality':'https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=900&q=70','ag-english':'https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&w=900&q=70','food-safety':'https://images.unsplash.com/photo-1551884170-09fb70a3a2ed?auto=format&fit=crop&w=900&q=70','tissue-culture':'https://images.unsplash.com/photo-1622210445956-ca3320a5e7c5?auto=format&fit=crop&w=900&q=70','pesticide-tech':'https://images.unsplash.com/photo-1715360378677-d6375ac03dbf?auto=format&fit=crop&w=900&q=70','feed-mgmt':'https://images.unsplash.com/photo-1752219346775-fe086c57081b?auto=format&fit=crop&w=900&q=70','glp':'https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=900&q=70','food-microbiology':'https://images.unsplash.com/photo-1631557677599-ee5fe0b3440b?auto=format&fit=crop&w=900&q=70','plant-diseases':'https://images.unsplash.com/photo-1692481060581-98c224124f12?auto=format&fit=crop&w=900&q=70','bioinformatics':'https://images.unsplash.com/photo-1643780668909-580822430155?auto=format&fit=crop&w=900&q=70','landscape-design':'https://images.unsplash.com/photo-1761637822930-fb1c1a3df94d?auto=format&fit=crop&w=900&q=70','hydroponics-professional':'https://images.unsplash.com/photo-1682629088819-95edaf226223?auto=format&fit=crop&w=900&q=70','biofertilizers-professional':'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=900&q=70','biochemistry-professional':'https://images.unsplash.com/photo-1628595351029-c2bf17511435?auto=format&fit=crop&w=900&q=70','general-genetics':'https://images.unsplash.com/photo-1614935151651-0bea6508db6b?auto=format&fit=crop&w=900&q=70','entomology':'https://images.unsplash.com/photo-1604839918397-846f50e754d1?auto=format&fit=crop&w=900&q=70'};
 var I={
  ck:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg>',
  x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
@@ -25131,6 +25392,168 @@ function build(ov){
  ov._nb=1;go('pay');ov.classList.add('nbco-on');
  if(ov.classList.contains('on')){open=true;opened()}
 }
+/* ═══ PATH-PAY: صفحة دفع «المسار كامل» — نفس شكل صفحة دفع الكورس (فودافون كاش / انستاباي + نسخ الرقم + نسخ رابط صفحة الدفع). السعر والإرسال من academy-data.js (acGetPathPrice / acSubmitPathPayment) والأدمن بيقبل الطلب فيتفتح كل كورسات المسار.
+   للتراجع: امسح الكتلة دي + سطور path- في _openPayLink. ═══ */
+(function(){
+ var PP=null;
+ function pe(x){return String(x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+ function mk(){
+  var ov=document.createElement('div');ov.className='vcash-overlay nbco-on';ov.id='nbpp-overlay';
+  ov.innerHTML='<div class="vcash-box"><div class="nbco" data-st="pay">'+
+  '<div class="nbco-top"><button type="button" class="nbco-ib" data-a="back" aria-label="رجوع"></button><div class="nbco-brand">'+brandSvg('pp')+'<span>Nabtex</span></div><button type="button" class="nbco-ib" data-a="link" aria-label="نسخ رابط صفحة الدفع" title="نسخ رابط صفحة الدفع">'+I.ln+'</button></div>'+
+  '<div class="nbco-prog" hidden></div>'+
+  '<section class="nbco-s" data-s="pay">'+
+   '<div class="nbco-course"><div class="nbco-cico" data-f="ico"></div><div><h2 data-f="title"></h2><p data-f="sub"></p></div></div>'+
+   '<div class="nbco-price"><div><span class="nbco-amt" data-f="amt"></span><span class="nbco-cur">جنيه</span></div><div class="nbco-oldw" data-f="oldw"><span class="nbco-off" data-f="off"></span><s data-f="old"></s></div></div>'+
+   '<div class="nbco-lbl" data-f="lbl">ادفع عبر</div>'+
+   '<div class="nbco-tabs" data-f="tabs" data-m="vf" role="tablist"><button type="button" class="nbco-tab on" data-a="m-vf" role="tab" aria-selected="true"><span data-f="tvf"></span><span>Vodafone Cash</span></button><button type="button" class="nbco-tab" data-a="m-ip" role="tab" aria-selected="false"><span data-f="tip"></span><span>InstaPay</span></button></div>'+
+   '<div class="nbco-method nbco-pp" data-f="pvf"><div class="nbco-mi" data-f="mi"></div><div><b>Vodafone Cash</b><span class="nbco-num" data-f="num"></span></div><button type="button" class="nbco-cp" data-a="copy">'+I.cp+'<span>نسخ</span></button><p class="nbco-hint">أرسل <b data-f="amt2"></b> جنيه إلى رقم فودافون كاش الموضح أعلاه.</p></div>'+
+   '<div class="nbco-method nbco-pp" data-f="pip" hidden><div class="nbco-mi" data-f="mi2"></div><div><b>InstaPay</b></div><span></span><div data-f="ipr" style="display:contents"></div><p class="nbco-hint">أرسل <b data-f="amt3"></b> جنيه إلى حساب انستاباي الموضح أعلاه.</p></div>'+
+   '<div class="nbco-q">هل أرسلت المبلغ؟</div>'+
+   '<button type="button" class="nbco-btn p" data-a="sent"><span>نعم، تم التحويل</span>'+I.fw+'</button>'+
+   '<button type="button" class="nbco-btn s" data-a="no">لا، لم أرسل بعد</button>'+
+   '<div class="nbco-sec">'+I.lk+'<span>بياناتك آمنة ومشفرة</span></div></section>'+
+  '<section class="nbco-s" data-s="verify"><div class="nbco-stp">الخطوة 2 من 3</div><h2 class="nbco-h">تأكيد عملية التحويل</h2>'+
+   '<p class="nbco-p" data-f="vp"></p>'+
+   '<label class="nbco-fl" for="nbpp-from" data-f="vl"></label>'+
+   '<input class="nbco-in" id="nbpp-from" type="tel" dir="ltr" autocomplete="off" enterkeyhint="next"><div class="nbco-em"></div>'+
+   '<div class="nbco-note">'+I.inf+'<span data-f="vn"></span></div>'+
+   '<button type="button" class="nbco-btn p" data-a="next"><span>متابعة</span>'+I.fw+'</button></section>'+
+  '<section class="nbco-s" data-s="data"><div class="nbco-stp">الخطوة 3 من 3</div><h2 class="nbco-h">بيانات التواصل</h2>'+
+   '<p class="nbco-p">أدخل رقم هاتفك الشخصي للتواصل معك بخصوص تفعيل المسار.</p>'+
+   '<label class="nbco-fl" for="nbpp-me">رقم هاتفك الشخصي</label>'+
+   '<input class="nbco-in" id="nbpp-me" type="tel" inputmode="numeric" dir="ltr" autocomplete="tel" maxlength="11" placeholder="01012345678"><div class="nbco-em"></div>'+
+   '<label class="nbco-fl" for="nbpp-code">كود المسوق<em>(اختياري)</em></label>'+
+   '<input class="nbco-in" id="nbpp-code" type="text" dir="rtl" autocomplete="off" placeholder="أدخل كود المسوق إن وجد" style="text-transform:uppercase;text-align:right"><div class="nbco-em"></div>'+
+   '<div class="nbco-note">'+I.inf+'<span>إذا لم يكن لديك كود مسوق، يمكنك ترك الحقل فارغًا.</span></div>'+
+   '<button type="button" class="nbco-btn p" data-a="send"><span>إرسال طلب التفعيل</span>'+I.sd+'</button></section>'+
+  '<section class="nbco-s nbco-center" data-s="received"><div class="nbco-ring">'+I.dc+'</div><h2 class="nbco-h">تم استلام طلبك</h2>'+
+   '<p class="nbco-p">جاري التحقق من عملية الدفع، وسيتم تفعيل كل كورسات المسار بعد التأكد من التحويل.</p>'+
+   '<div class="nbco-ord" data-a="cord" hidden><small>رقم الطلب</small><b data-f="ord"></b></div>'+
+   '<ul class="nbco-tl"><li class="done"><b>'+I.ck+'</b>تم إرسال الطلب</li><li class="cur"><b></b>جاري التحقق من الدفع</li><li><b></b>تفعيل المسار</li></ul>'+
+   '<button type="button" class="nbco-btn s" data-a="close">'+I.hm+'<span>العودة إلى الأكاديمية</span></button>'+
+   '<div class="nbco-sec"><span>لو محصلش التفعيل فورًا، تواصل معنا عبر واتساب.</span></div></section>'+
+  '<section class="nbco-s nbco-center" data-s="active"><div class="nbco-ring ok">'+I.ck+sparks()+'</div><h2 class="nbco-h">تم تفعيل المسار بنجاح</h2>'+
+   '<p class="nbco-p">كل كورسات المسار متاحة لك الآن في أكاديمية نبتيكس.</p>'+
+   '<button type="button" class="nbco-btn p" data-a="go"><span>الذهاب إلى المسار</span>'+I.fw+'</button>'+
+   '<button type="button" class="nbco-btn s" data-a="close">'+I.hm+'<span>العودة إلى الأكاديمية</span></button></section>'+
+  '</div></div>';
+  document.body.appendChild(ov);
+  var root=ov.querySelector('.nbco'),Q=function(a){return root.querySelector('[data-f='+a+']')},
+      secs=root.querySelectorAll('.nbco-s'),prog=root.querySelector('.nbco-prog'),back=root.querySelector('[data-a=back]'),lnk=root.querySelector('[data-a=link]'),
+      fFrom=$('nbpp-from'),fMe=$('nbpp-me'),fCode=$('nbpp-code');
+  var S={ov:ov,root:root,Q:Q,secs:secs,prog:prog,back:back,lnk:lnk,fFrom:fFrom,fMe:fMe,fCode:fCode,pid:'',pr:null,s:'pay',m:'vf',busy:false,un:null,num:'',hasIP:false,prev:''};
+  return S;
+ }
+ function clr(inp){inp.classList.remove('err');if(inp.nextElementSibling)inp.nextElementSibling.textContent=''}
+ function bad(inp,msg){inp.classList.remove('err');void inp.offsetWidth;inp.classList.add('err');inp.nextElementSibling.textContent=msg;try{inp.focus()}catch(e){}return false}
+ function go(s){
+  PP.s=s;PP.root.setAttribute('data-st',s);
+  for(var i=0;i<PP.secs.length;i++)PP.secs[i].classList.toggle('on',PP.secs[i].getAttribute('data-s')===s);
+  var n=s==='verify'?2:s==='data'?3:0,L=['الدفع','التحقق','البيانات'],h='';
+  PP.prog.hidden=!n;
+  if(n){for(var k=1;k<=3;k++){h+='<div class="nbco-pn '+(k<n?'d':k===n?'c':'')+'"><i>'+(k<n?I.ck:k)+'</i><span>'+L[k-1]+'</span></div>';if(k<3)h+='<div class="nbco-pl'+(k<n?' f':'')+'"></div>'}PP.prog.innerHTML=h}
+  PP.back.innerHTML=s==='pay'?I.x:I.bk;PP.back.setAttribute('data-a',s==='pay'?'close':'back');
+  PP.lnk.style.visibility=s==='pay'?'':'hidden';PP.root.scrollTop=0;
+ }
+ function busy(b){PP.busy=b;var c=PP.root.querySelector('[data-a=send]');c.disabled=b;c.classList.toggle('ld',b);PP.back.disabled=b}
+ function setM(m){
+  PP.m=PP.hasIP&&m==='ip'?'ip':'vf';var ip=PP.m==='ip',tb=PP.Q('tabs'),Q=PP.Q;
+  tb.setAttribute('data-m',PP.m);
+  [].forEach.call(tb.querySelectorAll('.nbco-tab'),function(b){var on=b.getAttribute('data-a')==='m-'+PP.m;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+  Q('pvf').hidden=ip;Q('pip').hidden=!ip;
+  Q('vp').textContent=ip?'أدخل اسم حساب انستاباي (Username / IPA) الذي أرسلت منه المبلغ.':'أدخل رقم Vodafone Cash الذي أرسلت منه المبلغ.';
+  Q('vn').innerHTML=ip?'استخدم نفس الحساب الذي تم إرسال المبلغ منه للتحقق من عملية الدفع.':'استخدم نفس الرقم الذي تم إرسال المبلغ منه للتحقق من عملية الدفع. وإذا لم يتوفر لديك الرقم، اكتب رقم العملية الموجود في رسالة التحويل، مثال: <bdi dir="ltr" class="nbco-ex">02**********</bdi>';
+  Q('vl').textContent=ip?'اسم حساب انستاباي المرسل منه':'رقم Vodafone Cash المرسل منه';
+  var f=PP.fFrom;f.type=ip?'text':'tel';f.setAttribute('inputmode',ip?'email':'numeric');f.maxLength=ip?60:12;
+  f.placeholder=ip?'example@instapay':'01012345678';f.setAttribute('autocapitalize','none');f.setAttribute('autocorrect','off');f.spellcheck=false;f.value='';clr(f);
+ }
+ function fill(){
+  var Q=PP.Q,pr=PP.pr,inf=(typeof window.acPathPayInfo==='function')?window.acPathPayInfo():{vf:'',ip:{}},ip=inf.ip||{};
+  var lg=document.querySelector('.vcash-method-card.vodafone img'),lgIP=document.querySelector('.vcash-method-card.instapay img');
+  var vfI=lg?'<img alt="" src="'+lg.src+'">':I.wl,ipI=lgIP?'<img alt="" src="'+lgIP.src+'">':I.wl;
+  Q('mi').innerHTML=vfI;Q('tvf').innerHTML=vfI;Q('tip').innerHTML=ipI;Q('mi2').innerHTML=ipI;
+  var cnt=pr.n===1?'كورس واحد':(pr.n===2?'كورسان':(pr.n>=11?pr.n+' كورس':pr.n+' كورسات'));
+  var ic=Q('ico');ic.textContent='';ic.classList.remove('nbco-cimg');ic.style.backgroundImage='';
+  if(pr.img){ic.style.backgroundImage='url("'+pr.img+'")';ic.classList.add('nbco-cimg')}else ic.textContent='🎓';
+  Q('title').textContent='مسار «'+pr.title+'» — كامل';Q('sub').textContent='يفتح لك كل كورسات المسار ('+cnt+') بدفعة واحدة';
+  Q('amt').textContent=pr.price;Q('amt2').textContent=pr.price;Q('amt3').textContent=pr.price;
+  var off=pr.old>pr.price?Math.round((pr.old-pr.price)/pr.old*100):0;
+  Q('old').textContent=pr.old?pr.old+' جنيه':'';Q('off').innerHTML=off?'خصم <bdi dir="ltr">'+off+'%</bdi>':'';
+  Q('oldw').hidden=!pr.old;Q('old').hidden=!pr.old;Q('off').hidden=!off;
+  PP.num=inf.vf||'';Q('num').textContent=PP.num;
+  var rows=[];
+  if(ip.handle)rows.push(['معرّف InstaPay',ip.handle]);if(ip.mobile)rows.push(['رقم الموبايل المرتبط',ip.mobile]);if(ip.iban)rows.push(['رقم الحساب (IBAN)',ip.iban]);
+  PP.hasIP=rows.length>0;
+  Q('tabs').hidden=!PP.hasIP;Q('lbl').textContent=PP.hasIP?'اختر وسيلة الدفع':'ادفع عبر';
+  Q('ipr').innerHTML=rows.map(function(r){return '<div class="nbco-idrow"><div><small>'+pe(r[0])+'</small><span class="nbco-num">'+pe(r[1])+'</span></div><button type="button" class="nbco-cp" data-a="cpv" data-v="'+pe(r[1])+'">'+I.cp+'<span>نسخ</span></button></div>'}).join('');
+ }
+ function unwatch(){if(PP&&PP.un){try{PP.un()}catch(e){}PP.un=null}}
+ function watch(){
+  unwatch();var u=(typeof currentUser!=='undefined'&&currentUser&&currentUser.uid)||null,pid=PP.pid;
+  if(!u||typeof db==='undefined')return;
+  try{PP.un=db.collection('course_payments').where('uid','==',u).onSnapshot(function(qs){
+   var ok=false;qs.forEach(function(d){var x=d.data();if(x&&x.courseId==='path-'+pid&&x.status==='approved')ok=true});
+   if(ok&&PP.ov.classList.contains('on')&&PP.pid===pid){unwatch();go('active');try{sndSuccess()}catch(e){}if(window.acPathLoadStatus)window.acPathLoadStatus(pid)}
+  },function(){})}catch(e){}
+ }
+ function hashOn(){try{var h='#pg:academy:pay:path-'+PP.pid;if(location.hash===h)return;PP.prev=location.hash;history.replaceState(history.state,'',location.pathname+location.search+h)}catch(e){}}
+ function hashOff(){try{var h='#pg:academy:pay:path-'+PP.pid;if(location.hash===h)history.replaceState(history.state,'',location.pathname+location.search+(PP.prev&&PP.prev!==h?PP.prev:'#pg:academy'));PP.prev=''}catch(e){}}
+ function close(){if(!PP)return;PP.ov.classList.remove('on');unwatch();hashOff();[PP.fFrom,PP.fMe,PP.fCode].forEach(function(f){f.value='';clr(f)});busy(false)}
+ function wire(){
+  var r=PP.root;
+  [PP.fFrom,PP.fMe,PP.fCode].forEach(function(f){f.addEventListener('input',function(){clr(f)})});
+  PP.ov.addEventListener('click',function(e){if(e.target===PP.ov&&!PP.busy)close()});
+  r.addEventListener('keydown',function(e){if(e.key!=='Enter'||e.target.tagName!=='INPUT')return;e.preventDefault();var b=r.querySelector('[data-a='+(e.target===PP.fFrom?'next':'send')+']');if(b)b.click()});
+  r.addEventListener('click',function(e){
+   var t=e.target.closest('[data-a]');if(!t||PP.busy)return;var a=t.getAttribute('data-a');
+   if(a==='close')close();
+   else if(a==='back')go(PP.s==='data'?'verify':'pay');
+   else if(a==='copy'||a==='cpv'){copy(a==='cpv'?t.getAttribute('data-v'):PP.num,a==='cpv'?'تم النسخ':'تم نسخ رقم فودافون كاش');var c=t.querySelector('span');c.textContent='تم النسخ';t.classList.add('ok');setTimeout(function(){c.textContent='نسخ';t.classList.remove('ok')},1800)}
+   else if(a==='m-vf'||a==='m-ip')setM(a.slice(2));
+   else if(a==='sent'){go('verify');setTimeout(function(){try{PP.fFrom.focus({preventScroll:true})}catch(x){}},420)}
+   else if(a==='no'){close();toast('يمكنك العودة لإتمام الاشتراك بعد التحويل','inf')}
+   else if(a==='next'){
+    var v=en(PP.fFrom.value).trim();
+    if(PP.m==='ip'){if(v.length<3)return bad(PP.fFrom,'برجاء إدخال اسم حساب انستاباي')}
+    else{if(!v)return bad(PP.fFrom,'برجاء إدخال رقم Vodafone Cash الذي أرسلت منه المبلغ');
+     if(/[^\d\s+\-]/.test(v))return bad(PP.fFrom,'برجاء إدخال أرقام فقط');
+     v=v.replace(/[\s\-]/g,'');var dl=v.replace(/\D/g,'').length;if(dl<10)return bad(PP.fFrom,'الرقم غير مكتمل');if(dl>12)return bad(PP.fFrom,'الرقم أطول من المطلوب (12 رقمًا كحد أقصى)')}
+    PP.fFrom.value=v;go('data');setTimeout(function(){try{PP.fMe.focus({preventScroll:true})}catch(x){}},420);
+   }
+   else if(a==='send'){
+    var me=en(PP.fMe.value).replace(/\s/g,'');if(!/^\d{10,11}$/.test(me))return bad(PP.fMe,'برجاء إدخال رقم هاتفك الشخصي بشكل صحيح');
+    var from=en(PP.fFrom.value).trim(),ip=PP.m==='ip',pid=PP.pid;
+    if(typeof window.acSubmitPathPayment!=='function')return;
+    sndUnlock();busy(true);
+    window.acSubmitPathPayment({pid:pid,method:ip?'instapay':'vodafone_cash',phone:ip?from:from.replace(/[\s\-]/g,''),ref:me,refCode:(PP.fCode.value||'').trim().toUpperCase()}).then(function(id){
+     busy(false);if(PP.pid!==pid)return;
+     var o=PP.Q('ord');o.textContent=id?'#'+String(id).substring(0,14):'';o.parentNode.hidden=!id;PP.ordId=id?String(id).substring(0,14):'';
+     go('received');try{sndSuccess()}catch(x){}try{if(navigator.vibrate)navigator.vibrate([14,50,26])}catch(x){}
+     var rg=PP.root.querySelector('[data-s=received] .nbco-ring');if(rg){rg.classList.remove('pop');void rg.offsetWidth;rg.classList.add('pop')}
+     watch();if(window.acPathLoadStatus)window.acPathLoadStatus(pid);
+    }).catch(function(er){
+     busy(false);var c=er&&er.code,m=er&&er.message==='no_price'?'السعر غير متاح حالياً — حدّث الصفحة وحاول مرة أخرى':'خطأ في الإرسال — أعد المحاولة';
+     if(c==='permission-denied'||c==='PERMISSION_DENIED')m='خطأ في الصلاحيات — تواصل مع الدعم';
+     else if(c==='unavailable'||c==='deadline-exceeded'||c==='network-request-failed')m='خطأ في الاتصال — تحقق من الإنترنت وأعد المحاولة';
+     toast(m,'err');
+    });
+   }
+   else if(a==='link'){copy(location.origin+location.pathname+'#pg:academy:pay:path-'+PP.pid,'تم نسخ رابط صفحة الدفع')}
+   else if(a==='cord')copy(PP.ordId||'','تم نسخ رقم الطلب');
+   else if(a==='go'){var pid2=PP.pid;close();if(window.NAcademy&&NAcademy.openPath)NAcademy.openPath(pid2)}
+  });
+ }
+ window.NbPathPay={open:function(pid,pending){
+  var pr=(typeof window.acGetPathPrice==='function')?window.acGetPathPrice(pid):null;if(!pr)return;
+  if(!PP){PP=mk();wire()}
+  PP.pid=pid;PP.pr=pr;PP.ordId='';
+  [PP.fFrom,PP.fMe,PP.fCode].forEach(function(f){f.value='';clr(f)});busy(false);unwatch();
+  fill();setM('vf');go(pending?'received':'pay');
+  PP.Q('ord').parentNode.hidden=true;
+  PP.ov.classList.add('on');hashOn();if(pending)watch();
+ },close:close};
+})();
 try{[].forEach.call(document.querySelectorAll('.vcash-overlay'),function(ov){try{build(ov)}catch(e){console.warn('[nbco]',ov.id,e)}})}catch(e){}
 })();
 </script>
@@ -29175,6 +29598,8 @@ html:has(.nbai-ov:not([hidden])){overflow:hidden}
   .nbai-tab[aria-selected="true"],[data-dark] .nbai-tab[aria-selected="true"]{background:transparent;box-shadow:none}
 }
 .nbai-ov :is(.nbai-tab,.nbai-chip,.nbai-back,.nbai-go,.nbai-again,.nbai-opt,.nbai-new,.nbai-src-b,.nbai-aud-b,.nbai-wz-dot,.nbai-wz-cap,.nbai-wz-next,.nbai-wz-redo,.nbai-wz-skip,.nbai-wz-prev,.nbq-up):focus-visible{outline:2.5px solid var(--ai-tx);outline-offset:2px}
+/* BACK-FOCUS-FIX: فتح الشاشة بيدّي فوكس برمجي لزر الرجوع (للقارئات/الكيبورد) فكان بيظهر عليه إطار + بيتحوّل لمربّع لحد ما الفوكس يروح. هنا بنخفي الإطار والتحوّل في اللحظة دي بس (كلاس nbai-pf بيتشال أول ما الفوكس يتحرّك أو يتداس زرار كيبورد). للتراجع: امسح السطر ده وسطر BACK-FOCUS-FIX في openScreen. */
+.nbai-ov.nbai-pf .nbai-back:focus-visible{outline:none;border-radius:50%}
 
 /* ── البانلات ── */
 .nbai-pane{flex:1;min-height:0;display:flex;flex-direction:column;padding-top:10px;animation:nbux-rise 220ms var(--ai-ease) backwards}
@@ -29905,6 +30330,8 @@ html[dir="ltr"] .nbai-ov .nbsv-dr.is-closing .nbsv-pn{animation-name:nbsv-out-l}
    • هالة التنبيه حوالين زر الصور أهدى (كانت كبيرة وبتخلّي الزر شكله أكبر من باقي الأزرار)
    للتراجع: امسح الـ style ده كله + ارجّع نص الـ placeholder في paintStudy للقديم. */
 .nbai-ov .nbai-pane.nbai-study .nbai-cm .nbai-q{min-height:40px;padding:8px 14px;line-height:24px}
+/* COMPOSER-FOCUS-FIX: قاعدة الفوكس العامة (:where(...):focus-visible في آخر الصفحة) كانت بترسم إطار مربّع أخضر حوالين خانة الكتابة جوه الكبسولة. الكبسولة نفسها بتضيء عند الفوكس (.nbai-cm:focus-within) فبنلغي إطار الخانة بس ونخلّي المؤشر بلون «ذاكر». للتراجع: امسح السطر ده. */
+.nbai-ov .nbai-pane.nbai-study .nbai-cm .nbai-q:focus,.nbai-ov .nbai-pane.nbai-study .nbai-cm .nbai-q:focus-visible{outline:none;box-shadow:none;caret-color:var(--ai-tx)}
 .nbai-ov .nbai-pane.nbai-study .nbai-cm :is(.nbai-st-add,.nbai-st-doc,.nbai-go-ask){flex:none;width:40px;height:40px;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 .nbai-ov .nbai-pane.nbai-study .nbai-cm .nbai-st-add svg{width:19px;height:19px;display:block}
 .nbai-ov .nbai-pane.nbai-study .nbai-cm .nbai-st-doc svg{width:22px;height:22px;display:block}
@@ -30188,6 +30615,78 @@ function nbDevId(){
   return v;
 }
 
+/* ═══ REFERRAL — دعوات «ذاكر مع نبتيكس»: كارت «ادعُ أصحابك واكسب 4 نقاط» جوه ترحيب «ذاكر» (3 دعوات مدى الحياة · 4 نقاط لكل دعوة ناجحة).
+   الحكم كله على الخادم (api/referral.js + api/farm-ai.js)؛ هنا عرض + مشاركة + إرسال كود الدعوة (من الرابط ?ref=) بعد التسجيل بس. الكارت كله بيختفي لما الدعوات الـ 3 تخلص.
+   للتراجع: امسح الكتلة دي + سطر NBR في greet() + سطور NBR في call() + api/referral.js. ═══ */
+var NBR = (function(){
+  var KEY = 'nbRef', S = null, cards = [], busy = false, last = 0, bonus = null;
+  try{ var q = new URLSearchParams(location.search).get('ref'); if(q && /^[A-Za-z0-9]{8}$/.test(q)) localStorage.setItem(KEY, q.toUpperCase()); }catch(e){}
+  try{
+    var sty = document.createElement('style'); sty.id = 'nb-ref-css';
+    sty.textContent = '.nbrf{align-self:stretch;width:100%;margin-top:14px;padding:12px 14px;border-radius:16px;background:var(--ai-soft);box-shadow:inset 0 0 0 1px var(--ai-ring);text-align:start;font-size:12.5px;line-height:1.7}'
+      + '.nbrf[hidden]{display:none!important}'
+      + '.nbrf-t{display:flex;align-items:center;gap:10px}.nbrf-t b{display:block;font-size:13.5px;color:var(--ai-tx)}.nbrf-t small{display:block;font-size:12px;opacity:.85}'
+      + '.nbrf-ic{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--ai-g);color:#fff}'
+      + '.nbrf-m{margin-top:6px;font-size:11.5px;opacity:.8}'
+      + '.nbrf-go{margin-top:10px;width:100%;min-height:40px;border:0;border-radius:12px;background:var(--ai-g);color:#fff;font:inherit;font-weight:800;font-size:13px;cursor:pointer}.nbrf-go:active{transform:scale(.98)}';
+    document.head.appendChild(sty);
+  }catch(e){}
+  function api(body){
+    var u = user(); if(!u) return Promise.reject(new Error('login'));
+    return u.getIdToken().then(function(t){
+      return fetch('/api/referral', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + t, 'X-NB-Device': nbDevId() }, body: JSON.stringify(body) });
+    }).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ j = j || {}; j.http = r.status; return j; }); });
+  }
+  /* ربط الحساب الجديد بكود الدعوة المخزّن — الخادم بيتحقق من كل حاجة (بريد متأكّد · حساب جديد · الجهاز · الحد). الكود بيتشال لما الرد يبقى نهائي (نجح/اترفض)، ويتعاد لو لسه البريد ما اتأكّدش أو الخادم مش متاح */
+  function claim(){
+    var c = ''; try{ c = localStorage.getItem(KEY) || ''; }catch(e){}
+    if(!c || !user()) return Promise.resolve();
+    return api({ action: 'claim', code: c }).then(function(j){
+      if(j.ok || !(j.error === 'unverified' || j.http >= 500 || j.http === 401 || j.http === 429)){ try{ localStorage.removeItem(KEY); }catch(e){} }
+    }).catch(function(){});
+  }
+  function paint(){
+    cards.forEach(function(d){
+      if(!S || S.left <= 0){ d.hidden = true; return; }   /* لسه ما اتحمّلتش أو الدعوات خلصت ⇒ الكارت كله مخفي */
+      var c = S.c || {}, m = [];
+      if(S.left < 3) m.push('معلّقة <bdi>' + (c.p | 0) + '</bdi> · ناجحة <bdi>' + (c.s | 0) + '</bdi> · اتصرفت <bdi>' + (c.r | 0) + '</bdi>');
+      if(S.bonus > 0) m.push('نقاطك الإضافية: <bdi>' + (S.bonus | 0) + '</bdi>');
+      d.innerHTML = '<div class="nbrf-t"><span class="nbrf-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v9H5v-9M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span><div><b>ادعُ أصحابك واكسب 4 نقاط</b><small>باقي لك <bdi>' + (S.left | 0) + '</bdi> من 3 دعوات</small></div></div>'
+        + (m.length ? '<div class="nbrf-m">' + m.join(' — ') + '</div>' : '')
+        + '<button type="button" class="nbrf-go">مشاركة رابط الدعوة</button>';
+      d.hidden = false;
+    });
+  }
+  function refresh(){
+    if(busy || !user() || Date.now() - last < 20000) return;
+    busy = true; last = Date.now();
+    claim().then(function(){ return api({ action: 'status' }); })
+      .then(function(j){ if(j && j.ok){ S = j; bonus = j.bonus | 0; } paint(); })
+      .catch(function(){}).then(function(){ busy = false; });
+  }
+  function share(btn){
+    if(!S || !S.code) return;
+    var url = location.origin + '/?app=study&ref=' + encodeURIComponent(S.code), txt = 'ذاكر معايا على نبتيكس: ارفع صور محاضراتك وهو يشرحها لك ويختبرك. سجّل من الرابط ده:';
+    if(navigator.share){ navigator.share({ title: 'ذاكر مع نبتيكس', text: txt, url: url }).catch(function(){}); return; }
+    var done = function(){ var o = btn.textContent; btn.textContent = 'تم نسخ الرابط ✓'; setTimeout(function(){ btn.textContent = o; }, 2200); };
+    var fb = function(){ try{ var ta = document.createElement('textarea'); ta.value = txt + ' ' + url; ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); done(); }catch(e){} };
+    try{ navigator.clipboard.writeText(txt + ' ' + url).then(done, fb); }catch(e){ fb(); }
+  }
+  try{ if(window.firebase && firebase.auth) firebase.auth().onAuthStateChanged(function(u){ if(u) claim(); }); }catch(e){}
+  return {
+    card: function(){
+      var d = document.createElement('div'); d.className = 'nbrf'; d.hidden = true;
+      d.addEventListener('click', function(e){ var b = e.target && e.target.closest && e.target.closest('.nbrf-go'); if(b) share(b); });
+      cards.push(d); if(cards.length > 3) cards.shift();
+      if(S) paint();
+      refresh();
+      return d;
+    },
+    bonus: function(){ return bonus; },   /* null = لسه مش معروف · رقم = رصيد النقاط الإضافية */
+    setBonus: function(v){ if(typeof v === 'number'){ bonus = v; if(S){ S.bonus = v; paint(); } } }
+  };
+})();
+
 /* استدعاء الخادم — بيحترم الحد اليومي لكل وضع + الكاش + الفاصل الزمني، ويرجّع { ok, j, err, cached } */
 function call(mode, payload, ckExtra, done){
   var u = user();
@@ -30199,7 +30698,7 @@ function call(mode, payload, ckExtra, done){
   if(saved && saved.k === ck && Date.now() - saved.at < TTL) return done({ ok: true, j: saved.j, cached: true });
   var qt = quotaGet(u.uid, mode);
   var aiPt = !!(window.AiSub && PTS[mode]);   /* AI-SUB: نقاط الشات/التشخيص من اشتراك المساعد (الحكم النهائي: الخادم + firestore.rules) */
-  if(aiPt){ var ge = window.AiSub.gate(mode); if(ge) return done({ err: ge }); }
+  if(aiPt){ var ge = window.AiSub.gate(mode); if(ge && !(ge === 'user_limit' && mode === 'study' && NBR.bonus() !== 0)) return done({ err: ge }); }   /* REFERRAL: النقاط اليومية خلصت بس ممكن يكون عنده نقاط إضافية — الخادم هو الحكم */
   else if(qt.n >= LIM[mode]) return done({ err: 'user_limit' });
   if(Date.now() - qt.last < (mode === 'study_ask' ? 4000 : (mode === 'study_q' ? 0 : COOLDOWN))) return done({ err: 'wait' });   /* STUDY-QSEQ: أسئلة «سؤال بسؤال» ورا بعض من غير فاصل */   /* سؤال المتابعة في «ذاكر»: فاصل 4 ثواني بدل 20 */
   var ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
@@ -30216,9 +30715,9 @@ function call(mode, payload, ckExtra, done){
     clearTimeout(timer);
     if(res.ok && (res.j.text || res.j.fields || res.j.q || res.j.study || res.j.quiz || res.j.cards)){
       if(!res.j.cached){ qt.n++; qt.last = Date.now(); lsSet('nbai:q:' + mode + ':' + u.uid, qt); }
-      if(aiPt && res.j.points && !res.j.cached) window.AiSub.applyPoints(res.j.points);   /* AI-SUB */
+      if(aiPt && res.j.points && !res.j.cached){ window.AiSub.applyPoints(res.j.points); NBR.setBonus(res.j.points.bonus); }   /* AI-SUB + REFERRAL (رصيد النقاط الإضافية) */
       /* LAST-POINT-PAYWALL: أول ما آخر نقطة تتصرف (الرصيد يوصل 0) بنفتح شاشة الباقات بعد ما الرد يظهر بحوالي ثانيتين ونص، من غير ما الطالب يحاول تاني. في التشخيص بنستنى النتيجة النهائية (diagnose) مش أسئلة الفحص. للتراجع: امسح السطر ده بس. */
-      if(aiPt && res.j.points && !res.j.cached && mode !== 'diag_q'){ try{ var _pp = window.AiSub.pts(mode === 'diagnose' ? 'diag' : 'chat'); if(_pp && _pp.left <= 0) aiLimitPw(2600); }catch(x){} }
+      if(aiPt && res.j.points && !res.j.cached && mode !== 'diag_q'){ try{ var _pp = window.AiSub.pts(mode === 'diagnose' ? 'diag' : 'chat'); if(_pp && _pp.left <= 0 && !(mode === 'study' && NBR.bonus() > 0)) aiLimitPw(2600); }catch(x){} }
       if(!nc) lsSet(key, { k: ck, at: Date.now(), j: { text: res.j.text, fields: res.j.fields, q: res.j.q } });
       done({ ok: true, j: res.j });
     } else {
@@ -30419,7 +30918,7 @@ function buildScreen(){
     diag: 'صوّر النبات المصاب من 4 زوايا بالخطوات دي، وأنا أفحصها وأسألك كام سؤال، وبعدها أديك التشخيص وخطة العلاج.'
   };
   function mkMsg(r, h, e){ var d = document.createElement('div'); d.className = 'nbai-m nbai-m-' + r + (e ? ' err' : ''); d.innerHTML = h; return d; }
-  function greet(k){ var d = mkMsg('ai', GREET[k], false); d.classList.add('nbai-greet'); return d; }   /* رسالة الترحيب: بتظهر لوحدها بس (الـ CSS بيخبّيها أول ما المحادثة تبدأ) */
+  function greet(k){ var d = mkMsg('ai', GREET[k], false); d.classList.add('nbai-greet'); if(k === 'study' && NBR){ try{ d.appendChild(NBR.card()); }catch(e){} } /* REFERRAL */ return d; }   /* رسالة الترحيب: بتظهر لوحدها بس (الـ CSS بيخبّيها أول ما المحادثة تبدأ) */
   /* الحاوية اللي بتسكرول: الشات في الاستشارة، والبانل كله في التشخيص */
   function scroller(t){ return t === 'diag' ? card.querySelector('.nbai-pane[data-p="diag"]') : TH.ask; }
   function toEnd(t){ var el = scroller(t); if(el) el.scrollTop = el.scrollHeight; }
@@ -31191,7 +31690,7 @@ function buildScreen(){
   function runStudy(){
     if(busy) return;
     var u = user();
-    if(!u){ show(esc(MSG.login), true); return; }
+    if(!u){ if(!stImgs.length){ show('أضف صورة واحدة على الأقل من أيقونة الصور عشان نبدأ.', true); return; } if(stLoad){ show('استنى لحظة لحد ما الصور تتجهّز.', true); return; } if(window.NbGuestGate){ window.NbGuestGate.need(function(){ runStudy(); }); return; } show(esc(MSG.login), true); return; }   /* STUDY-GUEST: الزائر يرفع الصور عادي وعند الإرسال بس نطلب الدخول ثم نكمّل نفس العملية. للتراجع: رجّع سطر show(esc(MSG.login)) القديم */
     if(stLoad){ show('استنى لحظة لحد ما الصور تتجهّز.', true); return; }
     if(!stImgs.length){ show('أضف صورة واحدة على الأقل من أيقونة الصور عشان نبدأ.', true); return; }
     try{ dcPre(); }catch(e){}   /* STUDY-DOC: لو الصور من دفعة ملف PDF بنكتب ملاحظة بالصفحات (لو الطالب ماكتبش حاجة). للتراجع: امسح السطر ده */
@@ -32467,7 +32966,12 @@ function openScreen(opener){
   if(SCR._repaint){ try{ SCR._repaint(); }catch(e){} }
   if(SCR._enter){ try{ SCR._enter(); }catch(e){} }   /* إصلاح: تحديث شريط الرصيد عند كل فتح (يوم جديد → يتصفّر ويرجع كامل) */
   try{ history.pushState({ nbai: 1 }, '', location.href); HIST = true; }catch(e){ HIST = false; }   /* زر رجوع الموبايل/المتصفح يقفل الواجهة بدل ما يطلع من الصفحة */
-  var b = SCR.querySelector('.nbai-back'); if(b) b.focus({ preventScroll: true });
+  var b = SCR.querySelector('.nbai-back');
+  if(b){   /* BACK-FOCUS-FIX: الفوكس البرمجي بدون إطار ظاهر. القديم (للتراجع): if(b) b.focus({ preventScroll: true }); */
+    var scr = SCR, pf = function(){ scr.classList.remove('nbai-pf'); b.removeEventListener('blur', pf); scr.removeEventListener('keydown', pf, true); };
+    scr.classList.add('nbai-pf'); b.addEventListener('blur', pf); scr.addEventListener('keydown', pf, true);
+    b.focus({ preventScroll: true });
+  }
 }
 var SOFT = false;   /* BACK-HOME */
 function hideScreen(){
@@ -32680,8 +33184,9 @@ window.NbFarmAI.open = function(opener){
 })();
 /* HOME-STUDY-BTN: فتح Nabtex AI على «ذاكر مع نبتكس» (زر الرئيسية). نفس بوابة الدخول/الاشتراك بتاعة open؛ المستخدم غير المسجّل بيروح لتسجيل الدخول من غير ما نغيّر اختياره. */
 window.NbFarmAI.openStudy = function(opener){
-  try{
-    if(user()){
+try{ if(!user()){ try{ lsSet('nbai:src', 'study'); if(SCR && SCR._setSrc && !OPEN) SCR._setSrc('study'); }catch(e){} STATE = null; openScreen(opener && opener.isConnected ? opener : null); return; } }catch(e){}   /* STUDY-GUEST: «ذاكر» يفتح للزائر من غير تسجيل دخول. للتراجع: امسح السطر ده */
+try{
+if(user()){
       lsSet('nbai:src', 'study');
       if(SCR && SCR._setSrc && !OPEN) SCR._setSrc('study');
     }
@@ -33773,7 +34278,7 @@ window.NbFarmLoc = { row: row, get: get, open: open };
 <script>
 (function(){
   try{
-    var app = new URLSearchParams(location.search).get('app');
+    var app = new URLSearchParams(location.search).get('app') || (location.hash === '#ai:study' ? 'study' : null);   /* STUDY-LINK: رابط ذاكر #ai:study */
     if(app !== 'ai' && app !== 'study') return;
     var tries = 0, MAX = 80, tm = setInterval(function(){
       tries++;
@@ -33855,7 +34360,7 @@ window.NbFarmLoc = { row: row, get: get, open: open };
 .acad-hero-inner,.acad-hero>*:not(.acad-hero-inner){position:relative;z-index:1}
 .acad-path-card-top,.acad-card-top,.nb-h2-cc-img{box-shadow:inset 0 0 0 999px var(--nb-img-dim)}
 .acad-path-card-cta{background:var(--nb-cta)!important;color:var(--nb-on-cta)!important;box-shadow:var(--nb-sh-1)!important;display:inline-flex;align-items:center;gap:var(--nb-sp-1)}
-.acad-path-card-cta::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pc,var(--nb-sage-300));box-shadow:0 0 0 2px rgba(255,255,255,.9);flex:none}
+.acad-path-card-cta::before{display:none!important}
 .nb-h2-cc-price-new,.nb-h2-cc-cta--gold,.nb-h2-cc-cta{color:var(--nb-link)}
 .acad-lesson-arr{color:var(--nb-text-muted)}
 /* touch ≥44px */
@@ -33913,6 +34418,15 @@ body[data-dark] .acad-lesson-row .acad-lesson-arr{color:var(--nb-text-muted)!imp
 /* — round 5: header alignment — keep icon centred inside enlarged hit areas; logo N harmonised with wordmark — */
 .ham{display:flex;flex-direction:column;justify-content:center;align-items:center}
 .logo-name span{color:var(--nb-cta-hover)}
+/* — round 6: header circles back to original 38px visual size; 44px touch area kept via invisible extension — */
+#nav-search-btn,#nav-notif-btn,#userAvatarBtn{width:38px;height:38px;min-width:38px;min-height:38px;position:relative;overflow:visible}
+#nav-search-btn::after,#nav-notif-btn::after,#userAvatarBtn::after{content:"";position:absolute;inset:-4px}
+.ham{margin-right:-1px}
+#nav-search-btn{margin-left:2px}
+/* — round 7: hero chrome — back button becomes a quiet corner control (start edge); academy badge becomes a small eyebrow, not a second pill — */
+.acad-hero-back{align-self:flex-start!important;margin:0 8px 0!important;padding:0 12px;min-height:44px;background:transparent!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;color:rgba(255,255,255,.9);font-size:13px;gap:4px}
+.acad-hero-back:active{opacity:.7}
+.acad-hero-badge{background:transparent!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0!important;min-height:0!important;height:auto!important;font-size:12px!important;letter-spacing:.02em;color:rgba(255,255,255,.8)!important;margin:8px 0 12px!important}
 </style>
 <script id="nb-ds-phase1-js">
 /* NB-DS PHASE 1 — presentation-only XP count-up. Never changes element text, XP values or any app state; draws a temporary visual ghost. */
@@ -33934,6 +34448,77 @@ function run(el,idx){var txt=own(el),m=txt.match(RX);if(!m)return;var tok=m[1]||
 function scan(){busy=false;document.querySelectorAll(SEL).forEach(function(el,i){try{run(el,i)}catch(e){}})}
 new MutationObserver(function(ms){if(busy)return;for(var i=0;i<ms.length;i++){var t=ms[i].target;t=t.nodeType===1?t:t.parentElement;if(t&&!t.closest('.nb-xp-ghost')&&(t.closest('.nbxp')||t.querySelector&&t.querySelector(SEL))){busy=true;requestAnimationFrame(scan);return}}}).observe(document.body,{childList:true,subtree:true,characterData:true});
 }catch(e){}})();
+</script>
+<style id="nb-study-guest-css">
+/* STUDY-GUEST sheet — uses the NB-DS tokens. Rollback: delete this <style id="nb-study-guest-css">. */
+.nbsg-bg{position:fixed;inset:0;z-index:9100;display:flex;align-items:flex-end;justify-content:center;background:rgba(5,31,32,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity var(--nb-dur-2,250ms) var(--nb-ease,ease-out)}
+.nbsg-bg.on{opacity:1;pointer-events:auto}
+.nbsg-sheet{width:min(100%,460px);box-sizing:border-box;direction:rtl;text-align:center;background:var(--nb-surface,#fff);color:var(--nb-text,#051F20);border-radius:var(--nb-r-lg,24px) var(--nb-r-lg,24px) 0 0;padding:32px 24px calc(24px + env(safe-area-inset-bottom));box-shadow:var(--nb-sh-3);transform:translateY(24px);transition:transform var(--nb-dur-3,300ms) var(--nb-ease,ease-out)}
+.nbsg-bg.on .nbsg-sheet{transform:none}
+.nbsg-ic{width:64px;height:64px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(160deg,var(--nb-forest-700,#163832),var(--nb-brand-500,#2E7D5B));box-shadow:var(--nb-sh-2)}
+.nbsg-ic svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nbsg-sheet h3{margin:0 0 8px;font-size:20px;font-weight:800;line-height:1.4}
+.nbsg-sheet p{margin:0 0 24px;font-size:14px;line-height:1.8;color:var(--nb-text-muted,#486358)}
+.nbsg-sheet button{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;border-radius:var(--nb-r-md,16px);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.nbsg-p{border:0;background:var(--nb-cta,#2E7D5B);color:var(--nb-on-cta,#fff);box-shadow:var(--nb-sh-1)}
+.nbsg-p:hover{background:var(--nb-cta-hover,#256B4C)}
+.nbsg-s{margin-top:8px;border:1px solid var(--nb-border-input,#5E8A6E);background:transparent;color:var(--nb-text,#051F20)}
+.nbsg-x{margin-top:8px;border:0;background:transparent;color:var(--nb-text-muted,#486358);font-size:13px!important;font-weight:600!important;min-height:44px!important}
+body.nbsg-auth #auth-bg{z-index:9200!important}
+.nbsg-link{width:38px;height:38px;flex:none;border-radius:50%;display:grid;place-items:center;padding:0;border:1px solid var(--nb-border,#D3E5D9);background:var(--nb-surface,#fff);color:var(--nb-text,#051F20);cursor:pointer;position:relative}
+.nbsg-link::after{content:"";position:absolute;inset:-4px}
+.nbsg-link svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* COPY-INSTANT: ضغطة محسوسة فورًا + علامة صح على الزر + التوست يظهر فوق شاشة «ذاكر» (كان z-index بتاعه 8500 تحت الشاشة 9000 فمكانش بيتشاف). للتراجع: امسح الأسطر دي + COPY-INSTANT في السكربت. */
+.nbsg-link{transition:transform 120ms ease-out,background-color 160ms,border-color 160ms,color 160ms;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.nbsg-link:active{transform:scale(.9)}
+.nbsg-link .nbsg-ck{display:none}
+.nbsg-link.is-ok{color:#1b6b3a;border-color:#1b6b3a;background:rgba(27,107,58,.12)}
+[data-dark] .nbsg-link.is-ok{color:#5fc97e;border-color:#5fc97e;background:rgba(95,201,126,.14)}
+.nbsg-link.is-ok .nbsg-ln{display:none}
+.nbsg-link.is-ok .nbsg-ck{display:block}
+body.nbsg-tw #tw{z-index:9300}
+</style>
+<script id="nb-study-guest-js">
+/* STUDY-GUEST — guest flow for «ذاكر»: open + upload without login, ask for sign-in only on send, resume the same send after login; copyable deep link #ai:study. Rollback: delete this script (+ the 3 STUDY-* hook comments in index.html). */
+(function(){'use strict';
+var HASH='#ai:study',pending=null,sheet=null,prevHash='',open=false;
+function toast(m,t){try{if(typeof showToast==='function')showToast(m,t||'inf')}catch(e){}}
+function user(){try{return (typeof currentUser!=='undefined'&&currentUser)||null}catch(e){return null}}   /* نفس مصدر user() بتاع وحدة AI */
+/* COPY-INSTANT: النسخ بيبدأ فورًا مع الضغطة + الزر بيدّي تأكيد لحظي (✓) + التوست فوق الشاشة + لو الـ Clipboard API فشل بنجرّب الطريقة القديمة بدل ما يسكت. القديم (للتراجع): function copy(v){try{if(navigator.clipboard){return navigator.clipboard.writeText(v).then(function(){toast('تم نسخ رابط ذاكر','ok')},function(){})}}catch(e){}  try{var t=document.createElement('textarea');t.value=v;document.body.appendChild(t);t.select();document.execCommand('copy');document.body.removeChild(t);toast('تم نسخ رابط ذاكر','ok')}catch(e){}} */
+function copyDone(btn,ok){
+ if(btn){clearTimeout(btn._ct);btn.classList.toggle('is-ok',ok);if(ok)btn._ct=setTimeout(function(){btn.classList.remove('is-ok')},1500)}
+ if(ok){document.body.classList.add('nbsg-tw');clearTimeout(copyDone._t);copyDone._t=setTimeout(function(){document.body.classList.remove('nbsg-tw')},3600);toast('تم نسخ رابط ذاكر','ok')}
+ else toast('تعذّر النسخ — انسخ الرابط من شريط العنوان','err')}
+function copyOld(v,btn){
+ try{var t=document.createElement('textarea');t.value=v;t.setAttribute('readonly','');t.style.cssText='position:fixed;top:0;left:0;opacity:0;pointer-events:none;font-size:16px';document.body.appendChild(t);t.select();try{t.setSelectionRange(0,v.length)}catch(e){}var r=document.execCommand('copy');document.body.removeChild(t);copyDone(btn,!!r)}catch(e){copyDone(btn,false)}}
+function copy(v,btn){
+ var p=null;try{if(navigator.clipboard&&navigator.clipboard.writeText)p=navigator.clipboard.writeText(v)}catch(e){p=null}
+ if(btn){btn.classList.add('is-ok')}   /* تأكيد لحظي مع الضغطة نفسها */
+ if(p&&p.then){p.then(function(){copyDone(btn,true)},function(){copyOld(v,btn)})}else copyOld(v,btn)}
+function build(){if(sheet)return sheet;var d=document.createElement('div');d.className='nbsg-bg';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','nbsg-t');
+ d.innerHTML='<div class="nbsg-sheet"><div class="nbsg-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div><h3 id="nbsg-t">كمّل مذاكرتك مع نبتيكس</h3><p>ملفاتك جاهزة. سجّل دخولك وهنبدأ الشرح فورًا من نفس المكان اللي وقفت عنده.</p><button type="button" class="nbsg-p" data-a="login">تسجيل الدخول</button><button type="button" class="nbsg-s" data-a="reg">إنشاء حساب جديد</button><button type="button" class="nbsg-x" data-a="close">مش دلوقتي</button></div>';
+ d.addEventListener('click',function(e){var b=e.target.closest('button[data-a]'),a=b&&b.getAttribute('data-a');if(e.target===d||a==='close'){hide(true);return}if(a==='login'||a==='reg')go(a)});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.classList.contains('on'))hide(true)});
+ document.body.appendChild(d);sheet=d;return d}
+function show(){var d=build();d.classList.add('on');var b=d.querySelector('.nbsg-p');setTimeout(function(){try{b.focus()}catch(e){}},50)}
+function hide(drop){if(sheet)sheet.classList.remove('on');if(drop)pending=null}
+function go(tab){hide(false);document.body.classList.add('nbsg-auth');try{openAuth(tab)}catch(e){document.body.classList.remove('nbsg-auth')}}
+function resume(){var fn=pending;pending=null;document.body.classList.remove('nbsg-auth');if(!fn)return;var n=0,t=setInterval(function(){n++;if(user()||n>50){clearInterval(t);if(!user())return;toast('تمام، بنكمّل شرح ملفاتك','ok');try{fn()}catch(e){}}},100)}
+window.NbGuestGate={need:function(fn){if(user()){try{fn()}catch(e){}return}pending=fn;show()}};
+try{if(typeof auth!=='undefined')auth.onAuthStateChanged(function(u){if(u&&pending)setTimeout(resume,600)})}catch(e){}
+new MutationObserver(function(){var ab=document.getElementById('auth-bg');if(ab&&!ab.classList.contains('on')&&document.body.classList.contains('nbsg-auth'))document.body.classList.remove('nbsg-auth')}).observe(document.body,{attributes:true,subtree:true,attributeFilter:['class']});
+/* link button in the Nabtex AI header + address-bar hash while «ذاكر» is open (same idea as the payment sheet link) */
+function ensureLink(){var bar=document.querySelector('.nbai-ov .nbai-bar');if(!bar||bar.querySelector('.nbsg-link'))return;
+ var b=document.createElement('button');b.type='button';b.className='nbsg-link';b.setAttribute('aria-label','نسخ رابط ذاكر');
+ b.innerHTML='<svg class="nbsg-ln" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.7-1.7"/></svg><svg class="nbsg-ck" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+ b.addEventListener('click',function(e){e.stopPropagation();copy(location.origin+location.pathname+HASH,b)});
+ var back=bar.querySelector('.nbai-back');back&&back.parentNode?back.parentNode.insertBefore(b,back.nextSibling):bar.appendChild(b)}
+function src(){try{return localStorage.getItem('nbai:src')}catch(e){return null}}
+function hashSync(){var ov=document.querySelector('.nbai-ov'),vis=!!(ov&&ov.offsetParent!==null||ov&&getComputedStyle(ov).display!=='none'&&ov.getBoundingClientRect().height>0),study=/study/.test(String(src()));
+ if(vis){ensureLink();if(study&&!open){open=true;if(location.hash!==HASH){prevHash=location.hash;try{history.replaceState(history.state,'',location.pathname+location.search+HASH)}catch(e){}}}}
+ else if(open){open=false;try{if(location.hash===HASH)history.replaceState(history.state,'',location.pathname+location.search+(prevHash&&prevHash!==HASH?prevHash:''))}catch(e){}prevHash=''}}
+setInterval(hashSync,400);
+})();
 </script>
 </body>
 </html>
