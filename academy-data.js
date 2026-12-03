@@ -2246,13 +2246,11 @@ function acRvDistHTML(c){
  var h='',i;
  for(i=5;i>=1;i--){
   var pc=c.count?Math.round(c.d[i]/c.count*100):0;
-  h+='<div class="acrv-dr"><span class="acrv-dn">'+i+' '+ACRV_STAR+'</span><span class="acrv-bar"><i data-w="'+pc+'%"></i></span><span class="acrv-dc">'+c.d[i]+'</span></div>'}
+  h+='<div class="acrv-dr"><span class="acrv-dn">'+i+' '+ACRV_STAR+'</span><span class="acrv-bar"><i data-w="'+pc+'%"></i></span><span class="acrv-dc">'+pc+'%</span></div>'}
  return '<div class="acrv-dist" role="group" aria-label="توزيع التقييمات">'+h+'</div>'}
 function acRvSummaryHTML(c){
- if(!c.count)return '<div class="acrv-empty"><span class="acrv-ro lg" aria-hidden="true"><span class="acrv-row">'+ACRV_STAR+ACRV_STAR+ACRV_STAR+ACRV_STAR+ACRV_STAR+'</span></span><div class="acrv-empty-t">لا توجد تقييمات بعد</div><div class="acrv-empty-s">كن أول من يقيّم هذه المحاضرة</div></div>';
- return '<div class="acrv-sum"><div class="acrv-big"><div class="acrv-avg" aria-label="المتوسط '+c.txt+' من 5">'+c.txt+'</div>'+acRvRo(c.avg,'lg')+'<div class="acrv-cnt">'+acRvCountTxt(c.count)+'</div></div>'+acRvDistHTML(c)+'</div>'+
-  '<div class="acrv-pn"><span class="acrv-chip pos">'+c.posPct+'% راضون <em>('+c.pos+' · 4–5 نجوم)</em></span>'+
-  '<span class="acrv-chip neg">'+c.negPct+'% غير راضين <em>('+c.neg+' · 1–2 نجمة)</em></span></div>'}
+ if(!c.count)return '';
+ return '<div class="acrv-sum"><div class="acrv-big"><div class="acrv-avg" aria-label="المتوسط '+c.txt+' من 5">'+c.txt+'</div>'+acRvRo(c.avg,'md')+'</div>'+acRvDistHTML(c)+'</div>'}
 function acRvPickHTML(sel){
  var h='',i;
  for(i=1;i<=5;i++)h+='<button type="button" class="acrv-s'+(i<=sel?' on':'')+'" role="radio" aria-checked="'+(i===sel?'true':'false')+'" aria-label="'+i+(i===1?' نجمة':' نجوم')+' — '+ACRV_WORDS[i]+'" tabindex="'+((sel?i===sel:i===1)?0:-1)+'" data-v="'+i+'" onclick="NAcademy.rv.pick('+i+')" onmouseenter="NAcademy.rv.hover('+i+')">'+ACRV_STAR+'</button>';
@@ -2261,20 +2259,21 @@ function acRvFormHTML(own,en){
  if(en&&en.why==='guest')return '<div class="acrv-note"><div><b>سجّل دخولك لتقيّم المحاضرة</b><span>التقييم اختياري ومش هيأثر على تقدمك.</span></div><button type="button" class="acad-btn acad-btn-primary" onclick="NAcademy.rv.login()">تسجيل الدخول</button></div>';
  if(!en||!en.ok)return '<div class="acrv-note"><div><b>'+(en&&en.why==='err'?'تعذّر التحقق من اشتراكك الآن':'التقييم متاح للمشتركين في الدورة')+'</b><span>'+(en&&en.why==='err'?'جرّب مرة أخرى بعد قليل.':'تقدر تشوف آراء الطلاب وتتابع المحاضرة عادي.')+'</span></div></div>';
  var sel=own?own.rating:0;
- return '<div class="acrv-form">'+
+ return '<div class="acrv-form'+(sel?' acrv-open':'')+'">'+
   '<div class="acrv-ft">'+(own?'تقييمك':'قيّم هذه المحاضرة')+'<span class="acrv-opt">'+(own?'يمكنك تعديله أو حذفه':'اختياري')+'</span></div>'+
   '<div class="acrv-pick" id="acrv-pick" role="radiogroup" aria-label="تقييمك للمحاضرة من 1 إلى 5" onkeydown="NAcademy.rv.key(event)" onmouseleave="NAcademy.rv.hover(0)">'+acRvPickHTML(sel)+'</div>'+
   '<div class="acrv-hint" id="acrv-hint" aria-live="polite">'+(sel?ACRV_WORDS[sel]:'اضغط على النجوم للتقييم')+'</div>'+
-  '<textarea class="acrv-ta" id="acrv-cm" rows="3" maxlength="'+ACRV_MAX+'" placeholder="اكتب رأيك في المحاضرة (اختياري)" aria-label="تعليق اختياري" oninput="NAcademy.rv.cnt()"></textarea>'+
+  '<div class="acrv-more">'+
+  '<textarea class="acrv-ta" id="acrv-cm" rows="2" maxlength="'+ACRV_MAX+'" placeholder="اكتب رأيك في المحاضرة (اختياري)" aria-label="تعليق اختياري" oninput="NAcademy.rv.cnt()"></textarea>'+
   '<div class="acrv-row2"><span class="acrv-cc" id="acrv-cc">0/'+ACRV_MAX+'</span><div class="acrv-acts">'+
   (own?'<button type="button" class="acrv-del" id="acrv-del" onclick="NAcademy.rv.del()">حذف تقييمي</button>':'')+
   '<button type="button" class="acad-btn acad-btn-primary acrv-send" id="acrv-send" onclick="NAcademy.rv.send()" disabled>'+(own?'حفظ التعديل':'إرسال التقييم')+'</button></div></div>'+
-  '<div class="acrv-msg" id="acrv-msg" role="status" aria-live="polite"></div></div>'}
+  '<div class="acrv-msg" id="acrv-msg" role="status" aria-live="polite"></div></div></div>'}
 function acRvPaint(el,cid,lid,c,own,en){
  acRvDefs();
  ACRV.pick=own?own.rating:0;ACRV.base=own?{r:own.rating,c:own.comment||''}:null;ACRV.ask=false;
- el.setAttribute('aria-busy','false');
- el.innerHTML='<div class="acrv-hd"><div class="acrv-ttl">تقييم المحاضرة</div><div class="acrv-sub">رأي الطلاب الحقيقي</div></div>'+
+ el.setAttribute('aria-busy','false');el.className='acrv'+(c.count?'':' acrv-nosum');
+ el.innerHTML='<div class="acrv-hd"><div class="acrv-ttl">تقييم المحاضرة</div><div class="acrv-sub">'+(c.count?'رأي الطلاب الحقيقي':'رأيك يهمّنا')+'</div></div>'+
   acRvSummaryHTML(c)+acRvFormHTML(own,en)+
   (c.count?'<div class="acrv-lst"><button type="button" class="acrv-link" id="acrv-lbtn" aria-expanded="false" onclick="NAcademy.rv.list()">عرض آراء الطلاب</button><div id="acrv-cards"></div></div>':'');
  var ta=document.getElementById('acrv-cm');
@@ -2328,6 +2327,7 @@ function acRvDo(rating,comment,okMsg){
 var ACRV_API={
  pick:function(n){
   if(ACRV.busy)return;ACRV.pick=n;acRvStars(n);acRvStars(0,'pv');
+  var fm=document.querySelector('.acrv-form');if(fm)fm.classList.add('acrv-open');
   var h=document.getElementById('acrv-hint');if(h)h.textContent=ACRV_WORDS[n];
   var bs=document.querySelectorAll('#acrv-pick .acrv-s');
   for(var i=0;i<n;i++){bs[i].classList.remove('pop');bs[i].style.animationDelay='';(function(b,k){setTimeout(function(){b.classList.add('pop')},k*45)})(bs[i],i)}
@@ -2408,9 +2408,9 @@ ACRV_API.rank=acRvRank;ACRV_API.courseStats=acRvCourses;
 function acRvSatShell(){return '<div id="acrv-sat"></div>'}
 function acRvSatHTML(c){
  var segs='',i;
- for(i=5;i>=1;i--)if(c.d[i])segs+='<i style="flex:'+c.d[i]+'" class="s'+i+'" title="'+i+' ★: '+c.d[i]+'"></i>';
- return '<div class="acrv-sat" role="group" aria-label="رضا الطلاب عن الدورة"><div class="acrv-sat-l"><div class="acrv-avg sm">'+c.txt+'</div>'+acRvRo(c.avg,'')+'</div>'+
-  '<div class="acrv-sat-r"><div class="acrv-sat-t">رضا الطلاب عن محاضرات الدورة</div><div class="acrv-sat-s">'+acRvCountTxt(c.count)+' على المحاضرات · '+c.posPct+'% راضون'+(c.neg?' · '+c.negPct+'% غير راضين':'')+'</div><div class="acrv-seg" aria-hidden="true">'+segs+'</div></div></div>'}
+ for(i=5;i>=1;i--)if(c.d[i])segs+='<i style="flex:'+c.d[i]+'" class="s'+i+'"></i>';
+ return '<div class="acrv-sat" role="group" aria-label="تقييم الطلاب لمحاضرات الدورة"><div class="acrv-sat-l"><div class="acrv-avg sm">'+c.txt+'</div>'+acRvRo(c.avg,'')+'</div>'+
+  '<div class="acrv-sat-r"><div class="acrv-sat-t">تقييم الطلاب لمحاضرات الدورة</div><div class="acrv-seg" aria-hidden="true">'+segs+'</div></div></div>'}
 /* بيتنادى بعد أي رسم لصفحة المسار / الكورس: بيضيف مؤشرات الرضا للكروت ويرتّب «الكورسات المقترحة» في مكانها (DOM فقط — مفيش إعادة رسم) */
 function acRvDecorate(){
  var v=AC.view;if(v!=='path'&&v!=='home'&&v!=='info')return;
@@ -2426,8 +2426,8 @@ function acRvDecorate(){
      var id=idOf(cards[i]),c=id?acRvCalc(m[id]):null,meta=cards[i].querySelector('.acad-cat-card-meta');
      if(!c||!c.count||!meta||meta.querySelector('.acrv-cchip'))continue;
      var s=document.createElement('span');s.className='acad-chip-pro gold acrv-cchip';
-     s.setAttribute('aria-label','متوسط '+c.txt+' من 5 من '+acRvCountTxt(c.count));
-     s.innerHTML=ACRV_STAR+c.txt+'<em>('+c.count+')</em>';meta.appendChild(s)}
+     s.setAttribute('aria-label','متوسط التقييم '+c.txt+' من 5');
+     s.innerHTML=ACRV_STAR+c.txt;meta.appendChild(s)}
    }else{
     var sat=document.getElementById('acrv-sat'),cc=acRvCalc(m[AC_CID]);
     if(sat&&cc.count)sat.innerHTML=acRvSatHTML(cc);
@@ -2439,7 +2439,7 @@ function acRvDecorate(){
      rows.forEach(function(r){
       var c2=acRvCalc(m[idOf(r)]),dur=r.querySelector('.acad-lesson-dur');
       if(!c2.count||!dur||dur.querySelector('.acrv-mini'))return;
-      var t=document.createElement('span');t.className='acrv-mini';t.innerHTML='&nbsp;·&nbsp;'+ACRV_STAR+c2.txt+' <em>('+c2.count+')</em>';dur.appendChild(t)})}
+      var t=document.createElement('span');t.className='acrv-mini';t.innerHTML='&nbsp;·&nbsp;'+ACRV_STAR+c2.txt;dur.appendChild(t)})}
    }
   }catch(e){}})}
 

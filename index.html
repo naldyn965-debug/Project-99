@@ -9823,113 +9823,103 @@ body.modal-open { overflow: hidden; }
 
 <style id="acrv-css">
 /* ═══ LECTURE RATINGS · تقييم المحاضرات — كل الكلاسات scoped بـ .acrv* ═══ */
-.acrv{--acrv-off:#e7e2d6;--acrv-ink:#8a5a0c;margin:28px 0 6px;padding:22px 18px 20px;background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--s2);color:var(--ink);font-family:var(--f-ui)}
-[data-dark] .acrv{--acrv-off:#2c3a2f;--acrv-ink:#e5a343}
+.acrv{--acrv-off:#e9e4d8;--acrv-ink:#8a5a0c;margin:22px 0 6px;padding:16px 16px 14px;background:linear-gradient(180deg,#fffcf4 0,var(--card) 120px);border:1px solid var(--line);border-radius:22px;box-shadow:var(--s2);color:var(--ink);font-family:var(--f-ui)}
+[data-dark] .acrv{--acrv-off:#2c3a2f;--acrv-ink:#e5a343;background:var(--card)}
 .acrv *{box-sizing:border-box}
-.acrv-hd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:16px}
-.acrv-ttl{font-size:17px;font-weight:800;color:var(--ink)}
-.acrv-sub{font-size:12px;font-weight:600;color:var(--muted)}
+.acrv-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.acrv-ttl{font-size:15.5px;font-weight:800;color:var(--ink)}
+.acrv-sub{font-size:11.5px;font-weight:600;color:var(--muted)}
 /* نجوم القراءة (تعبئة جزئية بالمتوسط الفعلي) */
 .acrv-i{width:var(--sz,16px);height:var(--sz,16px);flex:none;display:block}
-.acrv-i path{fill:var(--acrv-off,#e7e2d6);stroke:var(--acrv-off,#e7e2d6);stroke-width:1.2;stroke-linejoin:round;transition:fill .2s,stroke .2s}
+.acrv-i path{fill:var(--acrv-off,#e9e4d8);stroke:var(--acrv-off,#e9e4d8);stroke-width:1.2;stroke-linejoin:round;transition:fill .2s,stroke .2s}
 .acrv-ro{position:relative;display:inline-flex;vertical-align:middle;--sz:16px}
-.acrv-ro.lg{--sz:22px}.acrv-ro.sm{--sz:14px}
+.acrv-ro.md{--sz:15px}.acrv-ro.sm{--sz:13px}
 .acrv-row{display:flex;gap:2px;width:max-content}
 .acrv-ro-f{position:absolute;top:0;bottom:0;inset-inline-start:0;overflow:hidden}
 .acrv-ro-f .acrv-i path{fill:url(#acrv-g);stroke:#c9871a;stroke-width:.9}
-/* الملخص */
-.acrv-sum{display:grid;grid-template-columns:1fr;gap:18px;align-items:center}
-.acrv-big{text-align:center}
-.acrv-avg{font-size:50px;line-height:1;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.5px}
-.acrv-avg.sm{font-size:34px}
-.acrv-big .acrv-ro{margin:10px 0 6px}
-.acrv-cnt{font-size:12.5px;font-weight:700;color:var(--muted)}
-.acrv-dist{display:grid;gap:7px}
-.acrv-dr{display:grid;grid-template-columns:34px 1fr 34px;align-items:center;gap:9px;font-size:12px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
-.acrv-dn{display:inline-flex;align-items:center;gap:3px}
-.acrv-dn .acrv-i{--sz:12px}.acrv-dn .acrv-i path{fill:#d4921c;stroke:#d4921c}
+/* الملخص: المتوسط جنب التوزيع (مضغوط) */
+.acrv-sum{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
+.acrv-big{display:grid;justify-items:center;gap:7px;min-width:84px}
+.acrv-avg{font-size:40px;line-height:1;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.acrv-avg.sm{font-size:30px}
+.acrv-dist{display:grid;gap:5px}
+.acrv-dr{display:grid;grid-template-columns:26px 1fr 36px;align-items:center;gap:8px;font-size:11px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.acrv-dn{display:inline-flex;align-items:center;gap:2px}
+.acrv-dn .acrv-i{--sz:10px}.acrv-dn .acrv-i path{fill:#d4921c;stroke:#d4921c}
 .acrv-dc{text-align:end}
-.acrv-bar{display:block;height:8px;border-radius:99px;background:var(--acrv-off);overflow:hidden}
+.acrv-bar{display:block;height:6px;border-radius:99px;background:var(--acrv-off);overflow:hidden}
 .acrv-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#d4921c,#f4c258);transition:width .9s var(--ease-out)}
-.acrv-pn{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.acrv-chip{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:99px;font-size:12.5px;font-weight:800;border:1px solid transparent}
-.acrv-chip em{font-style:normal;font-weight:600;opacity:.8;font-size:11.5px}
-.acrv-chip.pos{background:var(--gold-pale);color:var(--acrv-ink);border-color:rgba(201,135,26,.28)}
-.acrv-chip.neg{background:#fbf1ef;color:#a4402f;border-color:rgba(192,57,43,.16)}
-[data-dark] .acrv-chip.neg{background:rgba(192,57,43,.14);color:#e58a7c}
-[data-dark] .acrv-chip.pos{background:rgba(201,135,26,.14)}
-.acrv-empty{display:grid;justify-items:center;gap:6px;padding:6px 0 4px;text-align:center}
-.acrv-empty .acrv-ro{--sz:26px;opacity:.7}
-.acrv-empty-t{font-size:15px;font-weight:800}
-.acrv-empty-s{font-size:12.5px;font-weight:600;color:var(--muted)}
 /* نموذج التقييم */
-.acrv-form{margin-top:20px;padding-top:18px;border-top:1px dashed var(--line2)}
-.acrv-ft{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14.5px;font-weight:800}
-.acrv-opt{font-size:11.5px;font-weight:700;color:var(--muted);background:var(--bg2);padding:3px 10px;border-radius:99px}
-.acrv-pick{display:flex;gap:4px;justify-content:center;margin:12px 0 4px}
-.acrv-s{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:transparent;transition:transform .2s var(--ease-spring),background .2s;touch-action:manipulation}
-.acrv-s .acrv-i{--sz:34px}
+.acrv-form{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.acrv-nosum .acrv-form,.acrv-nosum .acrv-note{margin-top:0;padding-top:0;border-top:0}
+.acrv-ft{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13.5px;font-weight:800}
+.acrv-opt{font-size:11px;font-weight:700;color:var(--muted);background:var(--bg2);padding:3px 9px;border-radius:99px}
+.acrv-pick{display:flex;gap:2px;justify-content:center;margin:6px 0 0}
+.acrv-s{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:transparent;transition:transform .2s var(--ease-spring);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.acrv-s .acrv-i{--sz:32px}
 .acrv-s.on .acrv-i path,.acrv-s.pv .acrv-i path{fill:url(#acrv-g);stroke:#c9871a;stroke-width:.9}
-.acrv-s.on{background:rgba(201,135,26,.07)}
+.acrv-s.on .acrv-i,.acrv-s.pv .acrv-i{filter:drop-shadow(0 2px 5px rgba(201,135,26,.32))}
 .acrv-s:active{transform:scale(.88)}
 .acrv-s:focus-visible{outline:2px solid #c9871a;outline-offset:2px}
 @media(hover:hover){.acrv-s:hover{transform:translateY(-2px)}}
 .acrv-s.pop .acrv-i{animation:acrvPop .55s var(--ease-spring)}
 @keyframes acrvPop{0%{transform:scale(.6) rotate(-14deg)}55%{transform:scale(1.28) rotate(7deg)}100%{transform:scale(1) rotate(0)}}
-.acrv-hint{min-height:20px;text-align:center;font-size:13px;font-weight:700;color:var(--acrv-ink);margin-bottom:10px}
-.acrv-ta{display:block;width:100%;min-height:88px;resize:vertical;padding:12px 14px;border:1.5px solid var(--line2);border-radius:16px;background:var(--bg);color:var(--ink);font:500 16px/1.7 var(--f-ui);transition:border-color .2s,box-shadow .2s}
+.acrv-hint{min-height:18px;text-align:center;font-size:12.5px;font-weight:700;color:var(--acrv-ink)}
+.acrv-more{display:none}
+.acrv-open .acrv-more{display:block;margin-top:8px;animation:acrvIn .3s var(--ease-out) both}
+.acrv-ta{display:block;width:100%;min-height:64px;resize:none;padding:10px 12px;border:1.5px solid var(--line2);border-radius:14px;background:var(--bg);color:var(--ink);font:500 16px/1.65 var(--f-ui);transition:border-color .2s,box-shadow .2s}
 .acrv-ta::placeholder{color:var(--muted);opacity:.8}
 .acrv-ta:focus{border-color:#d4921c;box-shadow:0 0 0 3px rgba(212,146,28,.16)}
-.acrv-row2{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;flex-wrap:wrap}
-.acrv-cc{font-size:11.5px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
-.acrv-acts{display:flex;align-items:center;gap:10px;margin-inline-start:auto}
-.acrv .acrv-send{min-height:46px;padding:11px 26px;justify-content:center;position:relative}
+.acrv-row2{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;flex-wrap:wrap}
+.acrv-cc{font-size:11px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.acrv-acts{display:flex;align-items:center;gap:8px;margin-inline-start:auto}
+.acrv .acrv-send{min-height:42px;padding:9px 22px;justify-content:center;position:relative}
 .acrv .acrv-send[disabled]{opacity:.42;cursor:not-allowed;box-shadow:none}
 .acrv .acrv-send.is-busy{color:transparent}
 .acrv .acrv-send.is-busy::after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;animation:acrvSpin .7s linear infinite}
 @keyframes acrvSpin{to{transform:rotate(360deg)}}
-.acrv-del{font-size:12.5px;font-weight:700;color:var(--muted);padding:10px 6px;text-decoration:underline;text-underline-offset:3px}
+.acrv-del{font-size:12px;font-weight:700;color:var(--muted);padding:10px 6px;text-decoration:underline;text-underline-offset:3px}
 .acrv-del.ask{color:#b4432f;text-decoration:none;font-weight:800}
-.acrv-msg{min-height:18px;margin-top:10px;font-size:12.5px;font-weight:700;color:var(--muted);text-align:center}
+.acrv-msg{min-height:16px;margin-top:8px;font-size:12px;font-weight:700;color:var(--muted);text-align:center}
 .acrv-msg.ok{color:var(--brand)}.acrv-msg.err{color:#b4432f}
-.acrv-note{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:18px;padding:14px 16px;border-radius:18px;background:var(--bg2);border:1px solid var(--line)}
-.acrv-note b{display:block;font-size:13.5px;font-weight:800}
-.acrv-note span{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-top:2px}
+.acrv-note{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;padding:12px 14px;border-radius:16px;background:var(--bg2);border:1px solid var(--line)}
+.acrv-note b{display:block;font-size:13px;font-weight:800}
+.acrv-note span{display:block;font-size:11.5px;font-weight:600;color:var(--muted);margin-top:2px}
 /* آراء الطلاب */
-.acrv-lst{margin-top:18px}
-.acrv-link{display:block;margin:0 auto;padding:10px 18px;font-size:13px;font-weight:800;color:var(--acrv-ink);border-radius:99px;background:var(--gold-pale);border:1px solid rgba(201,135,26,.25)}
+.acrv-lst{margin-top:12px}
+.acrv-link{display:block;margin:0 auto;padding:8px 16px;font-size:12.5px;font-weight:800;color:var(--acrv-ink);border-radius:99px;background:var(--gold-pale);border:1px solid rgba(201,135,26,.25)}
 [data-dark] .acrv-link{background:rgba(201,135,26,.12)}
 #acrv-cards{display:grid;gap:10px;margin-top:12px}
-.acrv-card{display:flex;gap:12px;padding:14px;border:1px solid var(--line);border-radius:18px;background:var(--bg);animation:acrvIn .35s var(--ease-out) both}
+.acrv-card{display:flex;gap:12px;padding:13px;border:1px solid var(--line);border-radius:16px;background:var(--bg);animation:acrvIn .35s var(--ease-out) both}
 @keyframes acrvIn{from{opacity:0;transform:translateY(6px)}}
-.acrv-av{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;color:var(--acrv-ink);background:var(--gold-pale);border:1px solid rgba(201,135,26,.3)}
+.acrv-av{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;color:var(--acrv-ink);background:var(--gold-pale);border:1px solid rgba(201,135,26,.3)}
 .acrv-cb{min-width:0;flex:1}
 .acrv-ch{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
-.acrv-ch b{font-size:13.5px;font-weight:800}
+.acrv-ch b{font-size:13px;font-weight:800}
 .acrv-me{font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:99px;background:var(--brand-mist);color:var(--brand)}
-.acrv-cd{font-size:11.5px;font-weight:600;color:var(--muted);margin-inline-start:auto}
-.acrv-ct{margin-top:7px;font-size:13.5px;line-height:1.8;color:var(--ink2);overflow-wrap:anywhere;white-space:pre-wrap}
+.acrv-cd{font-size:11px;font-weight:600;color:var(--muted);margin-inline-start:auto}
+.acrv-ct{margin-top:6px;font-size:13px;line-height:1.8;color:var(--ink2);overflow-wrap:anywhere;white-space:pre-wrap}
+.acrv-empty-s{font-size:12.5px;font-weight:600;color:var(--muted)}
 /* skeleton */
-.acrv-sk i{display:block;height:13px;border-radius:8px;margin:11px 0;background:linear-gradient(90deg,var(--line) 25%,var(--bg3) 50%,var(--line) 75%);background-size:200% 100%;animation:acrvSh 1.3s linear infinite}
+.acrv-sk i{display:block;height:12px;border-radius:8px;margin:10px 0;background:linear-gradient(90deg,var(--line) 25%,var(--bg3) 50%,var(--line) 75%);background-size:200% 100%;animation:acrvSh 1.3s linear infinite}
 @keyframes acrvSh{to{background-position:-200% 0}}
-/* مؤشر رضا الطلاب على مستوى الكورس */
-#acrv-sat:not(:empty){margin-top:20px}
-.acrv-sat{display:flex;align-items:center;gap:18px;padding:16px 18px;background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--s2);font-family:var(--f-ui)}
+/* مؤشر تقييم الطلاب على مستوى الكورس */
+#acrv-sat:not(:empty){margin-top:18px}
+.acrv-sat{display:flex;align-items:center;gap:16px;padding:14px 16px;background:linear-gradient(180deg,#fffcf4 0,var(--card) 100px);border:1px solid var(--line);border-radius:22px;box-shadow:var(--s2);font-family:var(--f-ui)}
+[data-dark] .acrv-sat{background:var(--card)}
 .acrv-sat-l{display:grid;justify-items:center;gap:6px;flex:none}
 .acrv-sat-r{min-width:0;flex:1}
-.acrv-sat-t{font-size:14px;font-weight:800}
-.acrv-sat-s{font-size:12px;font-weight:600;color:var(--muted);margin:3px 0 10px}
-.acrv-seg{display:flex;height:7px;border-radius:99px;overflow:hidden;gap:2px;background:var(--acrv-off,#e7e2d6)}
+.acrv-sat-t{font-size:13px;font-weight:800;margin-bottom:9px}
+.acrv-seg{display:flex;height:6px;border-radius:99px;overflow:hidden;gap:2px;background:var(--acrv-off,#e9e4d8)}
 .acrv-seg i{display:block;min-width:4px}
 .acrv-seg .s5{background:#d4921c}.acrv-seg .s4{background:#e6b04a}.acrv-seg .s3{background:#efd08e}.acrv-seg .s2{background:#e6b8ac}.acrv-seg .s1{background:#d58a7a}
 .acrv-cchip{color:#8a5a0c!important;background:var(--gold-pale)!important}
 .acrv-cchip .acrv-i{--sz:13px;width:13px;height:13px}.acrv-cchip .acrv-i path{fill:#d4921c;stroke:#d4921c}
-.acrv-cchip em,.acrv-mini em{font-style:normal;font-weight:600;opacity:.75}
-.acrv-mini{display:inline-flex;align-items:center;gap:3px;color:#8a5a0c;font-weight:800}
+.acrv-mini{display:inline-flex;align-items:center;gap:3px;color:#8a5a0c;font-weight:800;margin-inline-start:6px}
 .acrv-mini .acrv-i{--sz:12px}.acrv-mini .acrv-i path{fill:#d4921c;stroke:#d4921c}
 [data-dark] .acrv-cchip,[data-dark] .acrv-mini{color:#e5a343!important}
-@media(min-width:560px){.acrv{padding:26px 28px 24px}.acrv-sum{grid-template-columns:170px 1fr;gap:30px}}
-@media(max-width:380px){.acrv-s{width:44px;height:44px}.acrv-s .acrv-i{--sz:30px}.acrv-avg{font-size:44px}.acrv-sat{gap:12px;padding:14px}}
+@media(min-width:560px){.acrv{padding:20px 24px 18px}.acrv-sum{gap:30px}}
+@media(max-width:380px){.acrv-s{width:42px;height:42px}.acrv-s .acrv-i{--sz:30px}.acrv-avg{font-size:36px}.acrv-sum{gap:14px}.acrv-sat{gap:12px;padding:12px 14px}}
 @media(prefers-reduced-motion:reduce){.acrv *,.acrv-card{animation:none!important;transition:none!important}}
 </style>
 <script src="academy-data.js?v=10"></script>
