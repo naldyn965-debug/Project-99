@@ -9823,7 +9823,7 @@ body.modal-open { overflow: hidden; }
 
 <style id="acrv-css">
 /* ═══ LECTURE RATINGS · آراء الطلاب — كل الكلاسات scoped بـ .acrv* ═══ */
-.acrv{--acrv-off:#ebe6da;--acrv-ink:#8a5a0c;--acrv-gold:#d4921c;margin:22px 0 6px;padding:18px 16px 16px;background:radial-gradient(120% 150px at 50% -20px,rgba(252,236,196,.55),transparent 72%),var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:0 1px 2px rgba(20,40,28,.04),0 14px 30px -18px rgba(20,40,28,.22);color:var(--ink);font-family:var(--f-ui)}
+.acrv{--acrv-off:#ebe6da;--acrv-ink:#8a5a0c;--acrv-gold:#d4921c;margin:22px 0 6px;padding:18px 16px 16px;background:radial-gradient(120% 150px at 50% -20px,rgba(250,240,214,.32),transparent 70%),var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:0 1px 2px rgba(20,40,28,.04),0 14px 30px -18px rgba(20,40,28,.22);color:var(--ink);font-family:var(--f-ui)}
 [data-dark] .acrv{--acrv-off:#2c3a2f;--acrv-ink:#e5a343;background:var(--card)}
 .acrv *{box-sizing:border-box}
 .acrv-fx{animation:acrvCard .55s var(--ease-out) both}
@@ -9834,8 +9834,8 @@ body.modal-open { overflow: hidden; }
 @keyframes acrvIn{from{opacity:0;transform:translateY(8px)}}
 .acrv-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
 .acrv-ttl{font-size:16px;font-weight:800;color:var(--ink)}
-.acrv-sub{font-size:11.5px;font-weight:700;color:var(--acrv-ink);background:var(--gold-pale);border:1px solid rgba(201,135,26,.2);padding:3px 10px;border-radius:99px}
-[data-dark] .acrv-sub{background:rgba(201,135,26,.12)}
+.acrv-sub{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--muted)}
+.acrv-sub svg{color:var(--acrv-gold);flex:none}
 /* النجوم: أطراف مدوّرة + تدرّج ذهبي */
 .acrv-i{width:var(--sz,16px);height:var(--sz,16px);flex:none;display:block;overflow:visible}
 .acrv-i path{fill:var(--acrv-off,#ebe6da);stroke:var(--acrv-off,#ebe6da);stroke-width:1.7;stroke-linejoin:round;transition:fill .25s,stroke .25s}
@@ -9911,7 +9911,9 @@ body.modal-open { overflow: hidden; }
 .acrv-cb{min-width:0;flex:1}
 .acrv-ch{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:5px}
 .acrv-ch b{font-size:13px;font-weight:800}
-.acrv-me{font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:99px;background:var(--gold-pale);color:var(--acrv-ink);border:1px solid rgba(201,135,26,.25)}
+.acrv-me{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;color:var(--acrv-ink)}
+.acrv-me::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--acrv-gold);box-shadow:0 0 0 3px rgba(212,146,28,.18)}
+.acrv-card.mine{border-color:rgba(201,135,26,.38);background:linear-gradient(180deg,rgba(252,240,210,.35),transparent 70%),var(--bg)}
 .acrv-cd{font-size:11px;font-weight:600;color:var(--muted);margin-inline-start:auto}
 .acrv-ct{margin-top:6px;font-size:13px;line-height:1.8;color:var(--ink2);overflow-wrap:anywhere;white-space:pre-wrap}
 .acrv-empty-s{font-size:12.5px;font-weight:600;color:var(--muted)}
@@ -9919,7 +9921,7 @@ body.modal-open { overflow: hidden; }
 @keyframes acrvSh{to{background-position:-200% 0}}
 /* مؤشر تقييم الطلاب على مستوى الكورس */
 #acrv-sat:not(:empty){margin-top:18px}
-.acrv-sat{display:flex;align-items:center;gap:16px;padding:14px 16px;background:radial-gradient(120% 120px at 50% -20px,rgba(252,236,196,.5),transparent 72%),var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 14px 30px -20px rgba(20,40,28,.25);font-family:var(--f-ui)}
+.acrv-sat{display:flex;align-items:center;gap:16px;padding:14px 16px;background:radial-gradient(120% 120px at 50% -20px,rgba(250,240,214,.3),transparent 70%),var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 14px 30px -20px rgba(20,40,28,.25);font-family:var(--f-ui)}
 [data-dark] .acrv-sat{background:var(--card)}
 .acrv-sat-l{display:grid;justify-items:center;gap:6px;flex:none}
 .acrv-sat-r{min-width:0;flex:1}

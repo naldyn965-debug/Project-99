@@ -2140,6 +2140,7 @@ var ACRV={st:{},own:{},lst:{},crs:null,crsAt:0,crsP:null,paid:null,busy:false,pi
 var ACRV_FREE=['pest','food-quality','ag-english','land-reclamation']; /* لازم تطابق rvFree في firestore.rules */
 var ACRV_TTL=60000,ACRV_CTTL=600000,ACRV_PAGE=10,ACRV_MAX=600;
 var ACRV_STAR='<svg class="acrv-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.00 3.30 L14.56 9.38 L21.13 9.93 L16.14 14.24 L17.64 20.67 L12.00 17.25 L6.36 20.67 L7.86 14.24 L2.87 9.93 L9.44 9.38z"/></svg>';
+var ACRV_PPL='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.6 5.5-4.6s4.9 1.6 5.5 4.6"/><path d="M16 5.2a3.2 3.2 0 010 5.6M17.5 14.6c1.8.5 3 1.9 3.5 4.4"/></svg>';
 var ACRV_TRASH='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 002 2h6a2 2 0 002-2l1-12M9 7V4h6v3"/></svg>';
 var ACRV_WORDS=['','ضعيفة','مقبولة','جيدة','جيدة جداً','ممتازة'];
 function acRvUid(){return(typeof currentUser!=='undefined'&&currentUser&&currentUser.uid)?currentUser.uid:null}
@@ -2273,7 +2274,7 @@ function acRvPaint(el,cid,lid,c,own,en){
  acRvDefs();
  ACRV.pick=own?own.rating:0;ACRV.base=own?{r:own.rating,c:own.comment||''}:null;ACRV.ask=false;
  el.setAttribute('aria-busy','false');var first=!el.__acrvSeen;el.__acrvSeen=1;el.className='acrv'+(first?' acrv-fx':'')+(c.count?'':' acrv-nosum');
- el.innerHTML='<div class="acrv-hd"><div class="acrv-ttl">تقييم المحاضرة</div><div class="acrv-sub">'+(c.count?'آراء الطلاب':'رأيك يهمّنا')+'</div></div>'+
+ el.innerHTML='<div class="acrv-hd"><div class="acrv-ttl">تقييم المحاضرة</div><div class="acrv-sub">'+ACRV_PPL+(c.count?'آراء الطلاب':'رأيك يهمّنا')+'</div></div>'+
   acRvSummaryHTML(c)+acRvFormHTML(own,en)+
   (c.count?'<div class="acrv-lst"><button type="button" class="acrv-link" id="acrv-lbtn" aria-expanded="false" onclick="NAcademy.rv.list()">عرض آراء الطلاب</button><div id="acrv-cards"></div></div>':'');
  var ta=document.getElementById('acrv-cm');
@@ -2378,7 +2379,7 @@ function acRvCards(cid,lid){
  var me=acRvUid(),h='';
  L.rows.forEach(function(r){
   var x=r.d||{},nm=acRvEsc(x.name||'طالب'),ini=acRvEsc(String(x.name||'ط').trim().charAt(0)||'ط');
-  h+='<article class="acrv-card"><div class="acrv-av" aria-hidden="true">'+ini+'</div><div class="acrv-cb"><div class="acrv-ch"><b>'+nm+'</b>'+(r.id===me?'<span class="acrv-me">تقييمك</span>':'')+'<span class="acrv-cd">'+acRvWhen(x.updatedAt)+'</span></div>'+
+  h+='<article class="acrv-card'+(r.id===me?' mine':'')+'"><div class="acrv-av" aria-hidden="true">'+ini+'</div><div class="acrv-cb"><div class="acrv-ch"><b>'+nm+'</b>'+(r.id===me?'<span class="acrv-me">تقييمك</span>':'')+'<span class="acrv-cd">'+acRvWhen(x.updatedAt)+'</span></div>'+
    acRvRo(Number(x.rating)||0,'sm')+(x.comment?'<p class="acrv-ct">'+acRvEsc(x.comment)+'</p>':'')+'</div></article>'});
  if(L.busy)h+='<div class="acrv-sk" aria-hidden="true"><i style="width:60%"></i><i style="width:90%"></i></div>';
  else if(L.err)h+='<div class="acrv-note"><div><b>تعذّر تحميل الآراء</b></div><button type="button" class="acad-btn acad-btn-ghost" onclick="NAcademy.rv.more()">إعادة المحاولة</button></div>';
