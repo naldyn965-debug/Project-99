@@ -2139,7 +2139,8 @@ content+acRvShell(ls.id)+
 var ACRV={st:{},own:{},lst:{},crs:null,crsAt:0,crsP:null,paid:null,busy:false,pick:0,base:null,ask:false};
 var ACRV_FREE=['pest','food-quality','ag-english','land-reclamation']; /* لازم تطابق rvFree في firestore.rules */
 var ACRV_TTL=60000,ACRV_CTTL=600000,ACRV_PAGE=10,ACRV_MAX=600;
-var ACRV_STAR='<svg class="acrv-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 7.2H22l-6.1 4.4 2.3 7.2-6.2-4.5-6.2 4.5 2.3-7.2L2 9.2h7.6z"/></svg>';
+var ACRV_STAR='<svg class="acrv-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.00 3.30 L14.56 9.38 L21.13 9.93 L16.14 14.24 L17.64 20.67 L12.00 17.25 L6.36 20.67 L7.86 14.24 L2.87 9.93 L9.44 9.38z"/></svg>';
+var ACRV_TRASH='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 002 2h6a2 2 0 002-2l1-12M9 7V4h6v3"/></svg>';
 var ACRV_WORDS=['','ضعيفة','مقبولة','جيدة','جيدة جداً','ممتازة'];
 function acRvUid(){return(typeof currentUser!=='undefined'&&currentUser&&currentUser.uid)?currentUser.uid:null}
 function acRvDb(){return(typeof db!=='undefined'&&db)?db:null}
@@ -2173,13 +2174,13 @@ function acRvDefs(){
  if(document.getElementById('acrv-defs'))return;
  var d=document.createElement('div');d.id='acrv-defs';d.setAttribute('aria-hidden','true');
  d.style.cssText='position:absolute;width:0;height:0;overflow:hidden';
- d.innerHTML='<svg width="0" height="0" focusable="false"><defs><linearGradient id="acrv-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8cd6a"/><stop offset="1" stop-color="#d4921c"/></linearGradient></defs></svg>';
+ d.innerHTML='<svg width="0" height="0" focusable="false"><defs><linearGradient id="acrv-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdda86"/><stop offset=".55" stop-color="#f2ba43"/><stop offset="1" stop-color="#d9931b"/></linearGradient></defs></svg>';
  document.body.appendChild(d)}
 /* صف نجوم للعرض (للقراءة بس) — تعبئة جزئية حسب المتوسط الفعلي */
-function acRvRo(avg,cls){
+function acRvRo(avg,cls,anim){
  var p=Math.max(0,Math.min(100,avg/5*100)),row='',i;
  for(i=0;i<5;i++)row+=ACRV_STAR;
- return '<span class="acrv-ro'+(cls?' '+cls:'')+'" role="img" aria-label="'+acRvAvgTxt(avg)+' من 5"><span class="acrv-row">'+row+'</span><span class="acrv-ro-f" style="width:'+p.toFixed(1)+'%"><span class="acrv-row">'+row+'</span></span></span>'}
+ return '<span class="acrv-ro'+(cls?' '+cls:'')+'" role="img" aria-label="'+acRvAvgTxt(avg)+' من 5"><span class="acrv-row">'+row+'</span><span class="acrv-ro-f" '+(anim?'data-w="'+p.toFixed(1)+'%" style="width:0"':'style="width:'+p.toFixed(1)+'%"')+'><span class="acrv-row">'+row+'</span></span></span>'}
 
 /* ── الاشتراك (enrollment): نفس مصدر firestore.rules — الكورسات المجانية، أو users.paidCourses (وغير الموقوف) ── */
 function acRvEnrolled(cid,cb){
@@ -2250,7 +2251,7 @@ function acRvDistHTML(c){
  return '<div class="acrv-dist" role="group" aria-label="توزيع التقييمات">'+h+'</div>'}
 function acRvSummaryHTML(c){
  if(!c.count)return '';
- return '<div class="acrv-sum"><div class="acrv-big"><div class="acrv-avg" aria-label="المتوسط '+c.txt+' من 5">'+c.txt+'</div>'+acRvRo(c.avg,'md')+'</div>'+acRvDistHTML(c)+'</div>'}
+ return '<div class="acrv-sum"><div class="acrv-big"><div class="acrv-avg" aria-label="المتوسط '+c.txt+' من 5">'+c.txt+'</div>'+acRvRo(c.avg,'md',true)+'</div>'+acRvDistHTML(c)+'</div>'}
 function acRvPickHTML(sel){
  var h='',i;
  for(i=1;i<=5;i++)h+='<button type="button" class="acrv-s'+(i<=sel?' on':'')+'" role="radio" aria-checked="'+(i===sel?'true':'false')+'" aria-label="'+i+(i===1?' نجمة':' نجوم')+' — '+ACRV_WORDS[i]+'" tabindex="'+((sel?i===sel:i===1)?0:-1)+'" data-v="'+i+'" onclick="NAcademy.rv.pick('+i+')" onmouseenter="NAcademy.rv.hover('+i+')">'+ACRV_STAR+'</button>';
@@ -2264,23 +2265,23 @@ function acRvFormHTML(own,en){
   '<div class="acrv-pick" id="acrv-pick" role="radiogroup" aria-label="تقييمك للمحاضرة من 1 إلى 5" onkeydown="NAcademy.rv.key(event)" onmouseleave="NAcademy.rv.hover(0)">'+acRvPickHTML(sel)+'</div>'+
   '<div class="acrv-hint" id="acrv-hint" aria-live="polite">'+(sel?ACRV_WORDS[sel]:'اضغط على النجوم للتقييم')+'</div>'+
   '<div class="acrv-more">'+
-  '<textarea class="acrv-ta" id="acrv-cm" rows="2" maxlength="'+ACRV_MAX+'" placeholder="اكتب رأيك في المحاضرة (اختياري)" aria-label="تعليق اختياري" oninput="NAcademy.rv.cnt()"></textarea>'+
-  '<div class="acrv-row2"><span class="acrv-cc" id="acrv-cc">0/'+ACRV_MAX+'</span><div class="acrv-acts">'+
-  (own?'<button type="button" class="acrv-del" id="acrv-del" onclick="NAcademy.rv.del()">حذف تقييمي</button>':'')+
-  '<button type="button" class="acad-btn acad-btn-primary acrv-send" id="acrv-send" onclick="NAcademy.rv.send()" disabled>'+(own?'حفظ التعديل':'إرسال التقييم')+'</button></div></div>'+
+  '<div class="acrv-ta-w"><textarea class="acrv-ta" id="acrv-cm" rows="2" maxlength="'+ACRV_MAX+'" placeholder="اكتب رأيك في المحاضرة (اختياري)" aria-label="تعليق اختياري" oninput="NAcademy.rv.cnt()"></textarea><span class="acrv-cc" id="acrv-cc">0/'+ACRV_MAX+'</span></div>'+
+  '<button type="button" class="acrv-send" id="acrv-send" onclick="NAcademy.rv.send()" disabled>'+(own?'حفظ التعديل':'إرسال التقييم')+'</button>'+
+  (own?'<button type="button" class="acrv-del" id="acrv-del" onclick="NAcademy.rv.del()">'+ACRV_TRASH+'حذف تقييمي</button>':'')+
   '<div class="acrv-msg" id="acrv-msg" role="status" aria-live="polite"></div></div></div>'}
 function acRvPaint(el,cid,lid,c,own,en){
  acRvDefs();
  ACRV.pick=own?own.rating:0;ACRV.base=own?{r:own.rating,c:own.comment||''}:null;ACRV.ask=false;
- el.setAttribute('aria-busy','false');el.className='acrv'+(c.count?'':' acrv-nosum');
- el.innerHTML='<div class="acrv-hd"><div class="acrv-ttl">تقييم المحاضرة</div><div class="acrv-sub">'+(c.count?'رأي الطلاب الحقيقي':'رأيك يهمّنا')+'</div></div>'+
+ el.setAttribute('aria-busy','false');var first=!el.__acrvSeen;el.__acrvSeen=1;el.className='acrv'+(first?' acrv-fx':'')+(c.count?'':' acrv-nosum');
+ el.innerHTML='<div class="acrv-hd"><div class="acrv-ttl">تقييم المحاضرة</div><div class="acrv-sub">'+(c.count?'آراء الطلاب':'رأيك يهمّنا')+'</div></div>'+
   acRvSummaryHTML(c)+acRvFormHTML(own,en)+
   (c.count?'<div class="acrv-lst"><button type="button" class="acrv-link" id="acrv-lbtn" aria-expanded="false" onclick="NAcademy.rv.list()">عرض آراء الطلاب</button><div id="acrv-cards"></div></div>':'');
  var ta=document.getElementById('acrv-cm');
  if(ta&&own){ta.value=own.comment||'';acRvCnt()}
  acRvSync();
  requestAnimationFrame(function(){requestAnimationFrame(function(){
-  var bars=el.querySelectorAll('.acrv-bar i');for(var i=0;i<bars.length;i++)bars[i].style.width=bars[i].getAttribute('data-w')})});
+  var bars=el.querySelectorAll('.acrv-bar i');for(var i=0;i<bars.length;i++)bars[i].style.width=bars[i].getAttribute('data-w');
+  var fl=el.querySelectorAll('.acrv-ro-f[data-w]');for(var j=0;j<fl.length;j++)fl[j].style.width=fl[j].getAttribute('data-w')})});
  var L=ACRV.lst[cid+'/'+lid];if(L&&L.open)acRvCards(cid,lid)}
 function acRvError(el){
  el.setAttribute('aria-busy','false');
@@ -2348,7 +2349,7 @@ var ACRV_API={
   acRvDo(ACRV.pick,cm,ACRV.base?'تم تحديث تقييمك':'تم حفظ تقييمك — شكراً لمشاركتك')},
  del:function(){
   var b=document.getElementById('acrv-del');if(!b)return;
-  if(!ACRV.ask){ACRV.ask=true;b.textContent='تأكيد الحذف؟';b.classList.add('ask');setTimeout(function(){if(ACRV.ask){ACRV.ask=false;if(b&&b.parentNode){b.textContent='حذف تقييمي';b.classList.remove('ask')}}},4000);return}
+  if(!ACRV.ask){ACRV.ask=true;b.textContent='اضغط مرة أخرى للتأكيد';b.classList.add('ask');setTimeout(function(){if(ACRV.ask){ACRV.ask=false;if(b&&b.parentNode){b.innerHTML=ACRV_TRASH+'حذف تقييمي';b.classList.remove('ask')}}},4000);return}
   ACRV.ask=false;acRvDo(0,'','تم حذف تقييمك')},
  login:function(){if(typeof openAuth==='function')openAuth('login')},
  retry:function(){var el=document.getElementById('acrv-root');if(!el)return;el.setAttribute('aria-busy','true');delete ACRV.st[AC_CID+'/'+el.getAttribute('data-lid')];acRvMount()},
