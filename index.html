@@ -6623,6 +6623,7 @@ body.modal-open { overflow: hidden; }
 .acad-card-top.bc{background:#062730 url('https://images.unsplash.com/photo-1628595351029-c2bf17511435?auto=format&fit=crop&w=1200&q=72') center/cover no-repeat}
 .acad-card-top.gg{background:#0b1f3a url('https://images.unsplash.com/photo-1614935151651-0bea6508db6b?auto=format&fit=crop&w=1200&q=72') center/cover no-repeat}
 .acad-card-top.ent{background:#12200a url('https://images.unsplash.com/photo-1604839918397-846f50e754d1?auto=format&fit=crop&w=1200&q=72') center/cover no-repeat}
+.acad-card-top.am{background:#04211d url('https://images.unsplash.com/photo-1727513242615-8d69950f233b?auto=format&fit=crop&w=1200&q=72') center/cover no-repeat}
 .acad-share-btn{position:absolute;top:14px;left:14px;z-index:2;width:38px;height:38px;border-radius:50%;background:rgba(10,30,20,.4);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.28);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s,transform .15s;padding:0;appearance:none;-webkit-appearance:none;font:inherit;outline:none}
 .acad-share-btn:hover{background:rgba(10,30,20,.6);transform:translateY(-1px)}
 .acad-share-btn:active{transform:scale(.94)}
@@ -9029,6 +9030,13 @@ body.modal-open { overflow: hidden; }
   background-size:100% 100%, cover !important;
   background-position:center, center !important;
 }
+.acad-hero--agricultural-microbiology{
+  background-image:
+    linear-gradient(165deg,rgba(4,33,29,.90) 0%,rgba(4,33,29,.72) 35%,rgba(4,33,29,.62) 62%,rgba(4,33,29,.88) 100%),
+    url("https://images.unsplash.com/photo-1727513242615-8d69950f233b?auto=format&fit=crop&w=1400&q=75") !important;
+  background-size:100% 100%, cover !important;
+  background-position:center, center !important;
+}
 
 /* ── Per-Learning-Path hero backgrounds (distinct photos from the
    course heroes, matched to each path's own theme — kept in sync with
@@ -9823,8 +9831,8 @@ body.modal-open { overflow: hidden; }
 
 <style id="acrv-css">
 /* ═══ LECTURE RATINGS · آراء الطلاب — كل الكلاسات scoped بـ .acrv* ═══ */
-.acrv{--acrv-off:#ebe6da;--acrv-ink:#8a5a0c;--acrv-gold:#d4921c;margin:22px 0 6px;padding:18px 16px 16px;background:radial-gradient(120% 150px at 50% -20px,rgba(250,240,214,.32),transparent 70%),var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:0 1px 2px rgba(20,40,28,.04),0 14px 30px -18px rgba(20,40,28,.22);color:var(--ink);font-family:var(--f-ui)}
-[data-dark] .acrv{--acrv-off:#2c3a2f;--acrv-ink:#e5a343;background:var(--card)}
+.acrv{--acrv-off:#efe9dc;--acrv-offs:#e2d9c4;--acrv-ink:#8a5a0c;--acrv-gold:#d4921c;margin:22px 0 6px;padding:18px 16px 16px;background:radial-gradient(120% 150px at 50% -20px,rgba(250,240,214,.32),transparent 70%),var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:0 1px 2px rgba(20,40,28,.04),0 14px 30px -18px rgba(20,40,28,.22);color:var(--ink);font-family:var(--f-ui)}
+[data-dark] .acrv{--acrv-off:#2c3a2f;--acrv-offs:#3a4b3d;--acrv-ink:#e5a343;background:var(--card)}
 .acrv *{box-sizing:border-box}
 .acrv-fx{animation:acrvCard .55s var(--ease-out) both}
 .acrv-fx .acrv-sum{animation:acrvIn .5s .08s var(--ease-out) both}
@@ -9838,7 +9846,7 @@ body.modal-open { overflow: hidden; }
 .acrv-sub svg{color:var(--acrv-gold);flex:none}
 /* النجوم: أطراف مدوّرة + تدرّج ذهبي */
 .acrv-i{width:var(--sz,16px);height:var(--sz,16px);flex:none;display:block;overflow:visible}
-.acrv-i path{fill:var(--acrv-off,#ebe6da);stroke:var(--acrv-off,#ebe6da);stroke-width:1.7;stroke-linejoin:round;transition:fill .25s,stroke .25s}
+.acrv-i path{fill:var(--acrv-off,#efe9dc);stroke:var(--acrv-offs,#e2d9c4);stroke-width:1.7;stroke-linejoin:round;transition:fill .25s,stroke .25s}
 .acrv-ro{position:relative;display:inline-flex;vertical-align:middle;--sz:16px}
 .acrv-ro.md{--sz:15px}.acrv-ro.sm{--sz:13px}
 .acrv-row{display:flex;gap:2px;width:max-content}
@@ -9861,7 +9869,8 @@ body.modal-open { overflow: hidden; }
 .acrv-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#d4921c,#f6c85f);transition:width 1s var(--ease-out)}
 /* النموذج */
 .acrv-form{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
-.acrv-nosum .acrv-form,.acrv-nosum .acrv-note{margin-top:0;padding-top:0;border-top:0}
+.acrv-nosum .acrv-form{margin-top:0;padding-top:0;border-top:0}
+.acrv-nosum .acrv-ft{padding-top:2px}
 .acrv-ft{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;font-weight:800}
 .acrv-opt{font-size:11px;font-weight:700;color:var(--muted)}
 .acrv-pick{display:flex;gap:0;justify-content:center;margin:8px 0 0}
@@ -9895,10 +9904,16 @@ body.modal-open { overflow: hidden; }
 [data-dark] .acrv-del.ask{background:rgba(192,57,43,.14)}
 .acrv-msg{min-height:16px;margin-top:6px;font-size:12px;font-weight:700;color:var(--muted);text-align:center}
 .acrv-msg.ok{color:var(--brand)}.acrv-msg.err{color:#b4432f}
-.acrv-note{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;padding:12px 14px;border-radius:16px;background:var(--bg2);border:1px solid var(--line)}
-.acrv-note b{display:block;font-size:13px;font-weight:800}
-.acrv-note span{display:block;font-size:11.5px;font-weight:600;color:var(--muted);margin-top:2px}
-.acrv-note .acad-btn{min-height:40px;padding:8px 18px;border-radius:13px;font-size:13px}
+.acrv-note{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;margin-top:14px;padding:14px;border-radius:18px;background:var(--bg2);border:1px solid var(--line)}
+.acrv-nosum .acrv-note{margin:0;padding:2px;background:none;border:0}
+.acrv-ni{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#b27a14;background:linear-gradient(180deg,#fff7e6,#fbebc8);border:1px solid rgba(201,135,26,.25);box-shadow:0 4px 10px -6px rgba(176,116,18,.5)}
+[data-dark] .acrv-ni{background:rgba(201,135,26,.14);color:#e5a343}
+.acrv-nt b{display:block;font-size:14px;font-weight:800;line-height:1.5;color:var(--ink)}
+.acrv-nt span{display:block;font-size:12px;font-weight:600;line-height:1.65;color:var(--muted);margin-top:1px}
+.acrv-nt span:empty{display:none}
+.acrv .acrv-cta{grid-column:1/-1;display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin-top:4px;padding:0 18px;border-radius:14px;background:linear-gradient(180deg,#22804a,#1b6b3a);color:#fff;font:800 14px var(--f-ui);border:0;box-shadow:0 8px 16px -8px rgba(27,107,58,.55),inset 0 1px 0 rgba(255,255,255,.18)}
+.acrv .acrv-cta:active{transform:scale(.98)}
+.acrv .acrv-cta-g{background:transparent;color:var(--ink);border:1px solid var(--line2);box-shadow:none}
 /* آراء الطلاب */
 .acrv-lst{margin-top:14px}
 .acrv-link{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;padding:0 16px;border-radius:15px;border:1px solid var(--line2);background:transparent;color:var(--ink);font:800 13px var(--f-ui);transition:background .2s,border-color .2s}
@@ -9950,6 +9965,7 @@ body.modal-open { overflow: hidden; }
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-messaging-compat.js"></script>
+<script src="nbx-session.js?v=1"></script>   <!-- NBX-SESSION: أجهزة الحساب + جلسة واحدة نشطة (يشتغل بس لما تتفعّل السياسة من الخادم) -->
 <script src="arena.js?v=15" defer></script>   <!-- NABTEX ARENA (إضافة مستقلة) -->
 
 <script>
@@ -9970,6 +9986,7 @@ const db = firebase.firestore();
 const storage = firebase.storage();
 // Expose on window so external scripts (social.js) can access them
 window.auth = auth;
+try { if (window.NbxSession) NbxSession.wrap(auth); } catch (e) {}   /* NBX-SESSION: كل مستمعي onAuthStateChanged بيتنادوا مرة واحدة بعد ما الجلسة تتحدد */
 window.db = db;
 window.storage = storage;
 
@@ -10027,6 +10044,8 @@ db.collection('course_config').onSnapshot(function(snap){
 
 // ======================== GLOBAL STATE ========================
 let currentUser = null;
+/* NBX-SESSION: بعد تبديل الجلسة (custom token لنفس الـ uid) الـ SDK بيرجّع كائن User جديد ومبيعملش onAuthStateChanged — نحدّث المتغيّر العام عشان طلبات الـ API تاخد توكن فيه nbsid */
+try { auth.onIdTokenChanged(function(u){ if (u && currentUser && currentUser.uid === u.uid && currentUser !== u) currentUser = u; }); } catch (e) {}
 let userFavorites = new Set();
 let userRole = 'مزارع';
 let userType = null; // 'farmer' | 'student' | 'engineer'
@@ -10495,6 +10514,7 @@ const App = {
     if(typeof BC_COURSE!=='undefined') reg.push({cid:'biochemistry-professional', course:BC_COURSE, icon:'🧪', grad:'linear-gradient(135deg,#0891b2,#062730)', paid:true, price:150, oldPrice:300, img:'https://images.unsplash.com/photo-1628595351029-c2bf17511435?auto=format&fit=crop&w=900&q=70'});
     if(typeof GG_COURSE!=='undefined') reg.push({cid:'general-genetics', course:GG_COURSE, icon:'🧬', grad:'linear-gradient(135deg,#7c3aed,#0b1f3a)', paid:true, price:200, oldPrice:500, img:'https://images.unsplash.com/photo-1614935151651-0bea6508db6b?auto=format&fit=crop&w=900&q=70'});
     if(typeof ENT_COURSE!=='undefined') reg.push({cid:'entomology', course:ENT_COURSE, icon:'🐞', grad:'linear-gradient(135deg,#4d7c0f,#12200a)', paid:true, price:200, oldPrice:500, img:'https://images.unsplash.com/photo-1604839918397-846f50e754d1?auto=format&fit=crop&w=900&q=70'});
+    if(typeof AM_COURSE!=='undefined') reg.push({cid:'agricultural-microbiology', course:AM_COURSE, icon:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="1.6"/><circle cx="19" cy="7" r="1.6"/><circle cx="18" cy="18" r="1.6"/><circle cx="6" cy="18" r="1.6"/><path d="M9.8 10.2 6.2 7.2M14.2 10.4l3.4-2.4M14 14l3 2.8M10 14l-3 2.8"/></svg>', grad:'linear-gradient(135deg,#0f766e,#04211d)', paid:false, img:'https://images.unsplash.com/photo-1727513242615-8d69950f233b?auto=format&fit=crop&w=900&q=70'});
     /* أسعار معدّلة من لوحة الإدارة (إن وُجدت) تحلّ محلّ الأرقام الافتراضية أعلاه */
     if(typeof window.acGetCoursePrice==='function'){
       reg.forEach(function(r){
@@ -11276,6 +11296,7 @@ async function nbCheckVerified(silent) {
       nbVfSetState('ok'); clearInterval(_nbVfTimer);
       if (temp) { // اتأكد → نكمّل الدخول (بنفس خطوات ما بعد الإنشاء القديمة)
         _nbVfCred = null;
+        try { if (window.NbxSession) await NbxSession.ensure(u); } catch (e) {}   /* NBX-SESSION: الدخول المؤقت بيتحوّل لدخول حقيقي بس بعد التأكيد */
         if (nbVfMustVerify(u)) nbVfMarkFirstLogin(u.uid);
         showToast('✅ تم إنشاء الحساب بنجاح', 'ok');
         _nbAfterAuthGo();
@@ -11380,6 +11401,7 @@ async function signInWithGoogle(intent) {
 
 async function logoutUser() {
   try {
+    try { if (window.NbxSession) await NbxSession.release(); } catch (e) {}   /* NBX-SESSION */
     await auth.signOut();
     showToast('تم تسجيل الخروج', 'inf');
     closeMob();
