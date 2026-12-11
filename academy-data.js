@@ -686,7 +686,7 @@ return arr}
    the next module's first lesson stays locked for 24 hours. */
 var AC_UNIT_GATE_MS=0;
 function acModuleGateMap(){
-if(AC_CID==='land-reclamation'||AC_CID==='plant-diseases'||AC_CID==='agricultural-microbiology')return{};
+if(AC_CID==='land-reclamation'||AC_CID==='plant-diseases')return{};
 var map={};
 for(var i=1;i<AC_COURSE.modules.length;i++){
  var prevLessons=AC_COURSE.modules[i-1].lessons;
@@ -733,7 +733,7 @@ STK={3:0,7:0,14:0,30:0,60:0,100:0},
 ACH={first_lecture:[0,'أول محاضرة','book'],first_course:[0,'أول دورة','cap'],streak7:[0,'7 أيام متتالية','flame'],correct100:[0,'100 إجابة صحيحة','target'],courses3:[0,'3 دورات','medal'],path_done:[0,'إتمام مسار','compass']},
 MIS={m1:['أكمل محاضرة',1,'dl',15],m2:['أجب 5 أسئلة بشكل صحيح',5,'dq',20],m3:['أنهِ اختباراً',1,'dz',15]},
 BONUS={mission_completed:1,streak_bonus:1,achievement_bonus:1,daily_gift:1,level_bonus:1},LVU={mission_completed:1,daily_gift:1,level_bonus:1},
-ELIG={'mol-bio':'تقنيات البيولوجيا الجزيئية','food-safety':'سلامة الغذاء','glp':'ممارسات المعامل الجيدة والسلامة الحيوية','tissue-culture':'زراعة الأنسجة النباتية','pesticide-tech':'تكنولوجيا المبيدات والاستخدام الآمن','feed-mgmt':'إدارة الأعلاف وبرامج التغذية','food-microbiology':'الميكروبيولوجيا الغذائية','plant-diseases':'أمراض النبات والإدارة المتكاملة','bioinformatics':'المعلوماتية الحيوية','landscape-design':'الاندسكيب الزراعي','hydroponics-professional':'الزراعة المائية الاحترافية','biofertilizers-professional':'الأسمدة الحيوية والتسميد الحيوي','biochemistry-professional':'الكيمياء الحيوية الاحترافية','general-genetics':'الوراثة العامة','entomology':'أساسيات علم الحشرات'},
+ELIG={'mol-bio':'تقنيات البيولوجيا الجزيئية','food-safety':'سلامة الغذاء','glp':'ممارسات المعامل الجيدة والسلامة الحيوية','tissue-culture':'زراعة الأنسجة النباتية','pesticide-tech':'تكنولوجيا المبيدات والاستخدام الآمن','feed-mgmt':'إدارة الأعلاف وبرامج التغذية','food-microbiology':'الميكروبيولوجيا الغذائية','plant-diseases':'أمراض النبات والإدارة المتكاملة','bioinformatics':'المعلوماتية الحيوية','landscape-design':'الاندسكيب الزراعي','hydroponics-professional':'الزراعة المائية الاحترافية','biofertilizers-professional':'الأسمدة الحيوية والتسميد الحيوي','biochemistry-professional':'الكيمياء الحيوية الاحترافية','general-genetics':'الوراثة العامة','entomology':'أساسيات علم الحشرات','agricultural-microbiology':'الميكروبيولوجيا الزراعية — المستوى الاحترافي'},
 EVL={lecture_completed:'إكمال محاضرة',question_correct:'إجابة صحيحة',quiz_completed:'إكمال اختبار',course_completed:'إتمام دورة',path_completed:'إتمام مسار',mission_completed:'مهمة يومية',streak_bonus:'مكافأة سلسلة',achievement_bonus:'مكافأة إنجاز',reward_redemption:'استبدال كريدت بدورة',admin_adjustment:'تعديل من الإدارة',daily_visit:'زيارة يومية',daily_gift:'هدية الحماسة اليومية',level_bonus:'مكافأة ترقية مستوى'};
 var _seen={},_capDay=0,_q=Promise.resolve(),_err='';
 var IP={
@@ -1351,7 +1351,7 @@ var bfPct=_acPctFor('biofertilizers-professional',BF_COURSE);var bfDone=_acDoneF
 var bcPct=_acPctFor('biochemistry-professional',BC_COURSE);var bcDone=_acDoneFor('biochemistry-professional');var bcStatus=acBcStatus();
 var ggPct=_acPctFor('general-genetics',GG_COURSE);var ggDone=_acDoneFor('general-genetics');var ggStatus=acGgStatus();
 var entPct=_acPctFor('entomology',ENT_COURSE);var entDone=_acDoneFor('entomology');var entStatus=acEntStatus();
-var amPct=_acPctFor('agricultural-microbiology',AM_COURSE);var amDone=_acDoneFor('agricultural-microbiology');
+var amPct=_acPctFor('agricultural-microbiology',AM_COURSE);var amDone=_acDoneFor('agricultural-microbiology');var amStatus=acAmStatus();
 var liveCard='<div class="acad-cat-card premium" onclick="NAcademy.openCourse(\'pest\')" role="button">'+
 '<div class="acad-cat-card-top" style="background:#071808 url(\'https://images.unsplash.com/photo-1719665269650-5521f31420f3?auto=format&fit=crop&w=900&q=70\') center/cover no-repeat"><span class="acad-pop-badge">'+STAR_ICO+'Free</span></div>'+
 '<div class="acad-cat-card-body">'+
@@ -1635,8 +1635,8 @@ var entCard='<div class="acad-cat-card premium" onclick="NAcademy.openCourse(\'e
 '</div>'+
 entBottom+
 '</div></div>';
-var amBadge='<span class="acad-pop-badge">'+STAR_ICO+'Free</span>';
-var amBottom=(amDone>0?'<div class="acad-progress-wrap" style="margin-top:16px"><div class="acad-prog-label"><span>التقدم في الدورة</span><span>'+amPct+'%</span></div><div class="acad-prog-track"><div class="acad-prog-fill" style="width:'+amPct+'%"></div></div></div>':'<div class="acad-cat-card-cta">ابدأ الدورة '+ARROW_ICO+'</div>');
+var amBadge=amStatus==='paid'?'<span class="acad-pop-badge" style="background:linear-gradient(135deg,#0f766e,#14b8a6)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-left:4px"><polyline points="20 6 9 17 4 12"/></svg> مشترك</span>':amStatus==='pending'?'<span class="acad-pop-badge" style="background:linear-gradient(135deg,#d97706,#f59e0b)">⏳ قيد المراجعة</span>':'<span class="acad-pop-badge" style="background:linear-gradient(135deg,#dc2626,#f97316)">🔥 خصم 60%</span>';
+var amBottom=amStatus==='paid'?(amDone>0?'<div class="acad-progress-wrap" style="margin-top:16px"><div class="acad-prog-label"><span>التقدم في الدورة</span><span>'+amPct+'%</span></div><div class="acad-prog-track"><div class="acad-prog-fill" style="width:'+amPct+'%"></div></div></div>':'<div class="acad-cat-card-cta">ابدأ الدورة '+ARROW_ICO+'</div>'):amStatus==='pending'?'<div class="vcash-card-pending"><span>⏳</span> جارٍ مراجعة طلب الدفع — يُفعَّل خلال لحظات</div>':'<div class="acad-price-row">'+acPriceOldHTML('agricultural-microbiology',500)+'<span class="acad-price-new">'+acOfferPrice('agricultural-microbiology')+' جنيه</span><span class="acad-price-tag">⏳ لفترة محدودة</span></div><div class="acad-cat-card-cta">اشترك الآن '+ARROW_ICO+'</div>';
 var amCard='<div class="acad-cat-card premium" onclick="NAcademy.openCourse(\'agricultural-microbiology\')" role="button" style="border-color:rgba(15,118,110,.25)">'+
 '<div class="acad-cat-card-top" style="background:#04211d url(\'https://images.unsplash.com/photo-1727513242615-8d69950f233b?auto=format&fit=crop&w=900&q=70\') center/cover no-repeat">'+amBadge+'</div>'+
 '<div class="acad-cat-card-body">'+
@@ -1850,7 +1850,7 @@ acAdOfferHTML()+
 '<div class="acad-mp-title">محتوى الدورة</div>'+
 modulesHTML+
 '</div></div></div>'+
-acRvSatShell()+acSuggestedCoursesHTML()+
+acRvSatShell()+acRvOpShell()+acSuggestedCoursesHTML()+
 '</div></div>'}
 
 
@@ -1957,6 +1957,7 @@ case 'biofertilizers-professional':return _BF_COURSE_PRICE;
 case 'biochemistry-professional':return _BC_COURSE_PRICE;
 case 'general-genetics':return _GG_COURSE_PRICE;
 case 'entomology':return _ENT_COURSE_PRICE;
+case 'agricultural-microbiology':return _AM_COURSE_PRICE;
 }
 }catch(e){}
 return 0}
@@ -1965,7 +1966,7 @@ return 0}
    الثوابت _XX_COURSE_PRICE والأرقام المكتوبة في كروت الكتالوج هي القيم الافتراضية. أي سعر محفوظ في
    Firestore يحلّ محلّها لحظياً: كارت الكتالوج + نافذة الدفع + قيمة amount في طلب الدفع + إشعار الأدمن.
    مسح السعر من لوحة الإدارة بيرجّع القيمة الافتراضية. ───────────────────────────────────────── */
-var AC_VCASH_CID={vcash:'mol-bio',vcash4:'food-safety',vcash5:'tissue-culture',vcash6:'pesticide-tech',vcash7:'feed-mgmt',vcash8:'glp',vcash9:'food-microbiology',vcash10:'plant-diseases',vcash11:'bioinformatics',vcash12:'landscape-design',vcash13:'hydroponics-professional',vcash14:'biofertilizers-professional',vcash15:'biochemistry-professional',vcash16:'general-genetics',vcash17:'entomology'};
+var AC_VCASH_CID={vcash:'mol-bio',vcash4:'food-safety',vcash5:'tissue-culture',vcash6:'pesticide-tech',vcash7:'feed-mgmt',vcash8:'glp',vcash9:'food-microbiology',vcash10:'plant-diseases',vcash11:'bioinformatics',vcash12:'landscape-design',vcash13:'hydroponics-professional',vcash14:'biofertilizers-professional',vcash15:'biochemistry-professional',vcash16:'general-genetics',vcash17:'entomology',vcash18:'agricultural-microbiology'};
 var _acPriceDef={},_acPriceOv={},_acPriceSig='{}';
 function _acPriceConstSet(cid,v){
 switch(cid){
@@ -1984,6 +1985,7 @@ case 'biofertilizers-professional':_BF_COURSE_PRICE=v;break;
 case 'biochemistry-professional':_BC_COURSE_PRICE=v;break;
 case 'general-genetics':_GG_COURSE_PRICE=v;break;
 case 'entomology':_ENT_COURSE_PRICE=v;break;
+case 'agricultural-microbiology':_AM_COURSE_PRICE=v;break;
 }}
 function acPriceOldHTML(cid,def){
 var o=_acPriceOv[cid],old=(o&&o.old!==null&&o.old!==undefined)?o.old:def,P=acOfferPrice(cid);
@@ -2155,7 +2157,7 @@ content+acRvShell(ls.id)+
    حد أدنى ولا تنعيم ولا أي عقوبة لقلة المشاركين (تقييم واحد 5 = 5.0). التقييم اختياري تماماً: مفيش شرط إكمال
    ولا اختبار، ومفيش حاجة بتتقفل بسببه. أي فشل هنا بيفضل جوه صندوق التقييم ومبيأثرش على المحاضرة. */
 var ACRV={st:{},own:{},lst:{},crs:null,crsAt:0,crsP:null,paid:null,busy:false,pick:0,base:null,ask:false};
-var ACRV_FREE=['pest','food-quality','ag-english','land-reclamation','agricultural-microbiology']; /* لازم تطابق rvFree في firestore.rules */
+var ACRV_FREE=['pest','food-quality','ag-english','land-reclamation']; /* لازم تطابق rvFree في firestore.rules */
 var ACRV_TTL=60000,ACRV_CTTL=600000,ACRV_PAGE=10,ACRV_MAX=600;
 var ACRV_STAR='<svg class="acrv-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.00 3.30 L14.56 9.38 L21.13 9.93 L16.14 14.24 L17.64 20.67 L12.00 17.25 L6.36 20.67 L7.86 14.24 L2.87 9.93 L9.44 9.38z"/></svg>';
 var ACRV_PPL='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3 2.8-4.6 5.5-4.6s4.9 1.6 5.5 4.6"/><path d="M16 5.2a3.2 3.2 0 010 5.6M17.5 14.6c1.8.5 3 1.9 3.5 4.4"/></svg>';
@@ -2427,6 +2429,40 @@ function acRvRank(ids,m){
  rated.sort(function(a,b){return(b.avg-a.avg)||(b.n-a.n)||(a.i-b.i)});
  var k=0;return ids.map(function(id){return acRvCalc(m&&m[id]).count>0?rated[k++].id:id})}
 ACRV_API.rank=acRvRank;ACRV_API.courseStats=acRvCourses;
+/* ── آراء الطلاب في صفحة الكورس (للطالب غير المشترك) ─────────────────────────────
+   أحدث التعليقات من أكتر محاضرات الدورة تقييماً — قراءة فقط (firestore.rules: القراءة مفتوحة).
+   بتتحمّل بعد ما صفحة الكورس تتعرض وأي فشل فيها بيتجاهل بصمت، ومبتأثرش على الاشتراك ولا المحاضرات. ── */
+var ACRV_OP={};
+function acRvOpShell(){return '<div id="acrv-op"></div>'}
+function acRvOpLoad(cid,cb){
+ var hit=ACRV_OP[cid];if(hit&&Date.now()-hit.at<ACRV_CTTL){cb(hit.rows);return}
+ var d=acRvDb();if(!d){cb(null);return}
+ var lc=d.collection('courses').doc(cid).collection('lectures');
+ lc.get().then(function(qs){
+  var ls=[];qs.forEach(function(x){var v=x.data()||{},n=parseInt(v.rc,10)||0;if(n>0)ls.push({id:x.id,rc:n})});
+  ls.sort(function(a,b){return b.rc-a.rc});ls=ls.slice(0,3);
+  return Promise.all(ls.map(function(l){
+   return lc.doc(l.id).collection('reviews').orderBy('updatedAt','desc').limit(4).get().then(function(rq){
+    var out=[];rq.forEach(function(r){var v=r.data()||{};
+     if(v.comment&&String(v.comment).trim())out.push({lid:l.id,uid:r.id,name:v.name||'',rating:Number(v.rating)||0,comment:String(v.comment),t:(v.updatedAt&&v.updatedAt.toDate)?v.updatedAt.toDate().getTime():0})});
+    return out}).catch(function(){return[]})}))
+ }).then(function(parts){
+  var rows=[].concat.apply([],parts||[]);rows.sort(function(a,b){return b.t-a.t});rows=rows.slice(0,6);
+  ACRV_OP[cid]={rows:rows,at:Date.now()};cb(rows)
+ }).catch(function(){cb(null)})}
+function acRvOpPaint(cid){
+ if(!document.getElementById('acrv-op'))return;
+ acRvOpLoad(cid,function(rows){
+  var el=document.getElementById('acrv-op');
+  if(!el||AC.view!=='info'||AC_CID!==cid||!rows||!rows.length)return;
+  var ttl={};try{AC_COURSE.modules.forEach(function(m){m.lessons.forEach(function(l){ttl[l.id]=l.title})})}catch(e){}
+  var h='';rows.forEach(function(r){
+   var nm=acRvEsc(r.name||'طالب'),ini=acRvEsc(String(r.name||'ط').trim().charAt(0)||'ط');
+   h+='<article class="acrv-card"><div class="acrv-av" aria-hidden="true">'+ini+'</div><div class="acrv-cb"><div class="acrv-ch"><b>'+nm+'</b><span class="acrv-cd">'+acRvWhen({toDate:function(){return new Date(r.t)}})+'</span></div>'+
+    acRvRo(r.rating,'sm')+'<p class="acrv-ct">'+acRvEsc(r.comment)+'</p>'+
+    (ttl[r.lid]?'<div class="acrv-empty-s" style="margin-top:6px">على: '+acRvEsc(ttl[r.lid])+'</div>':'')+'</div></article>'});
+  acRvDefs();
+  el.innerHTML='<section class="acrv acrv-fx" aria-label="آراء الطلاب"><div class="acrv-hd"><div class="acrv-ttl">آراء الطلاب</div><div class="acrv-sub">'+ACRV_PPL+'من داخل المحاضرات</div></div><div style="display:grid;gap:10px">'+h+'</div></section>'})}
 function acRvSatShell(){return '<div id="acrv-sat"></div>'}
 function acRvSatHTML(c){
  var segs='',i;
@@ -2453,6 +2489,7 @@ function acRvDecorate(){
    }else{
     var sat=document.getElementById('acrv-sat'),cc=acRvCalc(m[AC_CID]);
     if(sat&&cc.count)sat.innerHTML=acRvSatHTML(cc);
+    if(v==='info'&&cc.count)acRvOpPaint(AC_CID);
     var rows=[].slice.call(root.querySelectorAll('.acad-lesson-row')).filter(function(r){return idOf(r)});
     if(rows.length){
      var ids=rows.map(idOf),order=acRvRank(ids,m),par=rows[0].parentNode;
@@ -3689,7 +3726,8 @@ var _AC_PAID_COURSE_LABELS={
 'biofertilizers-professional':'الأسمدة الحيوية والتسميد الحيوي — المستوى الاحترافي',
 'biochemistry-professional':'الكيمياء الحيوية — المستوى الاحترافي',
 'general-genetics':'الوراثة العامة',
-'entomology':'أساسيات علم الحشرات'
+'entomology':'أساسيات علم الحشرات',
+'agricultural-microbiology':'الميكروبيولوجيا الزراعية — المستوى الاحترافي'
 };
 function _acNotifyAdminNewPayment(cid,amount,docId){
 try{
@@ -32920,6 +32958,11 @@ if(st==='paid'){acSwitchCourse('general-genetics');acGo('home',null);if(typeof s
 else if(st==='rejected'){if(typeof showToast==='function')showToast('❌ '+(note||'تم رفض طلبك السابق — يمكنك إعادة المحاولة'),'err');acShowGgPayModal('rejected');}
 else acShowGgPayModal(st);
 });
+else if(cid==='agricultural-microbiology')acCheckAmAccess(function(st,note){
+if(st==='paid'){acSwitchCourse('agricultural-microbiology');acGo('home',null);if(typeof showToast==='function')showToast('✅ أنت مشترك بالفعل في هذه الدورة','ok');}
+else if(st==='rejected'){if(typeof showToast==='function')showToast('❌ '+(note||'تم رفض طلبك السابق — يمكنك إعادة المحاولة'),'err');acShowAmPayModal('rejected');}
+else acShowAmPayModal(st);
+});
 else if(cid==='entomology')acCheckEntAccess(function(st,note){
 if(st==='paid'){acSwitchCourse('entomology');acGo('home',null);if(typeof showToast==='function')showToast('✅ أنت مشترك بالفعل في هذه الدورة','ok');}
 else if(st==='rejected'){if(typeof showToast==='function')showToast('❌ '+(note||'تم رفض طلبك السابق — يمكنك إعادة المحاولة'),'err');acShowEntPayModal('rejected');}
@@ -32998,7 +33041,18 @@ else{acSwitchCourse('glp');acGo('info',null);}
 });
 }
 else if(id==='land-reclamation'){acSwitchCourse(id);resume?NAcademy.openFirst():acGo('home',null);}
-else if(id==='agricultural-microbiology'){acSwitchCourse(id);resume?NAcademy.openFirst():acGo('home',null);}
+else if(id==='agricultural-microbiology'){
+if(!(typeof currentUser!=='undefined'&&currentUser)){
+acSwitchCourse('agricultural-microbiology');acGo('info',null);
+return;
+}
+acCheckAmAccess(function(st,note){
+if(st==='paid'){acSwitchCourse('agricultural-microbiology');resume?NAcademy.openFirst():acGo('home',null);}
+else if(st==='pending'){acShowAmPayModal('pending');}
+else if(st==='rejected'){if(typeof showToast==='function')showToast('❌ '+(note||'تم رفض طلبك السابق — يمكنك إعادة المحاولة'),'err');acShowAmPayModal('rejected');}
+else{acSwitchCourse('agricultural-microbiology');acGo('info',null);}
+});
+}
 else if(id==='biochemistry-professional'){
 if(!(typeof currentUser!=='undefined'&&currentUser)){
 acSwitchCourse('biochemistry-professional');acGo('info',null);
@@ -41628,6 +41682,168 @@ if(typeof showToast==='function')showToast(_msg,'err');
 window.acCloseHydPayModal=acCloseHydPayModal;
 window.acCopyVcash13Num=acCopyVcash13Num;
 window.acSubmitHydPayment=acSubmitHydPayment;
+
+/* ── Vodafone Cash Payment — Agricultural Microbiology Course ──────────────
+   رقم فودافون كاش: غيّر القيمة أدناه برقمك الفعلي                */
+
+var _AM_VCASH_NUM='01095282573'; /* ← غيّر هنا برقم فودافون كاش */
+var _AM_COURSE_PRICE=200;           /* ← السعر بالجنيه              */
+var _AM_INSTAPAY_INFO={handle:'',mobile:'01095282573',iban:''}; /* ← يملأها المالك: معرّف/موبايل/IBAN — اترك أي حقل فارغاً لإخفائه */
+
+/* Returns locally-cached status: 'paid' | 'pending' | 'none' */
+function acAmStatus(){
+var u=(typeof currentUser!=='undefined'&&currentUser&&currentUser.uid)?currentUser.uid:null;
+if(!u)return 'none';
+try{
+if(localStorage.getItem('nb-agricultural-microbiology-access__'+u)==='paid')return 'paid';
+if(localStorage.getItem('nb-agricultural-microbiology-pending__'+u)==='true')return 'pending';
+}catch(e){}
+return 'none';
+}
+window.acAmStatus=acAmStatus; /* تعريض عالمي — يستخدمه كاروسيل الكورسات في الرئيسية */
+
+/* Async check against Firestore, updates local cache */
+function acCheckAmAccess(cb){
+var u=(typeof currentUser!=='undefined'&&currentUser&&currentUser.uid)?currentUser.uid:null;
+if(!u){cb('none');return;}
+var cacheKey='nb-agricultural-microbiology-access__'+u;
+try{if(localStorage.getItem(cacheKey)==='paid'){cb('paid');return;}}catch(e){}
+/* Check users/{uid}.paidCourses first */
+db.collection('users').doc(u).get().then(function(snap){
+var data=snap.exists?snap.data():{};
+if(data.paidCourses&&data.paidCourses.indexOf('agricultural-microbiology')>-1){
+try{localStorage.setItem(cacheKey,'paid');}catch(e){}
+cb('paid');return;
+}
+/* Check course_payments for pending/approved */
+db.collection('course_payments').where('uid','==',u).get().then(function(qs){
+if(qs.empty){cb('none');return;}
+var docs=qs.docs.filter(function(d){return d.data().courseId==='agricultural-microbiology';});
+if(!docs.length){cb('none');return;}
+var st=docs[0].data().status;
+if(st==='approved'){
+try{localStorage.setItem(cacheKey,'paid');}catch(e){}
+cb('paid');
+}else if(st==='rejected'){
+try{localStorage.removeItem('nb-agricultural-microbiology-pending__'+u);}catch(e){}
+cb('rejected',docs[0].data().rejectionNote||'');
+}else{
+try{localStorage.setItem('nb-agricultural-microbiology-pending__'+u,'true');}catch(e){}
+cb('pending');
+}
+}).catch(function(){cb('none');});
+}).catch(function(){cb('none');});
+}
+
+function acShowAmPayModal(mode){
+var el=document.getElementById('vcash18-overlay');if(!el)return;
+document.getElementById('vcash18-number').textContent=_AM_VCASH_NUM;
+document.getElementById('vcash18-price-display').textContent=_AM_COURSE_PRICE+' جنيه';
+document.getElementById('vcash18-method-price-display').textContent=_AM_COURSE_PRICE+' جنيه';
+document.getElementById('vcash18-ip-price-display').textContent=_AM_COURSE_PRICE+' جنيه';
+acVcashRenderInstapayInfo('vcash18',_AM_INSTAPAY_INFO);
+if(mode==='pending'){
+acVcashSetStep('vcash18','pending');
+}else{
+acVcashSetStep('vcash18','method');
+var ph=document.getElementById('vcash18-phone');var rf=document.getElementById('vcash18-ref');
+if(ph)ph.value='';if(rf)rf.value='';
+var iph=document.getElementById('vcash18-ip-phone');var irf=document.getElementById('vcash18-ip-ref');
+if(iph)iph.value='';if(irf)irf.value='';
+var btn=document.getElementById('vcash18-submit-btn');
+if(btn){btn.disabled=false;btn.textContent='أرسل طلب التفعيل';}
+var ibtn=document.getElementById('vcash18-ip-submit-btn');
+if(ibtn){ibtn.disabled=false;ibtn.textContent='أرسل طلب التفعيل';}
+}
+el.classList.add('on');
+document.body.classList.add('modal-open');
+}
+
+function acCloseAmPayModal(){
+var el=document.getElementById('vcash18-overlay');
+if(el)el.classList.remove('on');
+document.body.classList.remove('modal-open');
+}
+
+function acCopyVcash18Num(){
+var num=document.getElementById('vcash18-number');if(!num)return;
+var val=num.textContent;
+if(navigator.clipboard){
+navigator.clipboard.writeText(val).then(function(){
+if(typeof showToast==='function')showToast('تم نسخ رقم فودافون كاش','ok');
+}).catch(function(){});
+}else{
+try{
+var ta=document.createElement('textarea');ta.value=val;
+document.body.appendChild(ta);ta.select();
+document.execCommand('copy');document.body.removeChild(ta);
+if(typeof showToast==='function')showToast('تم نسخ الرقم','ok');
+}catch(e){}
+}
+}
+
+function acSubmitAmPayment(method){
+method=method||'vodafone_cash';
+var u=(typeof currentUser!=='undefined'&&currentUser&&currentUser.uid)?currentUser.uid:null;
+if(!u){if(typeof showToast==='function')showToast('سجّل الدخول أولاً','err');return;}
+var isIP=method==='instapay';
+var phoneId=isIP?'vcash18-ip-phone':'vcash18-phone';
+var refId=isIP?'vcash18-ip-ref':'vcash18-ref';
+var refcodeId=isIP?'vcash18-ip-refcode':'vcash18-refcode';
+var btnId=isIP?'vcash18-ip-submit-btn':'vcash18-submit-btn';
+var phone=(document.getElementById(phoneId).value||'').trim();
+var ref=(document.getElementById(refId).value||'').trim();
+var refCode=(document.getElementById(refcodeId).value||'').trim().toUpperCase();
+if(isIP){
+if(!phone||phone.length<3){
+if(typeof showToast==='function')showToast('برجاء إدخال اسم حساب انستاباي','err');return;
+}
+}else{
+if(!phone||phone.length<10){
+if(typeof showToast==='function')showToast('برجاء إدخال رقم الهاتف المُرسِل','err');return;
+}
+}
+if(!ref||ref.length<10){
+if(typeof showToast==='function')showToast('برجاء إدخال رقم هاتفك الشخصي','err');return;
+}
+var btn=document.getElementById(btnId);
+if(btn){btn.disabled=true;btn.textContent='جاري الإرسال...';}
+db.collection('course_payments').add({
+referralCode:refCode||null,
+uid:u,
+email:(currentUser&&currentUser.email)||'',
+phone:phone,
+transactionRef:ref,
+courseId:'agricultural-microbiology',
+amount:_AM_COURSE_PRICE,
+currency:'EGP',
+status:'pending',
+paymentMethod:method,
+createdAt:firebase.firestore.FieldValue.serverTimestamp()
+}).then(function(docRef){
+try{localStorage.setItem('nb-agricultural-microbiology-pending__'+u,'true');}catch(e){}
+_acNotifyAdminNewPayment('agricultural-microbiology',_AM_COURSE_PRICE,docRef.id);
+var refDisp=document.getElementById('vcash18-pending-ref-display');
+if(refDisp)refDisp.textContent='رقم الطلب: '+docRef.id.substring(0,14)+'…  |  رقم التواصل: '+ref;
+acVcashSetStep('vcash18','pending');
+if(typeof showToast==='function')showToast('تم إرسال طلبك — سيُفعَّل الكورس خلال لحظات','ok');
+/* Re-render catalog card if visible */
+if(typeof acR==='function'&&typeof AC!=='undefined'&&AC.view==='catalog')acR();
+}).catch(function(e){
+console.error('[VCash12] code:',e&&e.code,'|',e);
+if(btn){btn.disabled=false;btn.textContent='أرسل طلب التفعيل';}
+var _msg='خطأ في الإرسال — أعد المحاولة';
+if(e&&(e.code==='permission-denied'||e.code==='PERMISSION_DENIED'))
+  _msg='خطأ في الصلاحيات — تواصل مع الدعم';
+else if(e&&(e.code==='unavailable'||e.code==='deadline-exceeded'||e.code==='network-request-failed'))
+  _msg='خطأ في الاتصال — تحقق من الإنترنت وأعد المحاولة';
+if(typeof showToast==='function')showToast(_msg,'err');
+});
+}
+
+window.acCloseAmPayModal=acCloseAmPayModal;
+window.acCopyVcash18Num=acCopyVcash18Num;
+window.acSubmitAmPayment=acSubmitAmPayment;
 
 /* ── Hydroponics Lesson Content ───────────────────────────────── */
 

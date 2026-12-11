@@ -2,7 +2,24 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    function isAuth()    { return request.auth != null; }
+    // ── NBX-SESSION: single active session per account (device registry + session id live in nbx_device_state/{uid}, written ONLY by api/session.js) ──
+    //    DORMANT BY DEFAULT: nbxGateOn() is false, so isAuth() behaves exactly as before and costs NO extra Firestore reads.
+    //    ACTIVATION (rules deploy, after api/session.js + nbx-session.js are live and nbx_config/device_policy.mode is 'session' or 'full'): make nbxGateOn() return true.
+    //    ROLLBACK (instant, no deploy): set nbx_config/device_policy.mode to 'off' or 'monitor' (nbxEnforcing() turns false → everything passes again); or return nbxGateOn() to false and deploy.
+    //    A token is accepted only if its custom claim nbsid equals nbx_device_state/{uid}.sid. Missing doc / missing claim / replaced session ⇒ denied (unless the policy is not enforcing).
+    //    Cost when active: up to +2 reads per request for session tokens (exists+get of the SAME doc — duplicates of one path are cached/billed once per Google's docs, UNVERIFIED here: no emulator), +2 for tokens without nbsid (policy lookup). Spark plan: 50k reads/day — measure before activating.
+    function nbxGateOn() { return false; }
+    function nbxPol() { return /databases/$(database)/documents/nbx_config/device_policy; }
+    function nbxSt()  { return /databases/$(database)/documents/nbx_device_state/$(request.auth.uid); }
+    // Enforcing unless the mode is EXACTLY 'off' or 'monitor': a typo / missing / wrong-typed mode in an existing policy document fails CLOSED (same as api/_nbx_session.js, which answers 503).
+    // An ABSENT policy document is the intentional default (= off, today's production).
+    function nbxEnforcing() { return exists(nbxPol()) && !(get(nbxPol()).data.get('mode', '') in ['off', 'monitor']); }
+    function nbxSessionOk() {
+      return !nbxGateOn()
+        || (request.auth.token.get('nbsid', '') != '' && exists(nbxSt()) && get(nbxSt()).data.get('sid', '') == request.auth.token.nbsid)
+        || !nbxEnforcing();
+    }
+    function isAuth()    { return request.auth != null && nbxSessionOk(); }
     function isSelf(uid) { return isAuth() && request.auth.uid == uid; }
     function owns(res)   { return isAuth() && request.auth.uid == res.data.ownerId; }
     function ownsOrder(res) {
@@ -103,7 +120,7 @@ service cloud.firestore {
 
     match /users/{uid} {
       allow read:  if true;
-      allow create, update: if (isSelf(uid)
+      allow create, update: if ((isSelf(uid) || (request.method == 'create' && request.auth != null && request.auth.uid == uid))   // NBX-SESSION: signup creates the profile doc before any session exists (create only — never update)
           && uNew('suspendedCourses') == uOld('suspendedCourses')
           && (uNew('paidCourses') == uOld('paidCourses') || uRdOk(uid)))
         || isAdmin();
@@ -317,7 +334,7 @@ service cloud.firestore {
     }
     function xpCourse(c) {
       return c in ['pest','mol-bio','food-quality','ag-english','food-safety','glp','land-reclamation','tissue-culture',
-                   'pesticide-tech','feed-mgmt','food-microbiology','plant-diseases','bioinformatics','landscape-design','hydroponics-professional','biofertilizers-professional','biochemistry-professional','general-genetics','entomology'];
+                   'pesticide-tech','feed-mgmt','food-microbiology','plant-diseases','bioinformatics','landscape-design','hydroponics-professional','biofertilizers-professional','biochemistry-professional','general-genetics','entomology','agricultural-microbiology'];
     }
     function xpKeyOk(e) {
       return e.key.size() < 120 && (
@@ -329,7 +346,7 @@ service cloud.firestore {
         : e.type == 'mission_completed' ? e.m in ['m1','m2','m3'] && e.key == 'ms_' + string(xpDay()) + '_' + e.m
         : e.type == 'streak_bonus' ? e.key == 'st_' + string(e.n)
         : e.type == 'achievement_bonus' ? e.key == 'ach_' + e.aid
-        : e.type == 'reward_redemption' ? e.cid in ['mol-bio','food-safety','glp','tissue-culture','pesticide-tech','feed-mgmt','food-microbiology','plant-diseases','bioinformatics','landscape-design','hydroponics-professional','biofertilizers-professional','biochemistry-professional','general-genetics','entomology'] && e.key == 'rd_' + e.cid
+        : e.type == 'reward_redemption' ? e.cid in ['mol-bio','food-safety','glp','tissue-culture','pesticide-tech','feed-mgmt','food-microbiology','plant-diseases','bioinformatics','landscape-design','hydroponics-professional','biofertilizers-professional','biochemistry-professional','general-genetics','entomology','agricultural-microbiology'] && e.key == 'rd_' + e.cid
         : e.type == 'daily_gift' ? e.key == 'dg_' + string(xpDay())
         : e.type == 'level_bonus' ? e.n is int && e.n >= 1 && e.n <= 6 && e.key == 'lv_' + string(e.n)
         : false);
@@ -425,7 +442,7 @@ service cloud.firestore {
         && getAfter(xpEv(a.last)).data.uid == uid
         && getAfter(xpEv(a.last)).data.amt == 0
         && getAfter(xpEv(a.last)).data.key == 'rd_' + getAfter(xpEv(a.last)).data.cid
-        && getAfter(xpEv(a.last)).data.cid in ['mol-bio','food-safety','glp','tissue-culture','pesticide-tech','feed-mgmt','food-microbiology','plant-diseases','bioinformatics','landscape-design','hydroponics-professional','biofertilizers-professional','biochemistry-professional','general-genetics','entomology'];
+        && getAfter(xpEv(a.last)).data.cid in ['mol-bio','food-safety','glp','tissue-culture','pesticide-tech','feed-mgmt','food-microbiology','plant-diseases','bioinformatics','landscape-design','hydroponics-professional','biofertilizers-professional','biochemistry-professional','general-genetics','entomology','agricultural-microbiology'];
     }
     // display-name sync: the owner may change only nm (leaderboard name) on an existing wallet doc
     function xpNameOk() {
@@ -878,86 +895,61 @@ service cloud.firestore {
       allow delete: if isAuth() && (resource.data.by == request.auth.uid || (request.time > resource.data.exp && request.auth.uid in resource.data.pl));
     }
 
-    // ── LECTURE RATINGS · تقييم المحاضرات ───────────────────────────────────
-    //   courses/{c}/lectures/{l}/reviews/{uid}  review واحد لكل طالب (doc id = uid): rating 1-5, comment, name, createdAt, updatedAt
-    //   courses/{c}/lectures/{l}                إحصائيات المحاضرة: rc (العدد) rs (مجموع النجوم) d1..d5 (توزيع النجوم)
-    //   courses/{c}                             إحصائيات الكورس (نفس الحقول = مجموع محاضراته)
-    // الإحصائيات بتتكتب فقط في نفس الـ transaction بتاع تغيير الـ review، والقواعد بتفرض إن كل رقم = القديم + الـ delta
-    // الحقيقي للـ review ده بالظبط (ratingDelta). مفيش عميل يقدر يكتب رقم إحصائي لوحده.
-    // lt == request.time بيربط كتابة الإحصائيات بنفس الـ commit؛ lu = صاحب الـ review؛ ll = المحاضرة.
-    function rvFree(c) { return c in ['pest', 'food-quality', 'ag-english', 'land-reclamation']; }
-    function rvPaid(c) {
-      let u = get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
-      return c in u.get('paidCourses', []) && !(c in u.get('suspendedCourses', []));
+    // ── LECTURE RATINGS · تقييم المحاضرات ────────────────────────────────────────────
+    //    courses/{cid}/lectures/{lid}/reviews/{uid} = review الطالب (نجوم 1-5 + تعليق اختياري، واحد لكل طالب)
+    //    courses/{cid}/lectures/{lid} و courses/{cid} = إحصائيات rc (العدد) · rs (مجموع النجوم) · d1..d5 (التوزيع)
+    //    الإحصائيات بتتحدّث في نفس الـ transaction مع الـ review، والقاعدة بتفرض إن الرقم الجديد = القديم + delta الـ review بالظبط.
+    //    الكورسات المجانية (لازم تطابق ACRV_FREE في academy-data.js): التقييم مفتوح لأي طالب مسجّل.
+    //    باقي الكورسات: التقييم للمشتركين غير الموقوفين فقط (users/{uid}.paidCourses / suspendedCourses).
+    function rvEnrolled(cid) {
+      return cid in ['pest','food-quality','ag-english','land-reclamation']
+        || (exists(/databases/$(database)/documents/users/$(request.auth.uid))
+            && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('paidCourses', []).hasAny([cid])
+            && !get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('suspendedCourses', []).hasAny([cid]));
     }
-    function rvEnrolled(c) { return rvFree(c) || rvPaid(c); }
-    function rvPath(c, l, u) { return /databases/$(database)/documents/courses/$(c)/lectures/$(l)/reviews/$(u); }
-    function rvOld(c, l, u) { return exists(rvPath(c, l, u)) ? get(rvPath(c, l, u)).data.rating : 0; }
-    function rvNew(c, l, u) { return existsAfter(rvPath(c, l, u)) ? getAfter(rvPath(c, l, u)).data.rating : 0; }
-    function rvB(f) { return resource == null ? 0 : resource.data.get(f, 0); }
-    function rvIs(x, i) { return x == i ? 1 : 0; }
-    function rvStatsOk(c, l) {
-      let d = request.resource.data;
-      let b = rvOld(c, l, d.lu);
-      let a = rvNew(c, l, d.lu);
-      return d.keys().hasOnly(['rc', 'rs', 'd1', 'd2', 'd3', 'd4', 'd5', 'lu', 'll', 'lt'])
-          && d.keys().hasAll(['rc', 'rs', 'd1', 'd2', 'd3', 'd4', 'd5', 'lu', 'll', 'lt'])
-          && d.lu is string && d.ll is string
-          && d.lt == request.time
-          && (d.lu == request.auth.uid || isAdmin())
-          && d.rc == rvB('rc') + (a > 0 ? 1 : 0) - (b > 0 ? 1 : 0)
-          && d.rs == rvB('rs') + a - b
-          && d.d1 == rvB('d1') + rvIs(a, 1) - rvIs(b, 1)
-          && d.d2 == rvB('d2') + rvIs(a, 2) - rvIs(b, 2)
-          && d.d3 == rvB('d3') + rvIs(a, 3) - rvIs(b, 3)
-          && d.d4 == rvB('d4') + rvIs(a, 4) - rvIs(b, 4)
-          && d.d5 == rvB('d5') + rvIs(a, 5) - rvIs(b, 5);
+    function rvShape() {
+      let n = request.resource.data;
+      return n.keys().hasOnly(['rating','comment','name','createdAt','updatedAt'])
+        && n.keys().hasAll(['rating','comment','name','createdAt','updatedAt'])
+        && n.rating is int && n.rating >= 1 && n.rating <= 5
+        && n.comment is string && n.comment.size() <= 600
+        && n.name is string && n.name.size() <= 120
+        && n.updatedAt == request.time;
     }
-    function rvReviewOk() {
-      let d = request.resource.data;
-      return d.keys().hasOnly(['rating', 'comment', 'name', 'createdAt', 'updatedAt'])
-          && d.keys().hasAll(['rating', 'comment', 'name', 'createdAt', 'updatedAt'])
-          && d.rating is int && d.rating >= 1 && d.rating <= 5
-          && d.comment is string && d.comment.size() <= 600
-          && d.name is string && d.name.size() <= 40;
+    function rvPath(cid, lid, uid) { return /databases/$(database)/documents/courses/$(cid)/lectures/$(lid)/reviews/$(uid); }
+    function rvBefore(cid, lid, uid) { return exists(rvPath(cid, lid, uid)) ? get(rvPath(cid, lid, uid)).data.rating : 0; }
+    function rvAfter(cid, lid, uid)  { return existsAfter(rvPath(cid, lid, uid)) ? getAfter(rvPath(cid, lid, uid)).data.rating : 0; }
+    function rvOld(k) { return resource == null ? 0 : resource.data.get(k, 0); }
+    function rvStatOk(cid, lid) {
+      let n = request.resource.data;
+      let u = n.get('lu', '');
+      let b = rvBefore(cid, lid, u);
+      let a = rvAfter(cid, lid, u);
+      return isAuth() && u == request.auth.uid && n.get('ll', '') == lid
+        && n.get('rc', 0) == rvOld('rc') + (a > 0 ? 1 : 0) - (b > 0 ? 1 : 0)
+        && n.get('rs', 0) == rvOld('rs') + a - b
+        && n.get('d1', 0) == rvOld('d1') + (a == 1 ? 1 : 0) - (b == 1 ? 1 : 0)
+        && n.get('d2', 0) == rvOld('d2') + (a == 2 ? 1 : 0) - (b == 2 ? 1 : 0)
+        && n.get('d3', 0) == rvOld('d3') + (a == 3 ? 1 : 0) - (b == 3 ? 1 : 0)
+        && n.get('d4', 0) == rvOld('d4') + (a == 4 ? 1 : 0) - (b == 4 ? 1 : 0)
+        && n.get('d5', 0) == rvOld('d5') + (a == 5 ? 1 : 0) - (b == 5 ? 1 : 0)
+        && (resource == null
+            ? n.keys().hasOnly(['rc','rs','d1','d2','d3','d4','d5','lu','ll','lt'])
+            : n.diff(resource.data).affectedKeys().hasOnly(['rc','rs','d1','d2','d3','d4','d5','lu','ll','lt']));
     }
-    // الأدمن يقدر يمسح نص تعليق بس (النجوم والباقي زي ما هما → مفيش أثر على الإحصائيات)
-    function rvModOk() {
-      let d = request.resource.data;
-      return d.keys().hasOnly(['rating', 'comment', 'name', 'createdAt', 'updatedAt'])
-          && d.comment == '' && d.rating == resource.data.rating && d.name == resource.data.name
-          && d.createdAt == resource.data.createdAt && d.updatedAt == resource.data.updatedAt;
-    }
-    // إحصائيات المحاضرة + الكورس لازم تتكتب في نفس الـ commit دايماً (بنفس lu/ll) مع أي تغيير في الـ review
-    function rvSynced(c, l, u) {
-      let ls = getAfter(/databases/$(database)/documents/courses/$(c)/lectures/$(l)).data;
-      let cs = getAfter(/databases/$(database)/documents/courses/$(c)).data;
-      return ls.lt == request.time && ls.lu == u
-          && cs.lt == request.time && cs.lu == u && cs.ll == l;
-    }
-
     match /courses/{cid} {
       allow read: if true;
-      allow create, update: if rvStatsOk(cid, request.resource.data.ll);
-      allow delete: if false;
-
+      allow create, update: if isAdmin() || rvStatOk(cid, request.resource.data.get('ll', ''));
+      allow delete: if isAdmin();
       match /lectures/{lid} {
         allow read: if true;
-        allow create, update: if request.resource.data.ll == lid && rvStatsOk(cid, lid);
-        allow delete: if false;
-
+        allow create, update: if isAdmin() || rvStatOk(cid, lid);
+        allow delete: if isAdmin();
         match /reviews/{uid} {
           allow read: if true;
-          allow create: if isSelf(uid) && rvEnrolled(cid) && rvReviewOk()
-                        && request.resource.data.createdAt == request.time
-                        && request.resource.data.updatedAt == request.time
-                        && rvSynced(cid, lid, uid);
-          allow update: if (isSelf(uid) && rvEnrolled(cid) && rvReviewOk()
-                            && request.resource.data.createdAt == resource.data.createdAt
-                            && request.resource.data.updatedAt == request.time
-                            && rvSynced(cid, lid, uid))
-                        || (isAdmin() && rvModOk());
-          allow delete: if (isSelf(uid) || isAdmin()) && rvSynced(cid, lid, uid);
+          allow create: if isSelf(uid) && rvEnrolled(cid) && rvShape() && request.resource.data.createdAt == request.time;
+          allow update: if (isSelf(uid) && rvEnrolled(cid) && rvShape() && request.resource.data.createdAt == resource.data.createdAt) || isAdmin();
+          allow delete: if isSelf(uid) || isAdmin();
         }
       }
     }
