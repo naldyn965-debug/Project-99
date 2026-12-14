@@ -112,7 +112,7 @@
      downloading it in parallel while parsing <head>, instead of only discovering
      it once the parser reaches the <script src="academy-data.js"> tag mid-document.
      Does not change execution order/timing — same script tag, same position. -->
-<link rel="preload" as="script" href="academy-data.js?v=10">
+<link rel="preload" as="script" href="academy-data.js?v=11">
 
 <!-- Firebase SDKs moved to body — see just before Firebase initialization -->
 
@@ -6623,7 +6623,7 @@ body.modal-open { overflow: hidden; }
 .acad-card-top.bc{background:#062730 url('https://images.unsplash.com/photo-1628595351029-c2bf17511435?auto=format&fit=crop&w=1200&q=72') center/cover no-repeat}
 .acad-card-top.gg{background:#0b1f3a url('https://images.unsplash.com/photo-1614935151651-0bea6508db6b?auto=format&fit=crop&w=1200&q=72') center/cover no-repeat}
 .acad-card-top.ent{background:#12200a url('https://images.unsplash.com/photo-1604839918397-846f50e754d1?auto=format&fit=crop&w=1200&q=72') center/cover no-repeat}
-.acad-card-top.am{background:#04211d url('https://images.unsplash.com/photo-1727513242615-8d69950f233b?auto=format&fit=crop&w=1200&q=72') center/cover no-repeat}
+.acad-card-top.am{background:#04211d url('https://images.unsplash.com/photo-1760861715390-d85bd4eb617e?auto=format&fit=crop&w=1200&q=72') center/cover no-repeat}
 .acad-share-btn{position:absolute;top:14px;left:14px;z-index:2;width:38px;height:38px;border-radius:50%;background:rgba(10,30,20,.4);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.28);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s,transform .15s;padding:0;appearance:none;-webkit-appearance:none;font:inherit;outline:none}
 .acad-share-btn:hover{background:rgba(10,30,20,.6);transform:translateY(-1px)}
 .acad-share-btn:active{transform:scale(.94)}
@@ -9033,7 +9033,7 @@ body.modal-open { overflow: hidden; }
 .acad-hero--agricultural-microbiology{
   background-image:
     linear-gradient(165deg,rgba(4,33,29,.90) 0%,rgba(4,33,29,.72) 35%,rgba(4,33,29,.62) 62%,rgba(4,33,29,.88) 100%),
-    url("https://images.unsplash.com/photo-1727513242615-8d69950f233b?auto=format&fit=crop&w=1400&q=75") !important;
+    url("https://images.unsplash.com/photo-1760861715390-d85bd4eb617e?auto=format&fit=crop&w=1400&q=75") !important;
   background-size:100% 100%, cover !important;
   background-position:center, center !important;
 }
@@ -9953,7 +9953,7 @@ body.modal-open { overflow: hidden; }
 @media(max-width:380px){.acrv-s{width:42px;height:42px}.acrv-s .acrv-i{--sz:31px}.acrv-avg{font-size:38px}.acrv-sum{gap:14px}.acrv-sat{gap:12px;padding:12px 14px}}
 @media(prefers-reduced-motion:reduce){.acrv *,.acrv{animation:none!important;transition:none!important}}
 </style>
-<script src="academy-data.js?v=10"></script>
+<script src="academy-data.js?v=11"></script>
 
 
 <div id="tw"></div>
@@ -10515,7 +10515,7 @@ const App = {
     if(typeof BC_COURSE!=='undefined') reg.push({cid:'biochemistry-professional', course:BC_COURSE, icon:'🧪', grad:'linear-gradient(135deg,#0891b2,#062730)', paid:true, price:150, oldPrice:300, img:'https://images.unsplash.com/photo-1628595351029-c2bf17511435?auto=format&fit=crop&w=900&q=70'});
     if(typeof GG_COURSE!=='undefined') reg.push({cid:'general-genetics', course:GG_COURSE, icon:'🧬', grad:'linear-gradient(135deg,#7c3aed,#0b1f3a)', paid:true, price:200, oldPrice:500, img:'https://images.unsplash.com/photo-1614935151651-0bea6508db6b?auto=format&fit=crop&w=900&q=70'});
     if(typeof ENT_COURSE!=='undefined') reg.push({cid:'entomology', course:ENT_COURSE, icon:'🐞', grad:'linear-gradient(135deg,#4d7c0f,#12200a)', paid:true, price:200, oldPrice:500, img:'https://images.unsplash.com/photo-1604839918397-846f50e754d1?auto=format&fit=crop&w=900&q=70'});
-    if(typeof AM_COURSE!=='undefined') reg.push({cid:'agricultural-microbiology', course:AM_COURSE, icon:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="1.6"/><circle cx="19" cy="7" r="1.6"/><circle cx="18" cy="18" r="1.6"/><circle cx="6" cy="18" r="1.6"/><path d="M9.8 10.2 6.2 7.2M14.2 10.4l3.4-2.4M14 14l3 2.8M10 14l-3 2.8"/></svg>', grad:'linear-gradient(135deg,#0f766e,#04211d)', paid:true, price:200, oldPrice:500, img:'https://images.unsplash.com/photo-1727513242615-8d69950f233b?auto=format&fit=crop&w=900&q=70'});
+    if(typeof AM_COURSE!=='undefined') reg.push({cid:'agricultural-microbiology', course:AM_COURSE, icon:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="1.6"/><circle cx="19" cy="7" r="1.6"/><circle cx="18" cy="18" r="1.6"/><circle cx="6" cy="18" r="1.6"/><path d="M9.8 10.2 6.2 7.2M14.2 10.4l3.4-2.4M14 14l3 2.8M10 14l-3 2.8"/></svg>', grad:'linear-gradient(135deg,#0f766e,#04211d)', paid:true, price:200, oldPrice:500, img:'https://images.unsplash.com/photo-1760861715390-d85bd4eb617e?auto=format&fit=crop&w=900&q=70'});
     /* أسعار معدّلة من لوحة الإدارة (إن وُجدت) تحلّ محلّ الأرقام الافتراضية أعلاه */
     if(typeof window.acGetCoursePrice==='function'){
       reg.forEach(function(r){
@@ -24603,7 +24603,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <div class="vcash-head">
       <button class="vcash-close-btn" onclick="acCloseAmPayModal()" aria-label="إغلاق"><svg class="nb-i" aria-hidden="true" focusable="false"><use href="#nb-i-x"/></svg></button>
       <div class="vcash-head-logo"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="1.6"/><circle cx="19" cy="7" r="1.6"/><circle cx="18" cy="18" r="1.6"/><circle cx="6" cy="18" r="1.6"/><path d="M9.8 10.2 6.2 7.2M14.2 10.4l3.4-2.4M14 14l3 2.8M10 14l-3 2.8"/></svg></div>
-      <div class="vcash-head-title">الميكروبيولوجيا الزراعية — المستوى الاحترافي</div>
+      <div class="vcash-head-title">الميكروبيولوجيا الزراعية</div>
       <div class="vcash-head-sub">دورة شاملة في الميكروبيولوجيا الزراعية — اشترك الآن وابدأ التعلم فوراً</div>
     </div>
     <div class="vcash-body">
@@ -25317,7 +25317,7 @@ document.addEventListener('DOMContentLoaded', function() {
 'use strict';
 var CID={vcash:'mol-bio',vcash2:'food-quality',vcash3:'ag-english',vcash4:'food-safety',vcash5:'tissue-culture',vcash6:'pesticide-tech',vcash7:'feed-mgmt',vcash8:'glp',vcash9:'food-microbiology',vcash10:'plant-diseases',vcash11:'bioinformatics',vcash12:'landscape-design',vcash13:'hydroponics-professional',vcash14:'biofertilizers-professional',vcash15:'biochemistry-professional',vcash16:'general-genetics',vcash17:'entomology',vcash18:'agricultural-microbiology'},
 /* صورة الكورس (نفس صور كروت الكورسات) — بتظهر مكان الأيقونة في أعلى صفحة الدفع */
- IMG={'mol-bio':'https://images.unsplash.com/photo-1681911046064-e663d5192921?auto=format&fit=crop&w=900&q=70','food-quality':'https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=900&q=70','ag-english':'https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&w=900&q=70','food-safety':'https://images.unsplash.com/photo-1551884170-09fb70a3a2ed?auto=format&fit=crop&w=900&q=70','tissue-culture':'https://images.unsplash.com/photo-1622210445956-ca3320a5e7c5?auto=format&fit=crop&w=900&q=70','pesticide-tech':'https://images.unsplash.com/photo-1715360378677-d6375ac03dbf?auto=format&fit=crop&w=900&q=70','feed-mgmt':'https://images.unsplash.com/photo-1752219346775-fe086c57081b?auto=format&fit=crop&w=900&q=70','glp':'https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=900&q=70','food-microbiology':'https://images.unsplash.com/photo-1631557677599-ee5fe0b3440b?auto=format&fit=crop&w=900&q=70','plant-diseases':'https://images.unsplash.com/photo-1692481060581-98c224124f12?auto=format&fit=crop&w=900&q=70','bioinformatics':'https://images.unsplash.com/photo-1643780668909-580822430155?auto=format&fit=crop&w=900&q=70','landscape-design':'https://images.unsplash.com/photo-1761637822930-fb1c1a3df94d?auto=format&fit=crop&w=900&q=70','hydroponics-professional':'https://images.unsplash.com/photo-1682629088819-95edaf226223?auto=format&fit=crop&w=900&q=70','biofertilizers-professional':'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=900&q=70','biochemistry-professional':'https://images.unsplash.com/photo-1628595351029-c2bf17511435?auto=format&fit=crop&w=900&q=70','general-genetics':'https://images.unsplash.com/photo-1614935151651-0bea6508db6b?auto=format&fit=crop&w=900&q=70','entomology':'https://images.unsplash.com/photo-1604839918397-846f50e754d1?auto=format&fit=crop&w=900&q=70','agricultural-microbiology':'https://images.unsplash.com/photo-1727513242615-8d69950f233b?auto=format&fit=crop&w=900&q=70'};
+ IMG={'mol-bio':'https://images.unsplash.com/photo-1681911046064-e663d5192921?auto=format&fit=crop&w=900&q=70','food-quality':'https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=900&q=70','ag-english':'https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&w=900&q=70','food-safety':'https://images.unsplash.com/photo-1551884170-09fb70a3a2ed?auto=format&fit=crop&w=900&q=70','tissue-culture':'https://images.unsplash.com/photo-1622210445956-ca3320a5e7c5?auto=format&fit=crop&w=900&q=70','pesticide-tech':'https://images.unsplash.com/photo-1715360378677-d6375ac03dbf?auto=format&fit=crop&w=900&q=70','feed-mgmt':'https://images.unsplash.com/photo-1752219346775-fe086c57081b?auto=format&fit=crop&w=900&q=70','glp':'https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=900&q=70','food-microbiology':'https://images.unsplash.com/photo-1631557677599-ee5fe0b3440b?auto=format&fit=crop&w=900&q=70','plant-diseases':'https://images.unsplash.com/photo-1692481060581-98c224124f12?auto=format&fit=crop&w=900&q=70','bioinformatics':'https://images.unsplash.com/photo-1643780668909-580822430155?auto=format&fit=crop&w=900&q=70','landscape-design':'https://images.unsplash.com/photo-1761637822930-fb1c1a3df94d?auto=format&fit=crop&w=900&q=70','hydroponics-professional':'https://images.unsplash.com/photo-1682629088819-95edaf226223?auto=format&fit=crop&w=900&q=70','biofertilizers-professional':'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=900&q=70','biochemistry-professional':'https://images.unsplash.com/photo-1628595351029-c2bf17511435?auto=format&fit=crop&w=900&q=70','general-genetics':'https://images.unsplash.com/photo-1614935151651-0bea6508db6b?auto=format&fit=crop&w=900&q=70','entomology':'https://images.unsplash.com/photo-1604839918397-846f50e754d1?auto=format&fit=crop&w=900&q=70','agricultural-microbiology':'https://images.unsplash.com/photo-1760861715390-d85bd4eb617e?auto=format&fit=crop&w=900&q=70'};
 var I={
  ck:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg>',
  x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
