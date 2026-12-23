@@ -1654,9 +1654,9 @@ return {pest:liveCard,'mol-bio':molBioCard,'food-quality':fqCard,'ag-english':ag
 
 /* ── HOME ─────────────────────────────────────────────────── */
 
-/* ماذا ستتعلم + الشهادة — من بيانات الدورة نفسها */
+/* الشهادة — من بيانات الدورة نفسها */
 function acdExtraHTML(){
-var h='<h2 class="acad-mp-title">ماذا ستتعلم</h2><ul class="acd-learn">'+AC_COURSE.modules.map(function(m){return '<li>'+acIco('check',13)+'<span>'+m.title+'</span></li>'}).join('')+'</ul>';
+var h='';
 if(AC_COURSE.cert!==false){
  var fe=AC_FINAL_EXAM&&AC_FINAL_EXAM.questions&&AC_FINAL_EXAM.questions.length;
  h+='<div class="acd-cert">'+acIco('medal',20)+'<div><b>شهادة إتمام</b><span>تحصل عليها بعد إكمال المحاضرات'+(fe?' واجتياز الاختبار النهائي بنسبة 70% أو أكثر':'')+'.</span></div></div>';
@@ -1752,27 +1752,22 @@ var acDurUnit=String(AC_COURSE.duration).replace(/^[\d.]+\s*/,'')||'مدة ال�
 
 return '<div class="acad-hero acad-hero--'+AC_CID+'"><div class="acad-hero-inner">'+
 '<div class="acad-hero-back" role="button" tabindex="0" aria-label="رجوع" onclick="NAcademy.goBackFromCourse()" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();NAcademy.goBackFromCourse()}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span>رجوع</span></div>'+
-'<div class="acad-hero-badge"><i></i> نبتيكس أكاديمي</div>'+
+'<button type="button" class="acad-share-btn" data-action="share-academy" aria-label="مشاركة الدورة">'+acIco('share',17)+'</button>'+
 '<div class="acad-hero-title">'+AC_COURSE.title+'</div>'+
-'<div class="acad-hero-sub">'+AC_COURSE.heroSub+'</div>'+
 '<div class="acad-hero-stats">'+
  '<div class="acad-hs"><div class="acad-hs-n">'+allLessons+'</div><div class="acad-hs-l">محاضرة</div></div>'+
  '<div class="acad-hs-div"></div>'+
  '<div class="acad-hs"><div class="acad-hs-n">'+AC_COURSE.modules.length+'</div><div class="acad-hs-l">وحدات</div></div>'+
  '<div class="acad-hs-div"></div>'+
  '<div class="acad-hs"><div class="acad-hs-n">'+acDurNum+'</div><div class="acad-hs-l">'+acDurUnit+'</div></div>'+
+'<div class="acad-hs"><div class="acad-hs-l">'+AC_COURSE.level+'</div></div>'+
 '</div></div></div>'+
 '<div class="acad-course-section acd"><div class="acad-wrap">'+
 '<div class="acad-card">'+
-'<div class="acad-card-top'+(AC_CID==='mol-bio'?' mb':AC_CID==='food-quality'?' fq':AC_CID==='ag-english'?' ag':AC_CID==='food-safety'?' fs':AC_CID==='glp'?' glp':AC_CID==='land-reclamation'?' lr':AC_CID==='tissue-culture'?' tc':AC_CID==='pesticide-tech'?' pt':AC_CID==='feed-mgmt'?' fd':AC_CID==='plant-diseases'?' pd':AC_CID==='bioinformatics'?' bi':AC_CID==='landscape-design'?' ld':AC_CID==='hydroponics-professional'?' hyd':AC_CID==='biofertilizers-professional'?' bf':AC_CID==='biochemistry-professional'?' bc':AC_CID==='general-genetics'?' gg':AC_CID==='entomology'?' ent':AC_CID==='agricultural-microbiology'?' am':'')+'"><button type="button" class="acad-share-btn" data-action="share-academy" aria-label="مشاركة الدورة">'+acIco('share',17)+'</button><h2>نظرة عامة على الدورة</h2></div>'+
 '<div class="acad-card-body">'+
 '<div class="acad-card-kicker">'+AC_COURSE.kicker+'</div>'+
 '<div class="acad-card-title">'+AC_COURSE.title+'</div>'+
 '<div class="acad-card-desc">'+AC_COURSE.description+'</div>'+
-'<div class="acad-card-chips">'+
-'<span class="acad-chip">'+acIco('bars',14)+' '+AC_COURSE.level+'</span>'+
-'<span class="acad-chip acad-chip-cert">'+acIco('medal',14)+' شهادة إتمام</span>'+
-'</div>'+
 (doneLessons>0?'<div class="acad-progress-wrap">'+
 '<div class="acad-prog-label"><span>التقدم في الدورة</span><span>'+pct+'%</span></div>'+
 '<div class="acad-prog-track"><div class="acad-prog-fill" style="width:'+pct+'%"></div></div>'+
@@ -1828,26 +1823,21 @@ var acDurUnit=String(AC_COURSE.duration).replace(/^[\d.]+\s*/,'')||'مدة ال�
 
 return '<div class="acad-hero acad-hero--'+AC_CID+'"><div class="acad-hero-inner">'+
 '<div class="acad-hero-back" role="button" tabindex="0" aria-label="رجوع" onclick="NAcademy.goBackFromCourse()" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();NAcademy.goBackFromCourse()}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span>رجوع</span></div>'+
-'<div class="acad-hero-badge"><i></i> نبتيكس أكاديمي</div>'+
+'<button type="button" class="acad-share-btn" data-action="share-academy" aria-label="مشاركة الدورة">'+acIco('share',17)+'</button>'+
 '<div class="acad-hero-title">'+AC_COURSE.title+'</div>'+
-'<div class="acad-hero-sub">'+AC_COURSE.heroSub+'</div>'+
 '<div class="acad-hero-stats">'+
  '<div class="acad-hs"><div class="acad-hs-n">'+allLessons+'</div><div class="acad-hs-l">محاضرة</div></div>'+
  '<div class="acad-hs-div"></div>'+
  '<div class="acad-hs"><div class="acad-hs-n">'+AC_COURSE.modules.length+'</div><div class="acad-hs-l">وحدات</div></div>'+
  '<div class="acad-hs-div"></div>'+
  '<div class="acad-hs"><div class="acad-hs-n">'+acDurNum+'</div><div class="acad-hs-l">'+acDurUnit+'</div></div>'+
+'<div class="acad-hs"><div class="acad-hs-l">'+AC_COURSE.level+'</div></div>'+
 '</div></div></div>'+
 '<div class="acad-course-section acd"><div class="acad-wrap">'+
 '<div class="acad-card">'+
-'<div class="acad-card-top'+(AC_CID==='mol-bio'?' mb':AC_CID==='food-safety'?' fs':AC_CID==='pesticide-tech'?' pt':AC_CID==='feed-mgmt'?' fd':AC_CID==='glp'?' glp':AC_CID==='food-microbiology'?' fmb':AC_CID==='plant-diseases'?' pd':AC_CID==='bioinformatics'?' bi':AC_CID==='landscape-design'?' ld':AC_CID==='hydroponics-professional'?' hyd':AC_CID==='biofertilizers-professional'?' bf':AC_CID==='biochemistry-professional'?' bc':AC_CID==='general-genetics'?' gg':AC_CID==='entomology'?' ent':AC_CID==='agricultural-microbiology'?' am':' tc')+'"><button type="button" class="acad-share-btn" data-action="share-academy" aria-label="مشاركة الدورة">'+acIco('share',17)+'</button><h2>نظرة عامة على الدورة</h2></div>'+
 '<div class="acad-card-body">'+
 '<div class="acad-card-title">'+AC_COURSE.title+'</div>'+
 '<div class="acad-card-desc">'+AC_COURSE.description+'</div>'+
-'<div class="acad-card-chips">'+
-'<span class="acad-chip">'+acIco('bars',14)+' '+AC_COURSE.level+'</span>'+
-'<span class="acad-chip">'+acIco('shield',14)+' '+AC_COURSE.instructor+'</span>'+
-'</div>'+
 acAdOfferHTML()+
 '<button class="acad-start-btn" onclick="NAcademy.openLesson(\''+firstId+'\')">'+acIco('play',15)+' ابدأ المحاضرة الأولى مجاناً</button>'+
 '<button class="acad-subscribe-btn" onclick="NAcademy.subscribeNow()">'+acIco('rocket',16)+' اشترك الآن</button>'+
