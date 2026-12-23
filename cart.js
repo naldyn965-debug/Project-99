@@ -13,7 +13,7 @@ function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=c
 function btn(cls,text,fn){var b=el('button',cls,text);b.type='button';b.onclick=fn;return b}
 
 var css=el('style');css.textContent=
-'.nbc-act{display:flex;gap:8px;margin-top:12px;direction:rtl}'
+'.nbc-act{display:flex;gap:8px;margin-top:10px;direction:rtl}'
 +'.nbc-act>.acad-cat-card-cta{display:none!important}'
 +'.nbc-add,.nbc-more{flex:1 1 0;min-width:0;height:40px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 8px;border-radius:10px;border:1px solid #1b5e38;font-family:inherit;font-size:13px;font-weight:800;white-space:nowrap;cursor:pointer;transition:transform .18s,background-color .25s}'
 +'.nbc-add{background:#1b5e38;color:#fff}.nbc-more{background:transparent;color:#1b5e38;border-color:#c5d6c9}'
@@ -61,8 +61,22 @@ function toggle(id,title,from){
   save();sync();
   if(from){pop(from);if(add)fly(from)}
 }
+/* نسبة الخصم محسوبة من السعرين الظاهرين على الكارت، وتختفي لو مفيش سعر قديم */
+function badges(){
+  document.querySelectorAll('.acad-cat-card').forEach(function(card){
+    var b=card.querySelector('.acad-pop-badge');
+    if(!b||(!b.dataset.disc&&b.textContent.indexOf('خصم')<0))return;
+    b.dataset.disc='1';
+    function num(sel){var e=card.querySelector(sel);return e?parseFloat(e.textContent.replace(/[^\d.]/g,''))||0:0}
+    var old=num('.acad-price-old'),now=num('.acad-price-new'),pct=now>0&&old>now?Math.round((old-now)/old*100):0;
+    var show=pct?'':'none',text='خصم '+pct+'%';
+    if(b.style.display!==show)b.style.display=show;
+    if(pct&&b.textContent!==text)b.textContent=text;
+  });
+}
 /* يضيف زر العربة لكروت الكورسات المدفوعة اللي لسه ما اشتراهاش الطالب */
 function sync(){
+  badges();
   var visible=false;
   document.querySelectorAll('.acad-cat-card').forEach(function(card){
     if(card.offsetParent)visible=true;
@@ -179,7 +193,7 @@ if(window.NbPathPay){
 fab=btn('nbc-fab','',openSheet);
 fab.innerHTML='<span class="nbc-ic">'+CART+'<i class="nbc-n"></i></span><span class="nbc-l">عرض العربة</span><span class="nbc-s"></span>';
 fab.hidden=true;document.body.appendChild(fab);
-new MutationObserver(function(){if(!timer)timer=setTimeout(function(){timer=0;sync()},150)})
+new MutationObserver(function(){badges();if(!timer)timer=setTimeout(function(){timer=0;sync()},150)})
   .observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','style']});
 sync();
 })();
