@@ -30,20 +30,28 @@ var css=el('style');css.textContent=
 +'.nbc-l{flex:1;text-align:right;font-size:15px;font-weight:800}'
 +'.nbc-s{height:42px;padding:0 16px;border-radius:99px;background:#fff;color:#14532d;font-size:14.5px;font-weight:900;line-height:42px;white-space:nowrap}'
 +'.nbc-dot{position:fixed;z-index:9002;width:16px;height:16px;border-radius:50%;background:#3f8059;box-shadow:0 0 0 5px rgba(63,128,89,.25);pointer-events:none}'
-+'.nbc-bg{position:fixed;inset:0;z-index:9001;background:rgba(3,14,7,.6);display:flex;align-items:flex-end;justify-content:center;direction:rtl;animation:nbcFade .25s}'
-+'.nbc-sh{width:100%;max-width:460px;max-height:88dvh;overflow-y:auto;overscroll-behavior:contain;background:var(--card,#fff);border-radius:26px 26px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px));animation:nbcUp .4s cubic-bezier(.2,.9,.3,1)}'
-+'.nbc-h,.nbc-row,.nbc-tot{display:flex;align-items:center;justify-content:space-between;gap:12px}.nbc-h b{font-size:19px}'
-+'.nbc-row{padding:13px 0;border-bottom:1px solid rgba(27,107,58,.18);font-size:14px;line-height:1.6}.nbc-row span{flex:1;font-weight:700}'
-+'.nbc-x{border:0;background:rgba(27,107,58,.12);color:inherit;border-radius:50%;width:34px;height:34px;cursor:pointer;flex-shrink:0}'
-+'.nbc-tot{margin:16px 0;padding:14px 16px;border-radius:18px;background:rgba(27,107,58,.12);font-weight:800}.nbc-tot strong{font-size:28px;color:#2e9457}'
++'.nbc-bg{position:fixed;inset:0;z-index:9001;background:rgba(8,22,13,.55);display:flex;align-items:flex-end;justify-content:center;direction:rtl;animation:nbcFade .25s}'
++'.nbc-sh{--g:#1b5e38;--s:#edf3ee;--l:#e3e9e4;--m:#667069;width:100%;max-width:440px;max-height:88dvh;overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;background:var(--card,#fff);border-radius:24px 24px 0 0;padding:10px 18px calc(16px + env(safe-area-inset-bottom,0px));animation:nbcUp .4s cubic-bezier(.2,.9,.3,1)}'
++'[data-dark] .nbc-sh{--g:#8fc7a2;--s:rgba(143,199,162,.1);--l:rgba(143,199,162,.16);--m:#a3ada6}'
++'.nbc-sh::before{content:"";display:block;width:38px;height:4px;border-radius:9px;background:var(--l);margin:0 auto 12px}'
++'.nbc-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.nbc-h b{display:block;font-size:18px;font-weight:900;line-height:1.5}.nbc-h small{display:block;font-size:12px;color:var(--m)}'
++'.nbc-x,.nbc-rm{display:grid;place-items:center;flex-shrink:0;border:0;border-radius:50%;cursor:pointer;width:34px;height:34px;background:var(--s);color:inherit}.nbc-rm{background:transparent;color:var(--m)}'
++'.nbc-x svg,.nbc-rm svg,.nbc-go svg,.nbc-th svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}'
++'.nbc-row{display:flex;align-items:center;gap:12px;padding:10px;margin-bottom:8px;border:1px solid var(--l);border-radius:14px}.nbc-sh.anim .nbc-row{animation:nbcRow .4s ease both}'
++'.nbc-th{width:64px;height:48px;flex-shrink:0;border-radius:10px;background:var(--s) center/cover no-repeat;color:var(--g);display:grid;place-items:center}'
++'.nbc-t{flex:1;min-width:0}.nbc-t b{display:block;font-size:13.5px;font-weight:800;line-height:1.55}.nbc-t span{font-size:14px;font-weight:900;color:var(--g)}.nbc-t s{font-size:12px;color:var(--m);margin-inline-start:8px}'
++'.nbc-sum{margin:14px 0;padding:6px 14px;border-radius:16px;background:var(--s)}'
++'.nbc-ln{display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:13px;color:var(--m)}.nbc-ln.save{color:var(--g);font-weight:800}'
++'.nbc-ln.tot{border-top:1px dashed var(--l);margin-top:4px;padding:10px 0 6px;color:inherit;font-size:14px;font-weight:800}.nbc-ln.tot strong{font-size:26px;font-weight:900;color:var(--g);line-height:1.2}'
++'.nbc-go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:50px;border:0;border-radius:14px;background:#1b5e38;color:#fff;font:inherit;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 10px 20px -12px rgba(27,94,56,.8);transition:transform .15s,opacity .2s}.nbc-go:active{transform:scale(.98)}.nbc-go:disabled{opacity:.6}'
++'.nbc-note{text-align:center;font-size:11.5px;color:var(--m);margin-top:10px}.nbc-empty{text-align:center;padding:26px 0;font-size:13.5px;color:var(--m)}'
++'@keyframes nbcRow{from{opacity:0;transform:translateY(10px)}}'
 +'#nbpp-overlay.nbc-cart [data-a=link]{visibility:hidden!important}'
-+'.nbc-go{width:100%;height:52px;margin-top:14px;border:0;border-radius:99px;background:#1B6B3A;color:#fff;font:inherit;font-weight:800;font-size:15px;cursor:pointer}.nbc-go:disabled{opacity:.6}'
 +'@keyframes nbcFade{from{opacity:0}}@keyframes nbcUp{from{transform:translateY(100%)}}@keyframes nbcIn{from{transform:translateY(24px);opacity:0}}@keyframes nbcPop{45%{transform:scale(1.12)}}@keyframes nbcDraw{from{stroke-dashoffset:30}}'
-+'@media(prefers-reduced-motion:reduce){.nbc-fab,.nbc-bg,.nbc-sh,.nbc-add,.nbc-add svg,.nbc-n{animation:none!important}}';
++'@media(prefers-reduced-motion:reduce){.nbc-fab,.nbc-bg,.nbc-sh,.nbc-add,.nbc-add svg,.nbc-n,.nbc-row{animation:none!important}}';
 document.head.appendChild(css);
 
 var CART='<svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 7H6"/><circle cx="9" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>';
-var INFO='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>';
 var CHECK='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
 function pop(e){e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')}
 function fly(from){
@@ -72,7 +80,7 @@ function sync(){
     if(!b){
       b=btn('nbc-add','',function(e){e.stopPropagation();var t=card.querySelector('.acad-cat-card-title');toggle(id,t?t.textContent.trim():id,b)});
       var row=el('div','nbc-act');cta.before(row);var d=btn('nbc-more','',function(e){e.stopPropagation();NAcademy.openCourse(id)});
-      d.innerHTML=INFO+'<span>تفاصيل الكورس</span>';
+      d.textContent='تفاصيل الكورس';
       row.append(cta,b,d);
     }
     var st=has(id)?'1':'0';
@@ -89,17 +97,37 @@ function sync(){
 }
 
 function close(){if(!sheet)return;sheet.remove();sheet=null;document.body.style.overflow=''}
+var XI='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+var TRASH='<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>';
+function icon(cls,svg,label,fn){var b=btn(cls,'',fn);b.innerHTML=svg;b.setAttribute('aria-label',label);return b}
+/* صورة الكورس وسعره القديم من الكارت المعروض */
+function cardInfo(id){
+  var c=document.querySelector('.acad-cat-card[onclick*="\''+id+'\'"]'),top=c&&c.querySelector('.acad-cat-card-top'),o=c&&c.querySelector('.acad-price-old');
+  return{img:top?top.style.backgroundImage:'',old:o?parseFloat(o.textContent.replace(/[^\d.]/g,''))||0:0};
+}
+function line(cls,label,value,tag){var d=el('div','nbc-ln '+cls);d.append(el('span','',label),el(tag||'span','',value));return d}
 function render(){
   var box=sheet.firstChild;box.textContent='';
-  var head=el('div','nbc-h');head.append(el('b','','عربة الكورسات'),btn('nbc-x','✕',close));box.appendChild(head);
-  if(!items.length){box.appendChild(el('p','','العربة فاضية. أضف كورسات من الأكاديمية.'));return}
-  items.forEach(function(i){
-    var r=el('div','nbc-row');
-    r.append(el('span','',i.title),el('em','',price(i.id)+' جنيه'),btn('nbc-x','✕',function(){toggle(i.id);render()}));
+  var head=el('div','nbc-h'),title=el('div'),n=items.length;
+  title.append(el('b','','عربة الكورسات'),el('small','',n===0?'لا توجد كورسات':n===1?'كورس واحد':n===2?'كورسان':n+(n<11?' كورسات':' كورس')));
+  head.append(title,icon('nbc-x',XI,'إغلاق',close));box.appendChild(head);
+  if(!n){box.append(el('div','nbc-empty','العربة فاضية. أضف كورسات من الأكاديمية.'),btn('nbc-go','تصفّح الكورسات',close));return}
+  var before=0;
+  items.forEach(function(i,k){
+    var info=cardInfo(i.id),now=price(i.id),r=el('div','nbc-row'),th=el('div','nbc-th'),t=el('div','nbc-t');
+    before+=info.old>now?info.old:now;
+    if(info.img)th.style.backgroundImage=info.img;else th.innerHTML=CART;
+    t.append(el('b','',i.title),el('span','',now+' جنيه'));
+    if(info.old>now)t.appendChild(el('s','',info.old+' جنيه'));
+    r.style.animationDelay=k*60+'ms';
+    r.append(th,t,icon('nbc-rm',TRASH,'حذف '+i.title,function(){toggle(i.id);render()}));
     box.appendChild(r);
   });
-  var t=el('div','nbc-tot');t.append(el('span','','إجمالي المبلغ'),el('strong','',total()+' جنيه'));box.appendChild(t);
-  var go=btn('nbc-go','متابعة الدفع',function(){
+  var sum=el('div','nbc-sum'),sv=before-total();
+  if(sv>0)sum.append(line('','السعر قبل الخصم',before+' جنيه','s'),line('save','وفّرت',sv+' جنيه'));
+  var tot=line('tot','إجمالي المبلغ',total()+' جنيه','strong');if(!sv)tot.style.borderTop=0;
+  sum.appendChild(tot);box.appendChild(sum);
+  var go=btn('nbc-go','',function(){
     if(typeof currentUser==='undefined'||!currentUser){close();toast('سجّل الدخول أولاً','inf');if(typeof openAuth==='function')openAuth('login');return}
     go.disabled=true;
     /* قبل التحويل: استبعاد المملوك والمعلّق */
@@ -110,7 +138,8 @@ function render(){
       close();window.NbPathPay.open(CART_ID);
     }).catch(function(){go.disabled=false;toast('خطأ في الاتصال — أعد المحاولة','err')});
   });
-  box.appendChild(go);
+  go.innerHTML='<span>متابعة الدفع</span><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>';
+  box.append(go,el('div','nbc-note','تحويل واحد بإجمالي المبلغ، والتفعيل بعد المراجعة'));
 }
 function clean(user){
   return Promise.all([db.collection('users').doc(user.uid).get(),db.collection('course_payments').where('uid','==',user.uid).get()]).then(function(r){
@@ -124,6 +153,7 @@ function openSheet(){
   sheet=el('div','nbc-bg');sheet.appendChild(el('div','nbc-sh'));
   sheet.onclick=function(e){if(e.target===sheet)close()};
   document.body.appendChild(sheet);document.body.style.overflow='hidden';render();
+  var sh=sheet.firstChild;sh.classList.add('anim');setTimeout(function(){sh.classList.remove('anim')},900);
 }
 
 /* ── الدفع بنفس شاشة الدفع الأساسية (NbPathPay): العربة بتتعامل كـ«مسار» باسم cart ── */
