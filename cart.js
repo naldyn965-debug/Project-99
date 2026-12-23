@@ -2,7 +2,7 @@
    كل كورس بيتسجل كطلب course_payments عادي، فالمراجعة والتفعيل من لوحة الإدارة زي ما هم. */
 (function(){
 'use strict';
-var KEY='nb-cart-v1',items=[],busy=false,paying=false,method='vodafone_cash',timer,sheet,fab;
+var KEY='nb-cart-v1',items=[],timer,sheet,fab;
 try{items=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){}}
 function toast(m,t){if(typeof showToast==='function')showToast(m,t)}
@@ -13,28 +13,52 @@ function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=c
 function btn(cls,text,fn){var b=el('button',cls,text);b.type='button';b.onclick=fn;return b}
 
 var css=el('style');css.textContent=
-'.nbc-add{display:block;width:100%;margin-top:10px;height:44px;border-radius:99px;border:1.5px solid #1B6B3A;background:transparent;color:#2e9457;font:inherit;font-weight:800;cursor:pointer;transition:background .25s,color .25s,transform .15s}'
-+'.nbc-add.on{background:#1B6B3A;color:#fff}.nbc-add:active{transform:scale(.96)}'
-+'.nbc-fab{position:fixed;left:16px;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:9000;height:54px;padding:0 20px;border:0;border-radius:99px;background:linear-gradient(135deg,#238a4b,#12502a);color:#fff;font:inherit;font-weight:800;box-shadow:0 10px 26px rgba(18,80,42,.4);cursor:pointer;direction:rtl;animation:nbcIn .45s cubic-bezier(.2,1.4,.4,1)}'
-+'.nbc-fab[hidden]{display:none}.nbc-fab.bump{animation:nbcBump .4s ease}'
+'.nbc-act{display:flex;gap:10px;margin-top:auto;padding-top:6px;direction:rtl}'
++'.nbc-act>.acad-cat-card-cta,.nbc-add{flex:1 1 0!important;min-width:0;box-sizing:border-box;height:50px!important;margin:0!important;padding:0 8px!important;border-radius:16px!important;display:flex!important;align-items:center;justify-content:center;gap:7px;font-size:14.5px!important;font-weight:800!important;white-space:nowrap;cursor:pointer;transition:transform .18s,box-shadow .3s,background-color .3s,color .3s}'
++'.nbc-act>.acad-cat-card-cta{background:linear-gradient(135deg,#27894d,#14532d)!important;color:#fff!important;box-shadow:0 8px 18px -8px rgba(20,83,45,.7)}'
++'.nbc-act svg{width:18px;height:18px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}'
++'.nbc-add{position:relative;overflow:hidden;border:1.5px solid rgba(35,138,75,.4);background:rgba(35,138,75,.08);color:#238a4b;font-family:inherit}'
++'.nbc-add.on{background:rgba(201,148,58,.16);border-color:#c9943a;color:#a87520}'
++'.nbc-add.on svg{stroke-dasharray:30;animation:nbcDraw .45s ease both}'
++'.nbc-add.pop{animation:nbcPop .4s ease}'
++'.nbc-act>:active{transform:scale(.96)}.nbc-add:focus-visible,.nbc-fab:focus-visible{outline:3px solid #c9943a;outline-offset:2px}'
++'.nbc-fab{position:fixed;left:20px;right:20px;margin:0 auto;max-width:420px;bottom:calc(82px + env(safe-area-inset-bottom,0px));z-index:9000;height:58px;padding:0 8px;display:flex;align-items:center;gap:12px;direction:rtl;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:linear-gradient(135deg,#1f7a43,#0f3f22);color:#fff;font:inherit;box-shadow:0 14px 30px -10px rgba(10,50,26,.65);cursor:pointer;animation:nbcIn .5s cubic-bezier(.2,1.2,.4,1);transition:transform .18s}'
++'.nbc-fab[hidden]{display:none}.nbc-fab:active{transform:scale(.97)}'
++'.nbc-ic{position:relative;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;flex-shrink:0}'
++'.nbc-ic svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}'
++'.nbc-n{position:absolute;top:-3px;right:-3px;min-width:20px;height:20px;border-radius:99px;background:#d9a441;color:#1d1503;font-size:11.5px;font-weight:900;font-style:normal;line-height:20px}.nbc-n.pop{animation:nbcPop .45s ease}'
++'.nbc-l{flex:1;text-align:right;font-size:15px;font-weight:800}'
++'.nbc-s{height:42px;padding:0 16px;border-radius:99px;background:#fff;color:#14532d;font-size:14.5px;font-weight:900;line-height:42px;white-space:nowrap}'
++'.nbc-dot{position:fixed;z-index:9002;width:16px;height:16px;border-radius:50%;background:#d9a441;box-shadow:0 0 0 5px rgba(217,164,65,.3);pointer-events:none}'
 +'.nbc-bg{position:fixed;inset:0;z-index:9001;background:rgba(3,14,7,.6);display:flex;align-items:flex-end;justify-content:center;direction:rtl;animation:nbcFade .25s}'
 +'.nbc-sh{width:100%;max-width:460px;max-height:88dvh;overflow-y:auto;overscroll-behavior:contain;background:var(--card,#fff);border-radius:26px 26px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px));animation:nbcUp .4s cubic-bezier(.2,.9,.3,1)}'
 +'.nbc-h,.nbc-row,.nbc-tot{display:flex;align-items:center;justify-content:space-between;gap:12px}.nbc-h b{font-size:19px}'
 +'.nbc-row{padding:13px 0;border-bottom:1px solid rgba(27,107,58,.18);font-size:14px;line-height:1.6}.nbc-row span{flex:1;font-weight:700}'
 +'.nbc-x{border:0;background:rgba(27,107,58,.12);color:inherit;border-radius:50%;width:34px;height:34px;cursor:pointer;flex-shrink:0}'
 +'.nbc-tot{margin:16px 0;padding:14px 16px;border-radius:18px;background:rgba(27,107,58,.12);font-weight:800}.nbc-tot strong{font-size:28px;color:#2e9457}'
-+'.nbc-tabs{display:flex;gap:8px;margin-bottom:10px}.nbc-tabs button{flex:1;height:42px;border-radius:14px;border:1.5px solid rgba(27,107,58,.35);background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}.nbc-tabs button.on{background:#1B6B3A;color:#fff}'
-+'.nbc-num{text-align:center;font-size:13px;line-height:1.8;margin-bottom:8px}.nbc-num b{display:block;font-size:22px;letter-spacing:1px;direction:ltr}'
-+'.nbc-sh input{width:100%;box-sizing:border-box;height:48px;margin-top:8px;padding:0 14px;border-radius:14px;border:1.5px solid rgba(27,107,58,.3);background:transparent;color:inherit;font:inherit;font-size:16px}'
++'#nbpp-overlay.nbc-cart [data-a=link]{visibility:hidden!important}'
 +'.nbc-go{width:100%;height:52px;margin-top:14px;border:0;border-radius:99px;background:#1B6B3A;color:#fff;font:inherit;font-weight:800;font-size:15px;cursor:pointer}.nbc-go:disabled{opacity:.6}'
-+'@keyframes nbcFade{from{opacity:0}}@keyframes nbcUp{from{transform:translateY(100%)}}@keyframes nbcIn{from{transform:scale(0)}}@keyframes nbcBump{40%{transform:scale(1.14)}}'
-+'@media(prefers-reduced-motion:reduce){.nbc-fab,.nbc-bg,.nbc-sh{animation:none!important}}';
++'@keyframes nbcFade{from{opacity:0}}@keyframes nbcUp{from{transform:translateY(100%)}}@keyframes nbcIn{from{transform:translateY(24px);opacity:0}}@keyframes nbcPop{45%{transform:scale(1.12)}}@keyframes nbcDraw{from{stroke-dashoffset:30}}'
++'@media(prefers-reduced-motion:reduce){.nbc-fab,.nbc-bg,.nbc-sh,.nbc-add,.nbc-add svg,.nbc-n{animation:none!important}}';
 document.head.appendChild(css);
 
-function toggle(id,title){
-  if(has(id))items=items.filter(function(i){return i.id!==id});else items.push({id:id,title:title});
+var CART='<svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 7H6"/><circle cx="9" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>';
+var CHECK='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
+function pop(e){e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')}
+function fly(from){
+  var badge=fab.querySelector('.nbc-n');
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches||!from.animate||fab.hidden){pop(badge);return}
+  var a=from.getBoundingClientRect(),z=badge.getBoundingClientRect(),d=el('i','nbc-dot');
+  var x=a.left+a.width/2-8,y=a.top+a.height/2-8,dx=z.left+z.width/2-8-x,dy=z.top+z.height/2-8-y;
+  d.style.left=x+'px';d.style.top=y+'px';document.body.appendChild(d);
+  d.animate([{transform:'none'},{transform:'translate('+dx/2+'px,'+(dy/2-70)+'px) scale(1.2)'},{transform:'translate('+dx+'px,'+dy+'px) scale(.5)'}],{duration:620,easing:'cubic-bezier(.4,0,.3,1)'})
+    .onfinish=function(){d.remove();pop(badge)};
+}
+function toggle(id,title,from){
+  var add=!has(id);
+  if(add)items.push({id:id,title:title});else items=items.filter(function(i){return i.id!==id});
   save();sync();
-  fab.classList.remove('bump');void fab.offsetWidth;fab.classList.add('bump');
+  if(from){pop(from);if(add)fly(from)}
 }
 /* يضيف زر العربة لكروت الكورسات المدفوعة اللي لسه ما اشتراهاش الطالب */
 function sync(){
@@ -42,85 +66,115 @@ function sync(){
   document.querySelectorAll('.acad-cat-card').forEach(function(card){
     if(card.offsetParent)visible=true;
     var m=(card.getAttribute('onclick')||'').match(/openCourse\('([\w-]+)'\)/),cta=card.querySelector('.acad-cat-card-cta'),b=card.querySelector('.nbc-add');
-    if(!m||!cta||cta.textContent.indexOf('اشترك')<0||!price(m[1])){if(b)b.remove();return}
+    if(!m||!cta||cta.textContent.indexOf('اشترك')<0||!price(m[1])){if(b){var w=b.parentNode;b.remove();w.replaceWith.apply(w,w.childNodes)}return}
     var id=m[1];
     if(!b){
-      b=btn('nbc-add','',function(e){e.stopPropagation();var t=card.querySelector('.acad-cat-card-title');toggle(id,t?t.textContent.trim():id)});
-      cta.parentNode.appendChild(b);
+      b=btn('nbc-add','',function(e){e.stopPropagation();var t=card.querySelector('.acad-cat-card-title');toggle(id,t?t.textContent.trim():id,b)});
+      var row=el('div','nbc-act');cta.before(row);row.append(cta,b);
     }
-    var label=has(id)?'✓ في العربة (اضغط للإزالة)':'أضف إلى العربة';
-    if(b.textContent!==label){b.textContent=label;b.classList.toggle('on',has(id))}
+    var st=has(id)?'1':'0';
+    if(b.dataset.s!==st){
+      b.dataset.s=st;b.classList.toggle('on',st==='1');b.setAttribute('aria-pressed',st==='1');
+      b.innerHTML=st==='1'?CHECK+'<span>في العربة</span>':CART+'<span>أضف للعربة</span>';
+    }
   });
-  var hide=!items.length||!visible,txt='🛒 العربة ('+items.length+') · '+total()+' جنيه';
+  var hide=!items.length||!visible||!!document.querySelector('.vcash-overlay.on'),n=String(items.length),sum=total()+' جنيه';
   if(fab.hidden!==hide)fab.hidden=hide;
-  if(fab.textContent!==txt)fab.textContent=txt;
+  var N=fab.querySelector('.nbc-n'),S=fab.querySelector('.nbc-s');
+  if(N.textContent!==n)N.textContent=n;
+  if(S.textContent!==sum)S.textContent=sum;
 }
 
-function close(){if(busy||!sheet)return;sheet.remove();sheet=null;paying=false;document.body.style.overflow=''}
-function render(done){
+function close(){if(!sheet)return;sheet.remove();sheet=null;document.body.style.overflow=''}
+function render(){
   var box=sheet.firstChild;box.textContent='';
-  var head=el('div','nbc-h');head.append(el('b','',done?'تم إرسال طلبك':'عربة الكورسات'),btn('nbc-x','✕',close));box.appendChild(head);
-  if(done){box.appendChild(el('p','','طلبات '+done+' كورسات قيد المراجعة، وهتتفعّل بعد التأكد من التحويل.'));return}
+  var head=el('div','nbc-h');head.append(el('b','','عربة الكورسات'),btn('nbc-x','✕',close));box.appendChild(head);
   if(!items.length){box.appendChild(el('p','','العربة فاضية. أضف كورسات من الأكاديمية.'));return}
   items.forEach(function(i){
     var r=el('div','nbc-row');
-    r.append(el('span','',i.title),el('em','',price(i.id)+' جنيه'),btn('nbc-x','✕',function(){if(busy)return;toggle(i.id);render()}));
+    r.append(el('span','',i.title),el('em','',price(i.id)+' جنيه'),btn('nbc-x','✕',function(){toggle(i.id);render()}));
     box.appendChild(r);
   });
   var t=el('div','nbc-tot');t.append(el('span','','إجمالي المبلغ'),el('strong','',total()+' جنيه'));box.appendChild(t);
-  if(!paying){box.appendChild(btn('nbc-go','متابعة الدفع',function(){
+  var go=btn('nbc-go','متابعة الدفع',function(){
     if(typeof currentUser==='undefined'||!currentUser){close();toast('سجّل الدخول أولاً','inf');if(typeof openAuth==='function')openAuth('login');return}
-    paying=true;render();
-  }));return}
-  var info=window.acPathPayInfo?window.acPathPayInfo():{vf:'',ip:{}},ip=method==='instapay';
-  var tabs=el('div','nbc-tabs');
-  [['vodafone_cash','فودافون كاش'],['instapay','انستاباي']].forEach(function(m){
-    tabs.appendChild(btn(method===m[0]?'on':'',m[1],function(){if(busy)return;method=m[0];render()}));
+    go.disabled=true;
+    /* قبل التحويل: استبعاد المملوك والمعلّق */
+    clean(currentUser).then(function(removed){
+      if(!sheet)return;
+      sync();
+      if(removed){render();toast('شلنا كورسات مشترك فيها أو قيد المراجعة، راجع الإجمالي','inf');return}
+      close();window.NbPathPay.open(CART_ID);
+    }).catch(function(){go.disabled=false;toast('خطأ في الاتصال — أعد المحاولة','err')});
   });
-  var num=el('div','nbc-num','حوّل '+total()+' جنيه مرة واحدة على');
-  (ip?[info.ip.handle,info.ip.mobile,info.ip.iban]:[info.vf]).forEach(function(v){if(v)num.appendChild(el('b','',v))});
-  function field(ph,mode){var f=el('input');f.placeholder=ph;f.inputMode=mode;return f}
-  var from=field(ip?'اسم حساب انستاباي المُرسِل':'رقم الهاتف المُرسِل',ip?'text':'tel'),mine=field('رقم هاتفك الشخصي','tel'),code=field('كود الإحالة (اختياري)','text');
-  var go=btn('nbc-go','أرسل طلب التفعيل',function(){submit(from.value.trim(),mine.value.trim(),code.value.trim().toUpperCase(),go)});
-  box.append(tabs,num,from,mine,code,go);
+  box.appendChild(go);
 }
-
-function submit(phone,ref,code,go){
-  if(busy)return;
-  if(phone.length<(method==='instapay'?3:10))return toast(method==='instapay'?'برجاء إدخال اسم حساب انستاباي':'برجاء إدخال رقم الهاتف المُرسِل','err');
-  if(ref.length<10)return toast('برجاء إدخال رقم هاتفك الشخصي','err');
-  var user=currentUser;if(!user)return toast('سجّل الدخول أولاً','err');
-  busy=true;go.disabled=true;go.textContent='جاري الإرسال...';
-  var shown=total(),sent=[];
-  /* منع الدفع مرتين: استبعاد المملوك والمعلّق من السيرفر */
-  Promise.all([db.collection('users').doc(user.uid).get(),db.collection('course_payments').where('uid','==',user.uid).get()]).then(function(r){
-    var skip=((r[0].exists&&r[0].data().paidCourses)||[]).slice();
+function clean(user){
+  return Promise.all([db.collection('users').doc(user.uid).get(),db.collection('course_payments').where('uid','==',user.uid).get()]).then(function(r){
+    var skip=((r[0].exists&&r[0].data().paidCourses)||[]).slice(),before=items.length;
     r[1].forEach(function(d){var x=d.data();if(x.status==='pending')skip.push(x.courseId)});
     items=items.filter(function(i){return skip.indexOf(i.id)<0&&price(i.id)});save();
-    if(total()!==shown){busy=false;render();sync();toast('تم تحديث العربة، راجع الإجمالي قبل التحويل','inf');return}
-    var batch=db.batch(),cartId=db.collection('course_payments').doc().id;
-    items.forEach(function(i){
-      var doc=db.collection('course_payments').doc();
-      sent.push({id:i.id,amount:price(i.id),doc:doc.id});
-      batch.set(doc,{referralCode:code||null,uid:user.uid,email:user.email||'',phone:phone,transactionRef:ref,courseId:i.id,
-        amount:price(i.id),currency:'EGP',status:'pending',paymentMethod:method,cartId:cartId,cartTotal:shown,
-        createdAt:firebase.firestore.FieldValue.serverTimestamp()});
-    });
-    return batch.commit().then(function(){
-      sent.forEach(function(s){try{_acNotifyAdminNewPayment(s.id,s.amount,s.doc)}catch(e){}});
-      items=[];save();busy=false;if(sheet)render(sent.length);sync();
-    });
-  }).catch(function(e){
-    console.error('[Cart]',e);busy=false;go.disabled=false;go.textContent='أرسل طلب التفعيل';
-    toast('خطأ في الإرسال — أعد المحاولة','err');
+    return before-items.length;
   });
 }
-
-fab=btn('nbc-fab','',function(){
+function openSheet(){
   sheet=el('div','nbc-bg');sheet.appendChild(el('div','nbc-sh'));
   sheet.onclick=function(e){if(e.target===sheet)close()};
   document.body.appendChild(sheet);document.body.style.overflow='hidden';render();
-});
+}
+
+/* ── الدفع بنفس شاشة الدفع الأساسية (NbPathPay): العربة بتتعامل كـ«مسار» باسم cart ── */
+var CART_ID='cart',shown=0,basePrice=window.acGetPathPrice,baseSubmit=window.acSubmitPathPayment;
+window.acGetPathPrice=function(pid){
+  if(pid!==CART_ID)return basePrice&&basePrice(pid);
+  if(!total())return null;
+  var old=0,all=true;
+  items.forEach(function(i){var p=window.acGetCoursePrice(i.id);if(p&&p.old>0)old+=Number(p.old);else all=false});
+  shown=total();
+  return{price:shown,old:all&&old>shown?old:0,title:'عربة الكورسات',n:items.length,img:'',color:'#1B6B3A'};
+};
+window.acSubmitPathPayment=function(o){
+  if(o.pid!==CART_ID)return baseSubmit(o);
+  var user=currentUser;if(!user)return Promise.reject(new Error('login'));
+  return clean(user).then(function(){
+    if(total()!==shown){
+      /* الإجمالي اتغيّر: ارجع للعربة (close بيفك حالة التحميل) */
+      window.NbPathPay.close();openSheet();sync();toast('تم تحديث العربة، راجع الإجمالي','inf');
+      return new Promise(function(){});
+    }
+    var batch=db.batch(),cartId=db.collection('course_payments').doc().id,sent=[];
+    items.forEach(function(i){
+      var doc=db.collection('course_payments').doc();
+      sent.push({id:i.id,amount:price(i.id),doc:doc.id});
+      batch.set(doc,{referralCode:o.refCode||null,uid:user.uid,email:user.email||'',phone:o.phone,transactionRef:o.ref,courseId:i.id,
+        amount:price(i.id),currency:'EGP',status:'pending',paymentMethod:o.method,cartId:cartId,cartTotal:shown,
+        createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+    });
+    return batch.commit().then(function(){
+      sent.forEach(function(x){try{_acNotifyAdminNewPayment(x.id,x.amount,x.doc)}catch(e){}});
+      items=[];save();sync();return sent[0].doc;
+    });
+  });
+};
+/* نصوص الشاشة لوضع العربة، وترجع لأصلها مع المسارات */
+var orig;
+if(window.NbPathPay){
+  var baseOpen=window.NbPathPay.open;
+  window.NbPathPay.open=function(pid,pending){
+    var names=items.map(function(i){return i.title}).join('، ');
+    baseOpen(pid,pending);
+    var ov=document.getElementById('nbpp-overlay');if(!ov)return;
+    var cart=pid===CART_ID,p=ov.querySelector('[data-s=received] .nbco-p'),li=ov.querySelector('.nbco-tl li:last-child');
+    if(!orig)orig=[p.textContent,li.lastChild.textContent];
+    ov.classList.toggle('nbc-cart',cart);
+    p.textContent=cart?'جاري التحقق من عملية الدفع، وسيتم تفعيل كورساتك بعد التأكد من التحويل.':orig[0];
+    li.lastChild.textContent=cart?'تفعيل الكورسات':orig[1];
+    if(cart){ov.querySelector('[data-f=title]').textContent='عربة الكورسات';ov.querySelector('[data-f=sub]').textContent=names}
+  };
+}
+
+fab=btn('nbc-fab','',openSheet);
+fab.innerHTML='<span class="nbc-ic">'+CART+'<i class="nbc-n"></i></span><span class="nbc-l">عرض العربة</span><span class="nbc-s"></span>';
 fab.hidden=true;document.body.appendChild(fab);
 new MutationObserver(function(){if(!timer)timer=setTimeout(function(){timer=0;sync()},150)})
   .observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','style']});
