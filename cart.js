@@ -129,7 +129,7 @@ function render(){
   sum.appendChild(tot);box.appendChild(sum);
   var go=btn('nbc-go','',function(){
     if(typeof currentUser==='undefined'||!currentUser){close();toast('سجّل الدخول أولاً','inf');if(typeof openAuth==='function')openAuth('login');return}
-    go.disabled=true;
+    go.disabled=true;go.textContent='جاري التحقق...';
     /* قبل التحويل: استبعاد المملوك والمعلّق */
     clean(currentUser).then(function(removed){
       if(!sheet)return;
@@ -141,7 +141,12 @@ function render(){
   go.innerHTML='<span>متابعة الدفع</span><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>';
   box.append(go,el('div','nbc-note','تحويل واحد بإجمالي المبلغ، والتفعيل بعد المراجعة'));
 }
+/* الفحص ما يوقّفش الدفع: لو Firestore ما ردّش خلال 3.5 ثانية أو فشل، نكمّل والأدمن بيراجع الطلب */
 function clean(user){
+  var wait=new Promise(function(done){setTimeout(function(){done(0)},3500)});
+  return Promise.race([check(user),wait]).catch(function(e){console.warn('[Cart] check skipped',e);return 0});
+}
+function check(user){
   return Promise.all([db.collection('users').doc(user.uid).get(),db.collection('course_payments').where('uid','==',user.uid).get()]).then(function(r){
     var skip=((r[0].exists&&r[0].data().paidCourses)||[]).slice(),before=items.length;
     r[1].forEach(function(d){var x=d.data();if(x.status==='pending')skip.push(x.courseId)});
