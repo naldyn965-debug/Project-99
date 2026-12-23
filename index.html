@@ -9967,6 +9967,34 @@ body.modal-open { overflow: hidden; }
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-messaging-compat.js"></script>
 <script src="nbx-session.js?v=1"></script>   <!-- NBX-SESSION: أجهزة الحساب + جلسة واحدة نشطة (يشتغل بس لما تتفعّل السياسة من الخادم) -->
 <script src="arena.js?v=15" defer></script>   <!-- NABTEX ARENA (إضافة مستقلة) -->
+<style id="nb-cards-clean">/* NABTEX CARDS: مظهر فقط. للتراجع: امسح الكتلة دي */
+#pg-academy,.nb-h2-course-card{--cc-g:#1b5e38;--cc-s:#edf3ee;--cc-l:#dfe7e1;--cc-m:#667069}
+[data-dark] #pg-academy,[data-dark] .nb-h2-course-card{--cc-g:#8fc7a2;--cc-s:rgba(143,199,162,.12);--cc-l:rgba(143,199,162,.18);--cc-m:#a3ada6}
+#pg-academy .acad-cat-grid{gap:16px}
+#pg-academy .acad-cat-card,.nb-h2-course-card{background:var(--card,#fff)!important;border:1px solid var(--cc-l)!important;border-radius:16px!important;box-shadow:0 1px 3px rgba(16,40,25,.06)!important;overflow:hidden;text-align:right}
+#pg-academy .acad-cat-card::before,#pg-academy .acad-cat-card::after,#pg-academy .acad-cat-card-top::before,#pg-academy .acad-cat-card-top::after,.nb-h2-cc-shine{display:none!important}
+#pg-academy .acad-cat-card-top{aspect-ratio:16/9;height:auto!important;min-height:0!important;flex:none;position:relative}
+#pg-academy .acad-cat-card-body{padding:14px 16px 16px!important;gap:0}
+#pg-academy .acad-cat-card-kicker,#pg-academy .acad-price-tag,#pg-academy .acad-cat-card-icon,.nb-h2-cc-badge{display:none!important}
+#pg-academy .acad-cat-card-title{font-size:17px!important;line-height:1.55!important;margin:0 0 2px!important}
+#pg-academy .acad-cat-card-desc{font-size:13px!important;line-height:1.6!important;color:var(--cc-m)!important;margin:0 0 8px!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:0!important}
+#pg-academy .acad-cat-card-meta{display:flex;flex-wrap:wrap;gap:4px 14px!important;margin:0!important;padding:0!important;border:0!important}
+#pg-academy .acad-cat-card-meta>*{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;color:var(--cc-m)!important;font-size:12px!important;font-weight:600!important;display:inline-flex;align-items:center;gap:5px;animation:none!important}
+#pg-academy .acad-cat-card-meta svg{width:14px;height:14px;color:var(--cc-g)!important}
+#pg-academy .acad-pop-badge{background:#fff!important;color:#1b5e38!important;border:0!important;box-shadow:none!important;animation:none!important;font-size:11.5px!important;font-weight:800!important;padding:4px 10px!important;border-radius:8px!important}
+#pg-academy .acad-pop-badge::before,#pg-academy .acad-pop-badge::after,#pg-academy .acad-pop-badge svg{display:none!important}
+#pg-academy .acad-price-row{display:flex;flex-direction:row-reverse;justify-content:flex-end;align-items:baseline;gap:8px;margin:10px 0 0!important;padding:0!important;border:0!important}
+#pg-academy .acad-price-new{color:var(--cc-g)!important;font-size:22px!important;font-weight:900!important;background:none!important;animation:none!important;-webkit-text-fill-color:currentColor!important}
+#pg-academy .acad-price-old{color:var(--cc-m)!important;font-size:13px!important;text-decoration:line-through}
+#pg-academy .acad-cat-card-body>.acad-cat-card-cta{display:flex!important;align-items:center;justify-content:center;gap:6px;height:40px;margin:12px 0 0!important;padding:0 16px!important;border:0!important;border-radius:10px!important;background:#1b5e38!important;color:#fff!important;font-size:13.5px!important;font-weight:800!important;box-shadow:none!important}
+#pg-academy .acad-cat-card-cta svg{width:16px;height:16px;stroke:currentColor}
+#pg-academy .acad-progress-wrap{margin-top:12px!important}
+#pg-academy .acad-prog-fill,.nb-h2-course-card [class*="fill"]{background:var(--cc-g)!important;box-shadow:none!important}
+.nb-h2-course-card .nb-h2-cc-top{aspect-ratio:16/9;height:auto!important}
+.nb-h2-course-card .nb-h2-cc-img{position:absolute;inset:0}
+.nb-h2-course-card .nb-h2-cc-meta{color:var(--cc-m)!important}
+.nb-h2-course-card .nb-h2-cc-cta{background:#1b5e38!important;color:#fff!important;border:0!important;border-radius:10px!important;box-shadow:none!important;text-align:center;justify-content:center;padding:8px!important}
+</style>
 <script src="cart.js?v=1" defer></script>   <!-- NABTEX CART: عربة الكورسات -->
 
 <script>
