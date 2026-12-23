@@ -1654,11 +1654,21 @@ return {pest:liveCard,'mol-bio':molBioCard,'food-quality':fqCard,'ag-english':ag
 
 /* ── HOME ─────────────────────────────────────────────────── */
 
+/* ماذا ستتعلم + الشهادة — من بيانات الدورة نفسها */
+function acdExtraHTML(){
+var h='<h2 class="acad-mp-title">ماذا ستتعلم</h2><ul class="acd-learn">'+AC_COURSE.modules.map(function(m){return '<li>'+acIco('check',13)+'<span>'+m.title+'</span></li>'}).join('')+'</ul>';
+if(AC_COURSE.cert!==false){
+ var fe=AC_FINAL_EXAM&&AC_FINAL_EXAM.questions&&AC_FINAL_EXAM.questions.length;
+ h+='<div class="acd-cert">'+acIco('medal',20)+'<div><b>شهادة إتمام</b><span>تحصل عليها بعد إكمال المحاضرات'+(fe?' واجتياز الاختبار النهائي بنسبة 70% أو أكثر':'')+'.</span></div></div>';
+}
+return h}
+
 function acRenderHome(){
 var pct=acPct();
 var allLessons=AC_COURSE.modules.reduce(function(s,m){return s+m.lessons.length},0);
 var doneLessons=(acProg().d||[]).length;
 
+var openMi=Math.max(0,AC_COURSE.modules.findIndex(function(m){return m.lessons.some(function(l){return !acDone(l.id)})}));
 var modulesHTML=AC_COURSE.modules.map(function(mod,mi){
  var rows=mod.lessons.map(function(ls){
   var done=acDone(ls.id);
@@ -1677,9 +1687,9 @@ var modulesHTML=AC_COURSE.modules.map(function(mod,mi){
    '</div>'+
    '<span class="acad-lesson-arr">'+(unlocked?'‹':'')+'</span>'+
   '</div>'}).join('');
- return '<div class="acad-module-block">'+
-  '<div class="acad-module-name"><span class="acad-module-num">'+(mi+1)+'</span>'+mod.title+'</div>'+
-  rows+'</div>'}).join('');
+ return '<details class="acad-module-block"'+(mi===openMi?' open':'')+'>'+
+  '<summary class="acad-module-name"><span class="acad-module-num">'+(mi+1)+'</span><span class="acd-unit">'+mod.title+'</span><small>المحاضرات: '+mod.lessons.length+'</small></summary>'+
+  rows+'</details>'}).join('');
 
 var feScore=acFEScore();
 var allDone=pct===100;
@@ -1736,9 +1746,9 @@ feScore>=0?
 /* duration مخزّن كنص واحد "18 ساعة" — لو اتحط كامل جوه acad-hs-n (خط 1.8rem كبير)
    بيلف على سطرين على شاشات أندرويد الضيقة ويخلي صف الإحصائيات مايل/غير متناسق.
    بنفصل الرقم عن الوحدة زي باقي الإحصائيتين (رقم كبير + ليبل صغير) */
-var acDurNumM=String(AC_COURSE.duration).match(/^\d+/);
+var acDurNumM=String(AC_COURSE.duration).match(/^[\d.]+/);
 var acDurNum=acDurNumM?acDurNumM[0]:AC_COURSE.duration;
-var acDurUnit=String(AC_COURSE.duration).replace(/^\d+\s*/,'')||'مدة الدورة';
+var acDurUnit=String(AC_COURSE.duration).replace(/^[\d.]+\s*/,'')||'مدة الدورة';
 
 return '<div class="acad-hero acad-hero--'+AC_CID+'"><div class="acad-hero-inner">'+
 '<div class="acad-hero-back" role="button" tabindex="0" aria-label="رجوع" onclick="NAcademy.goBackFromCourse()" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();NAcademy.goBackFromCourse()}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span>رجوع</span></div>'+
@@ -1752,16 +1762,14 @@ return '<div class="acad-hero acad-hero--'+AC_CID+'"><div class="acad-hero-inner
  '<div class="acad-hs-div"></div>'+
  '<div class="acad-hs"><div class="acad-hs-n">'+acDurNum+'</div><div class="acad-hs-l">'+acDurUnit+'</div></div>'+
 '</div></div></div>'+
-'<div class="acad-course-section"><div class="acad-wrap">'+
+'<div class="acad-course-section acd"><div class="acad-wrap">'+
 '<div class="acad-card">'+
-'<div class="acad-card-top'+(AC_CID==='mol-bio'?' mb':AC_CID==='food-quality'?' fq':AC_CID==='ag-english'?' ag':AC_CID==='food-safety'?' fs':AC_CID==='glp'?' glp':AC_CID==='land-reclamation'?' lr':AC_CID==='tissue-culture'?' tc':AC_CID==='pesticide-tech'?' pt':AC_CID==='feed-mgmt'?' fd':AC_CID==='plant-diseases'?' pd':AC_CID==='bioinformatics'?' bi':AC_CID==='landscape-design'?' ld':AC_CID==='hydroponics-professional'?' hyd':AC_CID==='biofertilizers-professional'?' bf':AC_CID==='biochemistry-professional'?' bc':AC_CID==='general-genetics'?' gg':AC_CID==='entomology'?' ent':AC_CID==='agricultural-microbiology'?' am':'')+'"><button type="button" class="acad-share-btn" data-action="share-academy" aria-label="مشاركة الدورة">'+acIco('share',17)+'</button></div>'+
+'<div class="acad-card-top'+(AC_CID==='mol-bio'?' mb':AC_CID==='food-quality'?' fq':AC_CID==='ag-english'?' ag':AC_CID==='food-safety'?' fs':AC_CID==='glp'?' glp':AC_CID==='land-reclamation'?' lr':AC_CID==='tissue-culture'?' tc':AC_CID==='pesticide-tech'?' pt':AC_CID==='feed-mgmt'?' fd':AC_CID==='plant-diseases'?' pd':AC_CID==='bioinformatics'?' bi':AC_CID==='landscape-design'?' ld':AC_CID==='hydroponics-professional'?' hyd':AC_CID==='biofertilizers-professional'?' bf':AC_CID==='biochemistry-professional'?' bc':AC_CID==='general-genetics'?' gg':AC_CID==='entomology'?' ent':AC_CID==='agricultural-microbiology'?' am':'')+'"><button type="button" class="acad-share-btn" data-action="share-academy" aria-label="مشاركة الدورة">'+acIco('share',17)+'</button><h2>نظرة عامة على الدورة</h2></div>'+
 '<div class="acad-card-body">'+
 '<div class="acad-card-kicker">'+AC_COURSE.kicker+'</div>'+
 '<div class="acad-card-title">'+AC_COURSE.title+'</div>'+
 '<div class="acad-card-desc">'+AC_COURSE.description+'</div>'+
 '<div class="acad-card-chips">'+
-'<span class="acad-chip">'+acIco('book',14)+' '+allLessons+' محاضرة</span>'+
-'<span class="acad-chip">'+acIco('clock',14)+' '+AC_COURSE.duration+'</span>'+
 '<span class="acad-chip">'+acIco('bars',14)+' '+AC_COURSE.level+'</span>'+
 '<span class="acad-chip acad-chip-cert">'+acIco('medal',14)+' شهادة إتمام</span>'+
 '</div>'+
@@ -1773,7 +1781,8 @@ return '<div class="acad-hero acad-hero--'+AC_CID+'"><div class="acad-hero-inner
 '</div>'+
 '<div class="acad-card-body" style="padding-top:0">'+
 '<div class="acad-modules-preview">'+
-'<div class="acad-mp-title">محتوى الدورة</div>'+
+acdExtraHTML()+
+'<h2 class="acad-mp-title">منهج الدورة</h2>'+
 modulesHTML+
 finalExamHTML+
 '</div></div></div>'+
@@ -1807,15 +1816,15 @@ var modulesHTML=AC_COURSE.modules.map(function(mod,mi){
    '</div>'+
    '<span class="acad-lesson-arr">'+(isFirst?'‹':'')+'</span>'+
   '</div>'}).join('');
- return '<div class="acad-module-block">'+
-  '<div class="acad-module-name"><span class="acad-module-num">'+(mi+1)+'</span>'+mod.title+'</div>'+
-  rows+'</div>'}).join('');
+ return '<details class="acad-module-block"'+(mi===0?' open':'')+'>'+
+  '<summary class="acad-module-name"><span class="acad-module-num">'+(mi+1)+'</span><span class="acd-unit">'+mod.title+'</span><small>المحاضرات: '+mod.lessons.length+'</small></summary>'+
+  rows+'</details>'}).join('');
 
 /* نفس تعديل acRenderHome: فصل الرقم عن وحدة المدة عشان صف الإحصائيات
    ميلفّش سطرين ويبقى مايل على شاشات أندرويد الضيقة */
-var acDurNumM=String(AC_COURSE.duration).match(/^\d+/);
+var acDurNumM=String(AC_COURSE.duration).match(/^[\d.]+/);
 var acDurNum=acDurNumM?acDurNumM[0]:AC_COURSE.duration;
-var acDurUnit=String(AC_COURSE.duration).replace(/^\d+\s*/,'')||'مدة الدورة';
+var acDurUnit=String(AC_COURSE.duration).replace(/^[\d.]+\s*/,'')||'مدة الدورة';
 
 return '<div class="acad-hero acad-hero--'+AC_CID+'"><div class="acad-hero-inner">'+
 '<div class="acad-hero-back" role="button" tabindex="0" aria-label="رجوع" onclick="NAcademy.goBackFromCourse()" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();NAcademy.goBackFromCourse()}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span>رجوع</span></div>'+
@@ -1829,15 +1838,13 @@ return '<div class="acad-hero acad-hero--'+AC_CID+'"><div class="acad-hero-inner
  '<div class="acad-hs-div"></div>'+
  '<div class="acad-hs"><div class="acad-hs-n">'+acDurNum+'</div><div class="acad-hs-l">'+acDurUnit+'</div></div>'+
 '</div></div></div>'+
-'<div class="acad-course-section"><div class="acad-wrap">'+
+'<div class="acad-course-section acd"><div class="acad-wrap">'+
 '<div class="acad-card">'+
-'<div class="acad-card-top'+(AC_CID==='mol-bio'?' mb':AC_CID==='food-safety'?' fs':AC_CID==='pesticide-tech'?' pt':AC_CID==='feed-mgmt'?' fd':AC_CID==='glp'?' glp':AC_CID==='food-microbiology'?' fmb':AC_CID==='plant-diseases'?' pd':AC_CID==='bioinformatics'?' bi':AC_CID==='landscape-design'?' ld':AC_CID==='hydroponics-professional'?' hyd':AC_CID==='biofertilizers-professional'?' bf':AC_CID==='biochemistry-professional'?' bc':AC_CID==='general-genetics'?' gg':AC_CID==='entomology'?' ent':AC_CID==='agricultural-microbiology'?' am':' tc')+'"><button type="button" class="acad-share-btn" data-action="share-academy" aria-label="مشاركة الدورة">'+acIco('share',17)+'</button></div>'+
+'<div class="acad-card-top'+(AC_CID==='mol-bio'?' mb':AC_CID==='food-safety'?' fs':AC_CID==='pesticide-tech'?' pt':AC_CID==='feed-mgmt'?' fd':AC_CID==='glp'?' glp':AC_CID==='food-microbiology'?' fmb':AC_CID==='plant-diseases'?' pd':AC_CID==='bioinformatics'?' bi':AC_CID==='landscape-design'?' ld':AC_CID==='hydroponics-professional'?' hyd':AC_CID==='biofertilizers-professional'?' bf':AC_CID==='biochemistry-professional'?' bc':AC_CID==='general-genetics'?' gg':AC_CID==='entomology'?' ent':AC_CID==='agricultural-microbiology'?' am':' tc')+'"><button type="button" class="acad-share-btn" data-action="share-academy" aria-label="مشاركة الدورة">'+acIco('share',17)+'</button><h2>نظرة عامة على الدورة</h2></div>'+
 '<div class="acad-card-body">'+
 '<div class="acad-card-title">'+AC_COURSE.title+'</div>'+
 '<div class="acad-card-desc">'+AC_COURSE.description+'</div>'+
 '<div class="acad-card-chips">'+
-'<span class="acad-chip">'+acIco('book',14)+' '+allLessons+' محاضرة</span>'+
-'<span class="acad-chip">'+acIco('clock',14)+' '+AC_COURSE.duration+'</span>'+
 '<span class="acad-chip">'+acIco('bars',14)+' '+AC_COURSE.level+'</span>'+
 '<span class="acad-chip">'+acIco('shield',14)+' '+AC_COURSE.instructor+'</span>'+
 '</div>'+
@@ -1847,7 +1854,8 @@ acAdOfferHTML()+
 '</div>'+
 '<div class="acad-card-body" style="padding-top:0">'+
 '<div class="acad-modules-preview">'+
-'<div class="acad-mp-title">محتوى الدورة</div>'+
+acdExtraHTML()+
+'<h2 class="acad-mp-title">منهج الدورة</h2>'+
 modulesHTML+
 '</div></div></div>'+
 acRvSatShell()+acRvOpShell()+acSuggestedCoursesHTML()+
