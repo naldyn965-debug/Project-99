@@ -112,7 +112,7 @@
      downloading it in parallel while parsing <head>, instead of only discovering
      it once the parser reaches the <script src="academy-data.js"> tag mid-document.
      Does not change execution order/timing — same script tag, same position. -->
-<link rel="preload" as="script" href="academy-data.js?v=15">
+<link rel="preload" as="script" href="academy-data.js?v=18">
 
 <!-- Firebase SDKs moved to body — see just before Firebase initialization -->
 
@@ -9953,7 +9953,7 @@ body.modal-open { overflow: hidden; }
 @media(max-width:380px){.acrv-s{width:42px;height:42px}.acrv-s .acrv-i{--sz:31px}.acrv-avg{font-size:38px}.acrv-sum{gap:14px}.acrv-sat{gap:12px;padding:12px 14px}}
 @media(prefers-reduced-motion:reduce){.acrv *,.acrv{animation:none!important;transition:none!important}}
 </style>
-<script src="academy-data.js?v=15"></script>
+<script src="academy-data.js?v=18"></script>
 
 
 <div id="tw"></div>
@@ -34799,6 +34799,23 @@ setInterval(hashSync,400);
 #pg-academy .acd .acad-fe-row .acad-fe-row-sub,#pg-academy .acd .acad-fe-row .acad-fe-row-arr{color:rgba(255,255,255,.72)!important;font-size:12px!important;margin:0!important}
 #pg-academy .acd .acad-fe-row .acad-fe-row-status{margin-top:4px!important;padding:0!important;background:none!important;border:0!important;color:#8fd0a8!important;font-size:12px!important}
 #pg-academy .acd .acad-fe-row .acad-fe-row-status.failed-txt{color:#f0a9a3!important}
+/* هيرو المسارات */
+#pg-academy .acad-hero.acd-path{padding:6px 0 16px!important;min-height:0!important}
+#pg-academy .acad-hero.acd-path .acad-hero-inner{display:flex!important;flex-direction:column!important;align-items:flex-start!important;padding:0 16px!important;text-align:start}
+#pg-academy .acad-hero.acd-path .acad-hero-back{align-self:flex-start!important;margin:0!important;padding:0!important}
+#pg-academy .acad-hero.acd-path .acad-hero-title{font-size:clamp(1.5rem,6.5vw,2.4rem)!important;line-height:1.35!important;margin:0!important;letter-spacing:0;text-align:start}
+#pg-academy .acad-hero.acd-path .acad-hero-sub{font-size:12.5px!important;line-height:1.7!important;margin:0!important;max-width:520px;text-align:start}
+#pg-academy .acad-hero.acd-path+.acad-course-section{padding:16px 0 calc(112px + env(safe-area-inset-bottom,0px))!important}
+/* المحاضرة الحالية وترتيب الصف */
+#pg-academy .acd details.acad-module-block .acad-lesson-dur{display:block!important;margin:0!important;line-height:1.7;color:var(--muted)}
+#pg-academy .acd details.acad-module-block .acad-lesson-dur svg{vertical-align:-2px;margin-inline-end:2px}
+#pg-academy .acd details.acad-module-block .acad-lesson-row.locked .acad-lesson-name{font-weight:600!important}
+#pg-academy .acd details.acad-module-block .acad-lesson-row.current{background:var(--brand-mist)!important;box-shadow:inset -4px 0 0 var(--brand)!important;padding-block:16px!important}
+#pg-academy .acd details.acad-module-block .acad-lesson-row.current .acad-lesson-check{background:var(--brand)!important;color:#fff!important;border:0!important;box-shadow:0 0 0 5px var(--brand-pale)!important}
+#pg-academy .acd details.acad-module-block .acad-lesson-row.current .acad-lesson-name{font-size:14.5px!important;font-weight:800!important;color:var(--ink)!important}
+#pg-academy .acd details.acad-module-block .acd-now{font-size:11px;font-weight:800;color:var(--brand);line-height:1.6}
+#pg-academy .acd details.acad-module-block .acad-lesson-row.current .acad-lesson-arr{width:auto}
+#pg-academy .acd details.acad-module-block .acd-go{display:block;padding:7px 16px;border-radius:30px;background:var(--brand);color:#fff;font-size:12.5px;font-weight:800;line-height:1.5}
 </style>
 </body>
 </html>

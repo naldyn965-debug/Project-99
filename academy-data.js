@@ -1300,9 +1300,8 @@ if(!path)return acRenderCatalog();
 var CARDS=acBuildCatalogCards();
 var ids=(path.courses==='ALL')?AC_CATALOG_ORDER:path.courses;
 var grid=ids.map(function(id){return CARDS[id]||''}).join('');
-return '<div class="acad-hero acad-hero--path-'+path.id+'"><div class="acad-hero-inner">'+
+return '<div class="acad-hero acd-path acad-hero--path-'+path.id+'"><div class="acad-hero-inner">'+
 '<div class="acad-hero-back" role="button" onclick="NAcademy.goCatalog()">‹ الأكاديمية</div>'+
-'<div class="acad-hero-badge"><i></i> نبتيكس أكاديمي</div>'+
 '<div class="acad-hero-title">'+path.title+'</div>'+
 '<div class="acad-hero-sub">'+path.desc+'</div>'+
 '</div></div>'+
@@ -1669,23 +1668,25 @@ var allLessons=AC_COURSE.modules.reduce(function(s,m){return s+m.lessons.length}
 var doneLessons=(acProg().d||[]).length;
 
 var openMi=Math.max(0,AC_COURSE.modules.findIndex(function(m){return m.lessons.some(function(l){return !acDone(l.id)})}));
+var nextId=acFlatLessons().find(function(id){return !acDone(id)&&acIsUnlocked(id)});
 var modulesHTML=AC_COURSE.modules.map(function(mod,mi){
  var rows=mod.lessons.map(function(ls){
   var done=acDone(ls.id);
   var unlocked=acIsUnlocked(ls.id);
   var gateRem=unlocked?0:acUnitGateRemaining(ls.id);
   var doneClass=done?' done':(unlocked?'':' locked');
-  var checkContent=done?acIco('check',14):(unlocked?'':(gateRem>0?acIco('hourglass',14):acIco('lock',14)));
+  var checkContent=done?acIco('check',14):(unlocked?acIco('play',14):(gateRem>0?acIco('hourglass',14):acIco('lock',14)));
   var clickAttr=unlocked?' onclick="NAcademy.openLesson(\''+ls.id+'\')"':' onclick="NAcademy.lockedNotice(\''+ls.id+'\')"';
   var statusNote=done?' &nbsp;·&nbsp; <span style="color:var(--brand);font-weight:800;display:inline-flex;align-items:center;gap:3px">مكتمل '+acIco('check',12)+'</span>':
-   (unlocked?'':(gateRem>0?' &nbsp;·&nbsp; <span style="color:var(--muted);display:inline-flex;align-items:center;gap:3px">'+acIco('clock',12)+' يُفتح غدًا</span>':' &nbsp;·&nbsp; <span style="color:var(--muted)">مغلق — أكمل المحاضرة السابقة أولاً</span>'));
-  return '<div class="acad-lesson-row'+doneClass+'"'+clickAttr+' role="button">'+
+   (unlocked?'':(gateRem>0?' &nbsp;·&nbsp; <span style="color:var(--muted);display:inline-flex;align-items:center;gap:3px">'+acIco('clock',12)+' يُفتح غدًا</span>':''));
+  return '<div class="acad-lesson-row'+doneClass+(ls.id===nextId?' current':'')+'"'+clickAttr+' role="button">'+
    '<div class="acad-lesson-check">'+checkContent+'</div>'+
    '<div class="acad-lesson-info">'+
+    (ls.id===nextId?'<div class="acd-now">محاضرتك الحالية</div>':'')+
     '<div class="acad-lesson-name">'+ls.title+'</div>'+
     '<div class="acad-lesson-dur">'+acIco('clock',12)+' '+ls.dur+statusNote+'</div>'+
    '</div>'+
-   '<span class="acad-lesson-arr">'+(unlocked?'‹':'')+'</span>'+
+   '<span class="acad-lesson-arr">'+(ls.id===nextId?'<b class="acd-go">'+(doneLessons?'تابع':'ابدأ')+'</b>':unlocked?'‹':'')+'</span>'+
   '</div>'}).join('');
  return '<details class="acad-module-block" name="acd-units"'+(mi===openMi?' open':'')+'>'+
   '<summary class="acad-module-name"><span class="acad-module-num">'+(mi+1)+'</span><span class="acd-unit">'+mod.title+'</span><small>المحاضرات: '+mod.lessons.length+'</small></summary>'+
@@ -1803,13 +1804,14 @@ var modulesHTML=AC_COURSE.modules.map(function(mod,mi){
   var checkContent=isFirst?(done?acIco('check',14):acIco('play',14)):acIco('lock',14);
   var clickAttr=isFirst?' onclick="NAcademy.openLesson(\''+ls.id+'\')"':' onclick="NAcademy.subscribeNow()"';
   var tailNote=isFirst?' &nbsp;·&nbsp; <span style="color:var(--brand);font-weight:800">مجاناً</span>':' &nbsp;·&nbsp; <span style="color:var(--muted)">يتطلب الاشتراك</span>';
-  return '<div class="acad-lesson-row'+(isFirst?(done?' done':''):' locked')+'"'+clickAttr+' role="button">'+
+  return '<div class="acad-lesson-row'+(isFirst?(done?' done':' current'):' locked')+'"'+clickAttr+' role="button">'+
    '<div class="acad-lesson-check">'+checkContent+'</div>'+
    '<div class="acad-lesson-info">'+
+    (isFirst&&!done?'<div class="acd-now">ابدأ من هنا</div>':'')+
     '<div class="acad-lesson-name">'+ls.title+'</div>'+
     '<div class="acad-lesson-dur">'+acIco('clock',12)+' '+ls.dur+tailNote+'</div>'+
    '</div>'+
-   '<span class="acad-lesson-arr">'+(isFirst?'‹':'')+'</span>'+
+   '<span class="acad-lesson-arr">'+(isFirst?(done?'‹':'<b class="acd-go">ابدأ</b>'):'')+'</span>'+
   '</div>'}).join('');
  return '<details class="acad-module-block" name="acd-units"'+(mi===0?' open':'')+'>'+
   '<summary class="acad-module-name"><span class="acad-module-num">'+(mi+1)+'</span><span class="acd-unit">'+mod.title+'</span><small>المحاضرات: '+mod.lessons.length+'</small></summary>'+
@@ -1847,6 +1849,11 @@ acAdOfferHTML()+
 acdExtraHTML()+
 '<h2 class="acad-mp-title">منهج الدورة</h2>'+
 modulesHTML+
+(AC_FINAL_EXAM&&AC_FINAL_EXAM.questions&&AC_FINAL_EXAM.questions.length?'<div class="acad-module-block"><div class="acad-fe-locked" role="button" tabindex="0" onclick="NAcademy.subscribeNow()">'+
+'<div class="acad-fe-lock-icon">'+acIco('lock',20)+'</div>'+
+'<div class="acad-fe-lock-badge">الاختبار النهائي الشامل</div>'+
+'<div class="acad-fe-lock-msg">'+AC_FINAL_EXAM.questions.length+' سؤال · شرط النجاح 70% · يتطلب الاشتراك</div>'+
+'</div></div>':'')+
 '</div></div></div>'+
 acRvSatShell()+acRvOpShell()+acSuggestedCoursesHTML()+
 '</div></div>'}
