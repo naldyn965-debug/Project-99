@@ -1687,7 +1687,7 @@ var modulesHTML=AC_COURSE.modules.map(function(mod,mi){
    '</div>'+
    '<span class="acad-lesson-arr">'+(unlocked?'‹':'')+'</span>'+
   '</div>'}).join('');
- return '<details class="acad-module-block"'+(mi===openMi?' open':'')+'>'+
+ return '<details class="acad-module-block" name="acd-units"'+(mi===openMi?' open':'')+'>'+
   '<summary class="acad-module-name"><span class="acad-module-num">'+(mi+1)+'</span><span class="acd-unit">'+mod.title+'</span><small>المحاضرات: '+mod.lessons.length+'</small></summary>'+
   rows+'</details>'}).join('');
 
@@ -1811,7 +1811,7 @@ var modulesHTML=AC_COURSE.modules.map(function(mod,mi){
    '</div>'+
    '<span class="acad-lesson-arr">'+(isFirst?'‹':'')+'</span>'+
   '</div>'}).join('');
- return '<details class="acad-module-block"'+(mi===0?' open':'')+'>'+
+ return '<details class="acad-module-block" name="acd-units"'+(mi===0?' open':'')+'>'+
   '<summary class="acad-module-name"><span class="acad-module-num">'+(mi+1)+'</span><span class="acd-unit">'+mod.title+'</span><small>المحاضرات: '+mod.lessons.length+'</small></summary>'+
   rows+'</details>'}).join('');
 
