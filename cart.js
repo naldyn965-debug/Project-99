@@ -13,12 +13,15 @@ function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=c
 function btn(cls,text,fn){var b=el('button',cls,text);b.type='button';b.onclick=fn;return b}
 
 var css=el('style');css.textContent=
-'.nbc-act{display:flex;gap:10px;margin-top:auto;padding-top:6px;direction:rtl}'
-+'.nbc-act>.acad-cat-card-cta,.nbc-add{flex:1 1 0!important;min-width:0;box-sizing:border-box;height:50px!important;margin:0!important;padding:0 8px!important;border-radius:16px!important;display:flex!important;align-items:center;justify-content:center;gap:7px;font-size:14.5px!important;font-weight:800!important;white-space:nowrap;cursor:pointer;transition:transform .18s,box-shadow .3s,background-color .3s,color .3s}'
-+'.nbc-act>.acad-cat-card-cta{background:linear-gradient(135deg,#27894d,#14532d)!important;color:#fff!important;box-shadow:0 8px 18px -8px rgba(20,83,45,.7)}'
+'.nbc-act{display:flex;justify-content:center;gap:10px;margin-top:auto;padding-top:12px;direction:rtl}'
++'.nbc-act>.acad-cat-card-cta{display:none!important}'
++'.nbc-add{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:0 1 152px;min-width:0;height:44px;padding:0 12px;border-radius:999px;font-size:13.5px;font-weight:800;white-space:nowrap;cursor:pointer;transition:transform .18s,box-shadow .3s,background .3s}'
 +'.nbc-act svg{width:18px;height:18px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}'
-+'.nbc-add{position:relative;overflow:hidden;border:1.5px solid rgba(35,138,75,.4);background:rgba(35,138,75,.08);color:#238a4b;font-family:inherit}'
-+'.nbc-add.on{background:rgba(201,148,58,.16);border-color:#c9943a;color:#a87520}'
++'.nbc-add{border:1px solid rgba(217,164,65,.55);background:linear-gradient(135deg,#238a4b,#103f23);color:#fff;font-family:inherit;box-shadow:0 8px 18px -8px rgba(16,63,35,.7),inset 0 1px 0 rgba(255,255,255,.16)}'
++'.nbc-add svg{color:#f0c56a}'
++'.nbc-more{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:0 1 152px;min-width:0;height:44px;padding:0 12px;border-radius:999px;border:1px solid rgba(201,148,58,.6);background:rgba(35,138,75,.07);color:#238a4b;font-family:inherit;font-size:13.5px;font-weight:800;white-space:nowrap;cursor:pointer;transition:transform .18s,background .3s}'
++'.nbc-more:hover{background:rgba(35,138,75,.15)}.nbc-more:focus-visible{outline:3px solid #c9943a;outline-offset:2px}'
++'.nbc-add.on{background:linear-gradient(135deg,#e3b354,#b9842c);border-color:#f0d08a;color:#231804}.nbc-add.on svg{color:#231804}'
 +'.nbc-add.on svg{stroke-dasharray:30;animation:nbcDraw .45s ease both}'
 +'.nbc-add.pop{animation:nbcPop .4s ease}'
 +'.nbc-act>:active{transform:scale(.96)}.nbc-add:focus-visible,.nbc-fab:focus-visible{outline:3px solid #c9943a;outline-offset:2px}'
@@ -43,6 +46,7 @@ var css=el('style');css.textContent=
 document.head.appendChild(css);
 
 var CART='<svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 7H6"/><circle cx="9" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>';
+var INFO='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>';
 var CHECK='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
 function pop(e){e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')}
 function fly(from){
@@ -66,11 +70,13 @@ function sync(){
   document.querySelectorAll('.acad-cat-card').forEach(function(card){
     if(card.offsetParent)visible=true;
     var m=(card.getAttribute('onclick')||'').match(/openCourse\('([\w-]+)'\)/),cta=card.querySelector('.acad-cat-card-cta'),b=card.querySelector('.nbc-add');
-    if(!m||!cta||cta.textContent.indexOf('اشترك')<0||!price(m[1])){if(b){var w=b.parentNode;b.remove();w.replaceWith.apply(w,w.childNodes)}return}
+    if(!m||!cta||cta.textContent.indexOf('اشترك')<0||!price(m[1])){if(b){var w=b.parentNode;w.querySelector('.nbc-more').remove();b.remove();w.replaceWith.apply(w,w.childNodes)}return}
     var id=m[1];
     if(!b){
       b=btn('nbc-add','',function(e){e.stopPropagation();var t=card.querySelector('.acad-cat-card-title');toggle(id,t?t.textContent.trim():id,b)});
-      var row=el('div','nbc-act');cta.before(row);row.append(cta,b);
+      var row=el('div','nbc-act');cta.before(row);var d=btn('nbc-more','',function(e){e.stopPropagation();NAcademy.openCourse(id)});
+      d.innerHTML=INFO+'<span>تفاصيل الكورس</span>';
+      row.append(cta,b,d);
     }
     var st=has(id)?'1':'0';
     if(b.dataset.s!==st){
