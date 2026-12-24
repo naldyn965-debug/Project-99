@@ -112,7 +112,7 @@
      downloading it in parallel while parsing <head>, instead of only discovering
      it once the parser reaches the <script src="academy-data.js"> tag mid-document.
      Does not change execution order/timing — same script tag, same position. -->
-<link rel="preload" as="script" href="academy-data.js?v=18">
+<link rel="preload" as="script" href="academy-data.js?v=21">
 
 <!-- Firebase SDKs moved to body — see just before Firebase initialization -->
 
@@ -6769,41 +6769,15 @@ body.modal-open { overflow: hidden; }
 
 /* ── Certificate ── */
 .acad-cert-pg{max-width:880px;margin:0 auto;padding:36px 16px 80px}
-.acad-cert-frame{background:#dbe4dd;padding:clamp(10px,2.6vw,34px);border-radius:8px;box-shadow:0 14px 44px rgba(20,40,30,.12)}
-.acad-cert-card{position:relative;background:#fff;border:1.5px solid #84958d;padding:clamp(26px,5vw,58px) clamp(20px,5.5vw,68px);overflow:hidden;direction:ltr;font-family:'Cormorant Garamond',serif;isolation:isolate}
-.acad-cert-watermark{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-end;pointer-events:none;z-index:0;overflow:hidden}
-.acad-cert-watermark span{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:min(58vw,560px);color:#1f5c39;opacity:.05;line-height:1;transform:translateX(12%)}
-.acad-cert-row{position:relative;z-index:1;display:flex;align-items:flex-start;gap:clamp(14px,3.4vw,40px)}
-.acad-cert-ribbon{flex-shrink:0;width:clamp(56px,8.4vw,104px);margin-top:4px}
-.acad-cert-ribbon svg{width:100%;height:auto;display:block}
-.acad-cert-main{flex:1;min-width:0}
-.acad-cert-titles div{font-size:clamp(1.3rem,3.7vw,2.5rem);font-weight:600;line-height:1.16;letter-spacing:.01em;color:#33453f}
-.acad-cert-presented{font-family:'Cairo',sans-serif;font-size:clamp(11.5px,1.15vw,15px);color:#5e6f69;margin:18px 0 10px}
-.acad-cert-name{font-family:'Mrs Saint Delafield','Cormorant Garamond',cursive;font-size:clamp(2.1rem,5.6vw,3.5rem);color:#1f5c39;line-height:1.2;outline:none;min-height:1.25em;padding:2px 6px 6px;cursor:text;border-bottom:1.5px solid #c6d2cb;display:block;width:fit-content;max-width:100%}
-.acad-cert-name:empty:before{content:attr(data-placeholder);color:#a8bcb4}
-.acad-cert-name:focus{border-bottom-color:#1f5c39}
-.acad-cert-completed{font-family:'Cairo',sans-serif;font-weight:700;font-size:clamp(12.5px,1.3vw,16px);color:#28352f;line-height:1.65;margin:18px 0 0;max-width:600px}
-.acad-cert-recognition{font-family:'Cairo',sans-serif;font-weight:700;font-size:clamp(10.5px,1.08vw,13.5px);color:#1f5c39;line-height:1.75;margin:18px 0 0;max-width:620px}
-.acad-cert-footer{position:relative;z-index:1;display:flex;align-items:flex-end;gap:clamp(20px,5vw,60px);margin-top:clamp(24px,4.4vw,46px)}
-.acad-cert-footer-col{flex-shrink:0}
-.acad-cert-footer-line{border-top:1px solid #84958d;width:clamp(110px,15vw,180px);margin-bottom:8px}
-.acad-cert-footer-label{font-family:'Cairo',sans-serif;font-weight:800;font-size:clamp(11.5px,1.15vw,14px);color:#28352f}
-.acad-cert-footer-value{font-family:'Cairo',sans-serif;font-size:clamp(10.5px,1.05vw,12.5px);color:#5e6f69;margin-top:3px;letter-spacing:.03em}
-.acad-cert-footer-qr{margin-inline-start:auto;display:flex;flex-direction:column;align-items:center;gap:6px;flex-shrink:0}
-.acad-cert-qr-box{width:clamp(58px,8vw,96px);height:clamp(58px,8vw,96px);border:1.5px solid #c6d2cb;background:#fff;overflow:hidden}
-.acad-cert-qr-box svg{width:100%;height:100%;display:block}
-.acad-cert-qr-cap{font-family:'Cairo',sans-serif;font-size:10px;color:#5e6f69;white-space:nowrap}
+.acad-cert-frame{background:#dbe4dd;padding:clamp(8px,1.8vw,22px);border-radius:8px;box-shadow:0 14px 44px rgba(20,40,30,.14)}
+.acad-cert-card{position:relative;direction:ltr;container-type:inline-size;box-shadow:0 6px 22px rgba(15,40,28,.22)}
+.acad-cert-canvas{display:block;width:100%;height:auto;aspect-ratio:2200/1556}
+.acad-cert-name{position:absolute;left:13.6%;width:72.8%;top:32.9%;height:10.6%;display:block;text-align:center;overflow:hidden;white-space:nowrap;font-family:'Mrs Saint Delafield','Cairo',cursive;font-size:7.4vw;font-size:max(16px,7.4cqw);line-height:7vw;line-height:7.3cqw;color:transparent;outline:none!important;cursor:text;border-radius:6px}
+.acad-cert-name.is-ar{font-weight:700;font-size:max(16px,4.2cqw)}
+.acad-cert-name:hover{box-shadow:inset 0 0 0 1px rgba(176,138,46,.45)}
+.acad-cert-name:focus{color:#1a5636;box-shadow:inset 0 0 0 1.5px #b08a2e}
 .acad-cert-edit-hint{font-family:var(--f-ui);font-size:11.5px;color:var(--muted);text-align:center;margin-top:12px}
 .acad-cert-acts{display:flex;gap:10px;justify-content:center;margin-top:26px;flex-wrap:wrap}
-@media(max-width:560px){
-.acad-cert-row{flex-direction:column;align-items:center;text-align:center}
-.acad-cert-ribbon{width:64px;margin:0 auto}
-.acad-cert-presented,.acad-cert-completed,.acad-cert-recognition{margin-left:auto;margin-right:auto;text-align:center}
-.acad-cert-name{margin:0 auto}
-.acad-cert-footer{justify-content:center;text-align:center;flex-wrap:wrap;row-gap:16px}
-.acad-cert-footer-line{margin-left:auto;margin-right:auto}
-.acad-cert-footer-qr{margin-inline-start:0;flex-basis:100%}
-}
 
 @media(max-width:600px){
 .acad-lesson-pg,.acad-quiz-pg,.acad-cert-pg{padding:20px 14px 60px}
@@ -9953,7 +9927,7 @@ body.modal-open { overflow: hidden; }
 @media(max-width:380px){.acrv-s{width:42px;height:42px}.acrv-s .acrv-i{--sz:31px}.acrv-avg{font-size:38px}.acrv-sum{gap:14px}.acrv-sat{gap:12px;padding:12px 14px}}
 @media(prefers-reduced-motion:reduce){.acrv *,.acrv{animation:none!important;transition:none!important}}
 </style>
-<script src="academy-data.js?v=18"></script>
+<script src="academy-data.js?v=21"></script>
 
 
 <div id="tw"></div>
@@ -9991,7 +9965,7 @@ body.modal-open { overflow: hidden; }
 #pg-academy .acad-progress-wrap{margin-top:12px!important}
 #pg-academy .acad-prog-fill{background:var(--cc-g)!important;box-shadow:none!important}
 </style>
-<script src="cart.js?v=3" defer></script>   <!-- NABTEX CART: عربة الكورسات -->
+<script src="cart.js?v=4" defer></script>   <!-- NABTEX CART: عربة الكورسات -->
 
 <script>
 // ======================== FIREBASE CONFIG ========================
@@ -10593,7 +10567,7 @@ const App = {
       '</div>'+
       '<div class="nb-h2-cc-body">'+
         '<div class="nb-h2-cc-title">'+course.title+'</div>'+
-        '<div class="nb-h2-cc-meta">'+lessons+' درس · '+course.duration+'</div>'+
+        '<div class="nb-h2-cc-meta">'+lessons+' درس · '+course.duration+' '+(window.acFormatLabel?acFormatLabel(c.cid):'')+'</div>'+
         bottom+
       '</div>'+
     '</div>';
@@ -11791,7 +11765,7 @@ function spRow(r,q,i){
     <img loading="lazy" decoding="async" class="sp-ri-img" src="${r.img}" alt="${course.title||''}">
     <div class="sp-ri-body">
       <div class="sp-ri-name">${SE.hl(course.title||'',q)}</div>
-      <div class="sp-ri-fields"><span class="sp-ri-field">${course.level||''}</span><span class="sp-ri-field">${lessons} درس · ${course.duration||''}</span></div>
+      <div class="sp-ri-fields"><span class="sp-ri-field">${course.level||''}</span><span class="sp-ri-field">${lessons} درس · ${course.duration||''} ${window.acFormatLabel?acFormatLabel(r.cid):''}</span></div>
       ${snip?`<div class="sp-ri-snip">${SE.hl(snip,q)}</div>`:''}
     </div>
   </div>`;
@@ -26546,7 +26520,7 @@ button,
      THIS section-section is affected — the identical .acad-course-section
      class used on Learning-Path pages is untouched. */
   .acad-hero--catalog + .acad-course-section{
-    padding-top:28px !important;
+    padding-top:28px !important; padding-bottom:16px !important;   /* CATALOG-BOTTOM-GAP: مساحة الشريط السفلي بيوفّرها .page::after. للتراجع: امسح padding-bottom */
   }
   @media(max-width:600px){
     .acad-hero--catalog + .acad-course-section{
@@ -26600,7 +26574,7 @@ button,
   .page::after {
     content: '';
     display: block;
-    height: calc(90px + env(safe-area-inset-bottom, 8px));
+    height: calc(76px + env(safe-area-inset-bottom, 0px));
     pointer-events: none;
     user-select: none;
   }
@@ -27035,6 +27009,17 @@ body {
 #pwa-fab {
   display: none !important;
 }
+
+  /* BOTTOM-GAP: .page::after فوق هو مسافة الشريط السفلي الوحيدة — نلغي الهوامش السفلية المتراكمة فوقها. للتراجع: امسح القواعد دي */
+  #pg-academy .acad-hero--catalog + .acad-course-section,
+  #pg-search .search-page,
+  .page .profile-page,
+  .page .pv-wrap,
+  .page .ipp-wrap,
+  .page .acad-lesson-pg,
+  .page .acad-quiz-pg,
+  .page .acad-cert-pg { padding-bottom: 0 !important; }
+  #pg-goals .cta-buttons:last-child { margin-bottom: 0 !important; }
 </style>
 
 <!-- ── PREMIUM JAVASCRIPT LAYER ── -->
@@ -30673,7 +30658,7 @@ html[dir="ltr"] .nbai-ov .nbsv-dr.is-closing .nbsv-pn{animation-name:nbsv-out-l}
 (function(){
 'use strict';
 
-var LIM = { analyze: 5, ask: 10, diag_q: 6, diagnose: 6, log: 20, decide: 12, study: 10, study_quiz: 20, study_ask: 15, study_cards: 8 };   /* لازم تساوي LIMITS في api/farm-ai.js */ /* STUDY-QUIZ-CAP: الامتحان ملحق بجلسة الشرح (اللي بتصرف نقطة)، فحده اليومي لازم ما يبقاش أقل من نقاط أعلى باقة (20) وإلا الامتحان يقف قبل ما النقاط تخلص. القديم (للتراجع): study_quiz: 8 */
+var LIM = { analyze: 5, ask: 10, diag_q: 6, diagnose: 6, log: 20, decide: 12, study: 10, study_quiz: 20, study_ask: 15, study_cards: 20 }; /* STUDY-CARDS-CAP: الكروت من غير نقطة، فحدها اليومي 20 (نقاط أعلى باقة) زي الامتحان، وإلا بتقف بعد 8 مرات والنقاط لسه موجودة. القديم (للتراجع): study_cards: 8 */   /* لازم تساوي LIMITS في api/farm-ai.js */ /* STUDY-QUIZ-CAP: الامتحان ملحق بجلسة الشرح (اللي بتصرف نقطة)، فحده اليومي لازم ما يبقاش أقل من نقاط أعلى باقة (20) وإلا الامتحان يقف قبل ما النقاط تخلص. القديم (للتراجع): study_quiz: 8 */
 var PTS = { analyze: 1, ask: 1, diag_q: 1, diagnose: 1, study: 1 };   /* AI-SUB: الأوضاع اللي نقاطها من اشتراك المساعد (window.AiSub) مش من LIM المحلي — «ذاكر مع نبتكس» (study) نقطة شات، وامتحانها study_quiz من غير نقطة */
 var COOLDOWN = 20000, TTL = 6*3600*1000, DAYS = 30, TMO = 60000, IMG_MAX = 1280, SHOT_MAX = 340*1024, BLUR_MIN = 35;   /* القديم (للتراجع): IMG_MAX = 800 — الدقة اترفعت لـ 1280px عشان تفاصيل الأعراض (بقع/حشرات صغيرة) تفضل واضحة، وSHOT_MAX سقف حجم كل صورة، وBLUR_MIN حد الوضوح للتحذير */
 
@@ -34709,6 +34694,10 @@ setInterval(hashSync,400);
 #pg-academy .acad-hero:has(.acad-hero-stats) .acad-hs-n{font-size:1rem!important}
 #pg-academy .acad-hero:has(.acad-hero-stats) .acad-hs-l{font-size:12px!important;margin:0!important;color:rgba(255,255,255,.82)!important}
 #pg-academy .acad-hero:has(.acad-hero-stats) .acad-hs-div{display:none}
+/* خط بيانات الدورة في الهيرو — بريميوم */
+#pg-academy .acad-hero:has(.acad-hero-stats) .acad-hs-n{font-family:var(--f-ui);font-size:17px!important;font-weight:800;line-height:1.5;font-variant-numeric:lining-nums tabular-nums;background:linear-gradient(180deg,#fff6dc 20%,#e6c37a 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+#pg-academy .acad-hero:has(.acad-hero-stats) .acad-hs-l{font-family:var(--f-ui);font-size:13px!important;font-weight:600;line-height:1.5;letter-spacing:0!important;color:rgba(255,255,255,.94)!important;text-shadow:0 1px 3px rgba(0,0,0,.4);-webkit-font-smoothing:antialiased}
+#pg-academy .acad-hero:has(.acad-hero-stats) .acad-hs:last-child .acad-hs-l{font-weight:700;color:#f0d79c!important}
 #pg-academy .acd{padding:16px 0 calc(112px + env(safe-area-inset-bottom,0px))!important}
 #pg-academy .acd .acad-card{border-radius:16px!important;box-shadow:none!important}
 #pg-academy .acd .acad-card-body{padding:16px!important}
@@ -34718,10 +34707,10 @@ setInterval(hashSync,400);
 #pg-academy .acd .acad-mp-title{font-size:15px;color:var(--ink);letter-spacing:0;margin:20px 0 10px;padding:0;border:0}
 #pg-academy .acd-learn{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
 #pg-academy .acd-cert{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.7;color:var(--ink)}
-#pg-academy .acd-cert{padding:12px 14px;border-radius:12px;background:var(--brand-mist)}
+#pg-academy .acd-cert{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--brand-mist)}
 #pg-academy .acd-cert svg{color:var(--brand);flex:none}
 #pg-academy .acd-cert span{display:block;color:var(--muted);font-size:12px}
-#pg-academy .acd details.acad-module-block{border:1px solid var(--line)!important;border-radius:12px!important;margin:0 0 8px!important;padding:0!important;overflow:hidden;background:var(--card);box-shadow:none!important}
+#pg-academy .acd details.acad-module-block{border:0!important;border-radius:12px!important;margin:0 0 8px!important;padding:0!important;overflow:hidden;background:var(--bg2);box-shadow:none!important}   /* SOFT-MODULE: من غير إطار. القديم (للتراجع): border:1px solid var(--line)!important · background:var(--card) */
 #pg-academy .acd summary.acad-module-name{cursor:pointer;list-style:none;min-height:48px;font-size:13.5px!important;padding:10px 12px!important;margin:0!important;line-height:1.6}
 #pg-academy .acd summary::-webkit-details-marker{display:none}
 #pg-academy .acd .acd-unit{flex:1;min-width:0;letter-spacing:0!important;text-transform:none!important}
@@ -34757,7 +34746,7 @@ setInterval(hashSync,400);
 #pg-academy .acd .acad-modules-preview:has(details[open]) details.acad-module-block:not([open]) summary .acd-unit{color:var(--muted)!important}
 #pg-academy .acd .acad-modules-preview:has(details[open]) details.acad-module-block:not([open]) summary small{opacity:.8}
 #pg-academy .acd details.acad-module-block summary .acad-module-num{background:var(--brand-pale)!important;color:var(--brand)!important}
-#pg-academy .acd details.acad-module-block[open]{background:var(--card)!important;border-color:var(--brand)!important;box-shadow:0 10px 28px rgba(11,46,28,.14)!important}
+#pg-academy .acd details.acad-module-block[open]{background:var(--card)!important;box-shadow:0 4px 22px rgba(11,46,28,.09)!important}   /* SOFT-MODULE. القديم (للتراجع): border-color:var(--brand)!important · box-shadow:0 10px 28px rgba(11,46,28,.14)!important */
 #pg-academy .acd details.acad-module-block[open] summary .acd-unit{color:var(--ink)!important}
 #pg-academy .acd details.acad-module-block[open] summary .acad-module-num{background:var(--brand)!important;color:#fff!important}
 #pg-academy .acd details.acad-module-block .acad-lesson-row.done{background:transparent!important}
@@ -34805,7 +34794,7 @@ setInterval(hashSync,400);
 #pg-academy .acad-hero.acd-path .acad-hero-back{align-self:flex-start!important;margin:0!important;padding:0!important}
 #pg-academy .acad-hero.acd-path .acad-hero-title{font-size:clamp(1.5rem,6.5vw,2.4rem)!important;line-height:1.35!important;margin:0!important;letter-spacing:0;text-align:start}
 #pg-academy .acad-hero.acd-path .acad-hero-sub{font-size:12.5px!important;line-height:1.7!important;margin:0!important;max-width:520px;text-align:start}
-#pg-academy .acad-hero.acd-path+.acad-course-section{padding:16px 0 calc(112px + env(safe-area-inset-bottom,0px))!important}
+#pg-academy .acad-hero.acd-path+.acad-course-section{padding:16px 0!important}   /* PATH-BOTTOM-GAP: مساحة الشريط السفلي بيوفّرها .page::after لوحده. القديم (للتراجع): padding:16px 0 calc(112px + env(safe-area-inset-bottom,0px)) */
 /* المحاضرة الحالية وترتيب الصف */
 #pg-academy .acd details.acad-module-block .acad-lesson-dur{display:block!important;margin:0!important;line-height:1.7;color:var(--muted)}
 #pg-academy .acd details.acad-module-block .acad-lesson-dur svg{vertical-align:-2px;margin-inline-end:2px}
@@ -34816,6 +34805,51 @@ setInterval(hashSync,400);
 #pg-academy .acd details.acad-module-block .acd-now{font-size:11px;font-weight:800;color:var(--brand);line-height:1.6}
 #pg-academy .acd details.acad-module-block .acad-lesson-row.current .acad-lesson-arr{width:auto}
 #pg-academy .acd details.acad-module-block .acd-go{display:block;padding:7px 16px;border-radius:30px;background:var(--brand);color:#fff;font-size:12.5px;font-weight:800;line-height:1.5}
+/* صفحة الاشتراك: «اشترك الآن» هو الزر الأساسي، والمحاضرة المجانية ثانوي */
+#pg-academy .acd .acad-subscribe-btn,#pg-academy .acd .acad-subscribe-btn+.acad-start-btn{gap:7px;width:100%;max-width:300px;border-radius:12px!important;font-family:var(--f-ui);letter-spacing:0;transform:none!important;transition:background-color .2s,border-color .2s,box-shadow .2s,scale .15s!important}
+#pg-academy .acd .acad-subscribe-btn{min-height:46px;margin:0 auto;padding:10px 14px;font-size:14.5px;font-weight:800;color:#fff;background:var(--brand);border:0;box-shadow:0 6px 16px rgba(22,56,50,.22);animation:nbSubGlow 2.6s ease-in-out infinite}
+#pg-academy .acd .acad-subscribe-btn:hover{background:var(--brand-d)}
+#pg-academy .acd .acad-subscribe-btn+.acad-start-btn{min-height:42px;margin:8px auto 0;padding:8px 14px;font-size:13px;font-weight:700;color:var(--nb-link)!important;background:transparent!important;border:1.5px solid var(--line2)!important;box-shadow:none!important}
+#pg-academy .acd .acad-subscribe-btn+.acad-start-btn:hover{background:var(--brand-mist)!important;border-color:var(--brand)!important}
+#pg-academy .acd .acad-subscribe-btn::before,#pg-academy .acd .acad-subscribe-btn+.acad-start-btn::before{display:none}
+#pg-academy .acd .acad-subscribe-btn:active,#pg-academy .acd .acad-subscribe-btn+.acad-start-btn:active{scale:.98}
+/* توهج ناعم + لمعة ضوء تمر على زر الاشتراك */
+#pg-academy .acd .acad-subscribe-btn::after{content:"";position:absolute;top:0;bottom:0;left:0;width:35%;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);transform:translateX(-160%) skewX(-18deg);animation:nbSubSheen 3.4s ease-in-out infinite}
+@keyframes nbSubGlow{0%,100%{box-shadow:0 6px 16px rgba(22,56,50,.22),0 0 4px 0 rgba(79,201,124,.22)}50%{box-shadow:0 8px 20px rgba(22,56,50,.24),0 0 16px 3px rgba(79,201,124,.5)}}
+@keyframes nbSubSheen{0%{transform:translateX(400%) skewX(-18deg)}55%,100%{transform:translateX(-160%) skewX(-18deg)}}
+@media(prefers-reduced-motion:reduce){#pg-academy .acd .acad-subscribe-btn{animation:none;box-shadow:0 6px 16px rgba(22,56,50,.22),0 0 16px 2px rgba(79,201,124,.4)}#pg-academy .acd .acad-subscribe-btn::after{display:none}}
+/* CURRENT-LECTURE-PREMIUM: كارت المحاضرة اللي عليها الدور (كل الكورسات). إضافة فقط — للتراجع امسح البلوك ده */
+#pg-academy .acd details.acad-module-block .acad-lesson-row.current{display:grid!important;grid-template-columns:auto minmax(0,1fr);align-items:start!important;gap:14px!important;margin:10px!important;padding:18px 16px 16px!important;border-radius:18px!important;background:linear-gradient(155deg,#14432e 0%,#0a251b 100%)!important;border:1px solid rgba(143,208,168,.28)!important;box-shadow:0 12px 26px rgba(8,32,26,.22),inset 0 1px 0 rgba(255,255,255,.08)!important}
+#pg-academy .acd details.acad-module-block .acad-lesson-row.current .acad-lesson-check{width:44px!important;height:44px!important;min-width:44px!important;margin-top:3px;background:#f3faf5!important;color:#10402b!important;box-shadow:0 0 0 4px rgba(143,208,168,.18)!important}
+#pg-academy .acd details.acad-module-block .acad-lesson-row.current .acad-lesson-check svg{width:18px;height:18px}
+#pg-academy .acd details.acad-module-block .acad-lesson-row.current .acd-now{font-size:11.5px;color:#8fd0a8;margin-bottom:2px}
+#pg-academy .acd details.acad-module-block .acad-lesson-row.current .acad-lesson-name{font-size:15.5px!important;line-height:1.65!important;color:#fff!important;margin-bottom:6px!important;text-wrap:balance}
+#pg-academy .acd details.acad-module-block .acad-lesson-row.current .acad-lesson-dur{font-size:12px!important;color:rgba(255,255,255,.7)!important}
+#pg-academy .acd details.acad-module-block .acad-lesson-row.current .acad-lesson-arr{grid-column:1/-1;width:100%!important;transform:none!important}
+#pg-academy .acd details.acad-module-block .acad-lesson-row.current .acd-go{display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border-radius:12px;background:#f3faf5;color:#10402b;font-size:14px}
+@media(hover:hover){#pg-academy .acd details.acad-module-block .acad-lesson-row.current:hover{box-shadow:0 16px 32px rgba(8,32,26,.3),inset 0 1px 0 rgba(255,255,255,.08)!important;border-color:rgba(143,208,168,.5)!important}}
+/* COURSE-COMPLETED-CARD: الدورة المكتملة (100%) — الشارة مكان Free/مشترك وطبقة هادية على الكارت. للتراجع امسح البلوك ده */
+#pg-academy .acad-cat-card:has(.acad-prog-fill[style*="100%"]) .acad-progress-wrap{display:none!important}
+#pg-academy .acad-cat-card:has(.acad-prog-fill[style*="100%"]){border-color:rgba(63,138,99,.28)!important;box-shadow:none!important}
+#pg-academy .acad-cat-card:has(.acad-prog-fill[style*="100%"]) .acad-cat-card-top{box-shadow:inset 0 0 0 999px rgba(9,33,22,.42)!important}
+#pg-academy .acad-cat-card:has(.acad-prog-fill[style*="100%"]) .acad-cat-card-body{opacity:.66;filter:saturate(.55)}
+#pg-academy .acad-cat-card:has(.acad-prog-fill[style*="100%"]) .acad-pop-badge{font-size:0!important;display:inline-flex!important;align-items:center;gap:6px;padding:5px 11px!important}
+#pg-academy .acad-cat-card:has(.acad-prog-fill[style*="100%"]) .acad-pop-badge::after{content:"الدورة مكتملة"!important;display:block!important;position:static!important;margin:0!important;width:auto;height:auto;background:none;font-size:11.5px;font-weight:800;line-height:1.6;animation:none!important;transform:none!important;opacity:1!important}
+/* CERT-BUTTONS-PREMIUM: أزرار صفحة الشهادة بنفس تصميم «اضغط هنا للاشتراك» (أساسي) و«ابدأ المحاضرة الأولى» (ثانوي). إضافة فقط — للتراجع امسح البلوك ده */
+#pg-academy .acad-cert-acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:300px;margin-inline:auto}
+#pg-academy .acad-cert-acts .acad-btn{justify-content:center;gap:7px;width:100%;border-radius:12px;font-family:var(--f-ui);letter-spacing:0;transform:none!important;transition:background-color .2s,border-color .2s,filter .2s,scale .15s!important}
+#pg-academy .acad-cert-acts .acad-btn::before{display:none}
+#pg-academy .acad-cert-acts .acad-btn:active{scale:.98}
+/* الأساسي: تنزيل ومشاركة */
+#pg-academy .acad-cert-acts .acad-btn-primary{grid-column:1/-1;order:1;min-height:46px;padding:10px 14px;font-size:14.5px;font-weight:800;color:#fff;background:var(--brand)!important;border:0;box-shadow:0 6px 16px rgba(22,56,50,.22)!important;animation:nbCertGlow 2.6s ease-in-out infinite}
+#pg-academy .acad-cert-acts .acad-btn-primary:hover{background:var(--brand-d)!important}
+#pg-academy .acad-cert-acts .acad-btn-primary::after{content:"";position:absolute;top:0;bottom:0;left:0;width:35%;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);transform:translateX(-160%) skewX(-18deg);animation:nbSubSheen 3.4s ease-in-out infinite}
+/* الثانوي: طباعة والعودة */
+#pg-academy .acad-cert-acts .acad-btn-ghost{order:2;min-height:42px;padding:8px 10px;font-size:13px;font-weight:700;color:var(--nb-link);background:transparent;border:1.5px solid var(--line2);box-shadow:none}
+#pg-academy .acad-cert-acts .acad-btn-ghost:hover{background:var(--brand-mist);border-color:var(--brand);box-shadow:none}
+/* التوهج بـ filter لأن box-shadow القديم عليه !important */
+@keyframes nbCertGlow{0%,100%{filter:drop-shadow(0 0 2px rgba(79,201,124,.25))}50%{filter:drop-shadow(0 0 9px rgba(79,201,124,.65))}}
+@media(prefers-reduced-motion:reduce){#pg-academy .acad-cert-acts .acad-btn-primary{animation:none;filter:drop-shadow(0 0 7px rgba(79,201,124,.45))}#pg-academy .acad-cert-acts .acad-btn-primary::after{display:none}}
 </style>
 </body>
 </html>

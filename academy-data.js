@@ -546,6 +546,32 @@ var validSig=name&&date&&nbCertSign(name,date,cid)===sig;
 if(!document.getElementById('nb-verify-style')){
 var st=document.createElement('style');st.id='nb-verify-style';
 st.textContent='#nb-verify-overlay{position:fixed;inset:0;z-index:99999;background:#dbe4dd;display:flex;align-items:center;justify-content:center;padding:24px;font-family:Cairo,sans-serif}.nbv-card{background:#fff;border:1.5px solid #84958d;border-radius:12px;padding:40px 32px;max-width:420px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(20,40,30,.25)}.nbv-logo{width:64px;height:64px;border-radius:50%;object-fit:cover;margin-bottom:16px}.nbv-badge{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;margin:0 auto 14px;color:#fff}.nbv-badge.nbv-ok{background:#1f6e42}.nbv-badge.nbv-warn{background:#c0392b}.nbv-title{font-family:"Cormorant Garamond",serif;font-size:1.6rem;color:#28352f;margin:0 0 4px}.nbv-sub{font-size:13px;color:#5e6f69;margin:0 0 22px}.nbv-rows{text-align:right;border-top:1px solid #e2e8e4;padding-top:16px;margin-bottom:24px}.nbv-row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;font-size:13px;border-bottom:1px dashed #e2e8e4}.nbv-k{color:#5e6f69;flex-shrink:0}.nbv-v{color:#28352f;font-weight:700;text-align:left;word-break:break-word}.nbv-btn{width:100%;padding:13px;border-radius:9999px;border:none;background:#1B6B3A;color:#fff;font-weight:700;font-size:14px;cursor:pointer;font-family:Cairo,sans-serif}';
+st.textContent+=[
+'/* VERIFY-PREMIUM */',
+'#nb-verify-overlay{display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:22px 16px;background:radial-gradient(circle at 50% 0%,#1b5a3c 0%,#0c3020 45%,#061a11 100%)}',
+'#nb-verify-overlay .nbv-card{position:relative;overflow:hidden;margin:auto;padding:0 22px 26px;background:linear-gradient(180deg,#fffefa,#f9f3e3);border:2px solid #c9992f;border-radius:24px;box-shadow:0 30px 70px rgba(0,0,0,.45),0 0 0 6px rgba(217,180,90,.16);animation:nbvIn .5s cubic-bezier(0,0,.2,1) both}',
+'#nb-verify-overlay .nbv-card::after{content:"";position:absolute;inset:7px;border:1px solid rgba(201,153,47,.5);border-radius:17px;pointer-events:none}',
+'#nb-verify-overlay .nbv-card::before{content:"NABTEX ACADEMY";display:block;direction:ltr;height:118px;margin:0 -22px;padding-top:26px;color:#f7e6a8;font-size:12.5px;font-weight:800;line-height:1.6;letter-spacing:.32em;text-align:center;background:repeating-linear-gradient(45deg,transparent 0 9px,rgba(247,230,168,.07) 9px 10px),repeating-linear-gradient(-45deg,transparent 0 9px,rgba(247,230,168,.07) 9px 10px),linear-gradient(135deg,#0a2e1d,#17543a 55%,#0a2e1d);border-bottom:3px solid #d9b45a}',
+'#nb-verify-overlay .nbv-logo{display:block;position:relative;width:88px;height:88px;margin:-46px auto 18px;border:3px solid #d9b45a;box-shadow:0 0 0 5px #fffdf6,0 10px 24px rgba(10,46,29,.28)}',
+'#nb-verify-overlay .nbv-badge{width:52px;height:52px;margin:0 auto 12px;font-size:26px}',
+'#nb-verify-overlay .nbv-badge.nbv-ok{background:linear-gradient(145deg,#2f8f57,#0f3d27);box-shadow:0 0 0 3px #fffdf6,0 0 0 5px #d9b45a,0 8px 20px rgba(31,110,66,.35)}',
+'#nb-verify-overlay .nbv-title{direction:ltr;font-size:2rem;font-weight:700;line-height:1.25;color:#0f3d27;margin:0 0 4px}',
+'#nb-verify-overlay .nbv-sub{display:flex;align-items:center;justify-content:center;gap:10px;color:#80600f;font-size:13px;font-weight:700;margin:0 0 18px}',
+'#nb-verify-overlay .nbv-sub::before,#nb-verify-overlay .nbv-sub::after{content:"";flex:0 1 34px;height:1px;background:#c9992f}',
+'#nb-verify-overlay .nbv-rows{text-align:center;padding:2px 14px;margin:0 0 20px;background:#fff;border:1px solid rgba(201,153,47,.35);border-radius:16px;box-shadow:0 6px 18px rgba(80,60,10,.07)}',
+'#nb-verify-overlay .nbv-row{flex-direction:column;align-items:center;gap:2px;padding:11px 0;border-bottom:1px solid rgba(201,153,47,.22)}',
+'#nb-verify-overlay .nbv-row:last-child{border-bottom:0}',
+'#nb-verify-overlay .nbv-k{color:#7b857f;font-size:11.5px;font-weight:600}',
+'#nb-verify-overlay .nbv-v{color:#1d2b24;font-size:15px;font-weight:800;text-align:center;unicode-bidi:plaintext}',
+'#nb-verify-overlay .nbv-row:first-child .nbv-v{color:#1a5636;font-size:23px;line-height:1.5}',
+'#nb-verify-overlay .nbv-btn{position:relative;overflow:hidden;min-height:48px;border-radius:12px;background:linear-gradient(135deg,#17543a,#2E7D5B);box-shadow:0 8px 20px rgba(22,56,50,.3)}',
+'#nb-verify-overlay .nbv-btn::after{content:"";position:absolute;top:0;bottom:0;left:0;width:35%;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);transform:translateX(-160%) skewX(-18deg);animation:nbvSheen 3.4s ease-in-out infinite}',
+'#nb-verify-overlay .nbv-card:has(.nbv-warn)::before{background:linear-gradient(135deg,#5c1a14,#8f2b22)}',
+'#nb-verify-overlay .nbv-card:has(.nbv-warn) .nbv-title{color:#8f2b22}',
+'@keyframes nbvIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}',
+'@keyframes nbvSheen{0%{transform:translateX(400%) skewX(-18deg)}55%,100%{transform:translateX(-160%) skewX(-18deg)}}',
+'@media(prefers-reduced-motion:reduce){#nb-verify-overlay .nbv-card{animation:none}#nb-verify-overlay .nbv-btn::after{display:none}}'
+].join('');
 document.head.appendChild(st);
 var meta=document.createElement('meta');meta.name='robots';meta.content='noindex,nofollow';document.head.appendChild(meta);
 }
@@ -563,6 +589,7 @@ overlay.innerHTML=
 '<div class="nbv-row"><span class="nbv-k">Name / الاسم</span><span class="nbv-v">'+acEsc(name||'—')+'</span></div>'+
 '<div class="nbv-row"><span class="nbv-k">Course / الدورة</span><span class="nbv-v">'+acEsc(acCertCourseInfo(cid||'pest').enFull)+'</span></div>'+
 '<div class="nbv-row"><span class="nbv-k">Date / التاريخ</span><span class="nbv-v">'+acEsc(date||'—')+'</span></div>'+
+(validSig?'<div class="nbv-row"><span class="nbv-k">Certificate ID / رقم الشهادة</span><span class="nbv-v" dir="ltr">NBX-'+acEsc(sig.toUpperCase())+'</span></div>':'')+
 '</div>'+
 '<button class="nbv-btn" id="nb-verify-close">Visit Nabtex — زيارة نبتيكس</button>'+
 '</div>';
@@ -701,6 +728,11 @@ var dt=(acProg().dt||{})[gateLessonId];
 if(!dt)return 0;
 var remain=AC_UNIT_GATE_MS-(Date.now()-dt);
 return remain>0?remain:0}
+/* وصف محتوى الدورة بجانب مدتها — الدورات اللي في noVideo مفيهاش فيديوهات لسه */
+function acFormatLabel(cid){
+var noVideo=['pest','food-quality','ag-english','land-reclamation','agricultural-microbiology'];
+return '('+(noVideo.indexOf(cid)>-1?'':'فيديو + ')+'شرح تفاعلي + تطبيقات تفاعلية)'}
+window.acFormatLabel=acFormatLabel;
 function acFormatRemaining(ms){
 var totalMin=Math.max(1,Math.ceil(ms/60000));
 var h=Math.floor(totalMin/60),m=totalMin%60;
@@ -1214,19 +1246,23 @@ window.acPathLoadStatus=acPathLoadStatus;
 function acPathCss(){
 if(document.getElementById('acpp-css'))return;
 var st=document.createElement('style');st.id='acpp-css';
-st.textContent='.acpp{--pc:#1B6B3A;margin:0 0 18px;padding:16px 18px;border-radius:20px;box-shadow:inset 0 0 0 1.5px var(--pc);background:linear-gradient(135deg,rgba(27,107,58,.12),rgba(27,107,58,.03));direction:rtl}'
-+'.acpp-h{display:flex;align-items:center;justify-content:space-between;gap:14px}'
-+'.acpp-t b{display:block;font-size:16px;font-weight:800;line-height:1.5}.acpp-t span{display:block;margin-top:2px;font-size:12.5px;line-height:1.6;opacity:.8}'
-+'.acpp-pr{flex-shrink:0;text-align:center;line-height:1.1}.acpp-pr strong{font-size:30px;font-weight:900;color:var(--pc)}.acpp-pr small{display:block;font-size:12px;font-weight:700;color:var(--pc)}.acpp-pr s{display:block;font-size:12.5px;opacity:.6}'
-+'.acpp-a{display:flex;gap:10px;margin-top:14px}'
-+'.acpp-buy{flex:1;height:46px;border:0;border-radius:99px;background:var(--pc);color:#fff;font:inherit;font-size:14.5px;font-weight:800;cursor:pointer}.acpp-buy:active{transform:scale(.98)}.acpp-buy:disabled{opacity:.7;cursor:default}'
-+'.acpp-cp{width:46px;height:46px;flex-shrink:0;border:0;border-radius:50%;background:rgba(27,107,58,.14);color:var(--pc);display:grid;place-items:center;cursor:pointer}.acpp-cp svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}';
+st.textContent='.acpp{position:relative;overflow:hidden;margin:0 0 14px;padding:14px;border-radius:16px;direction:rtl;color:#10382b;border:1px solid transparent;background:linear-gradient(155deg,#fffefa 0%,#fbf8ee 55%,#eef6f0 100%) padding-box,linear-gradient(150deg,#d9b76f,#eadfc0 40%,#dce8df 70%,#d9b76f) border-box;box-shadow:0 10px 22px -16px rgba(16,56,43,.35),0 1px 3px rgba(16,56,43,.06)}'
++'.acpp-h{display:flex;align-items:center;justify-content:space-between;gap:12px}.acpp-t{min-width:0}'
++'.acpp-t b{display:block;font-size:15px;font-weight:800;line-height:1.55;color:#10382b}.acpp-t span{display:block;margin-top:2px;font-size:12px;line-height:1.7;color:#53685e}'
++'.acpp-pr{flex-shrink:0;box-sizing:border-box;min-width:68px;padding:0 12px 0 0;border-right:1px solid rgba(166,126,44,.25);text-align:center;line-height:1.2}'
++'.acpp-pr strong{display:block;font-size:27px;font-weight:900;font-variant-numeric:lining-nums tabular-nums;color:#8a681f}.acpp-pr small{display:block;font-size:11px;font-weight:700;color:#8a681f}.acpp-pr s{display:block;font-size:11px;color:#6d7b73}'
++'.acpp-a{display:flex;gap:8px;margin-top:11px}'
++'.acpp-buy{position:relative;overflow:hidden;flex:1;height:40px;border:0;border-radius:11px;background:linear-gradient(180deg,#2f7a59,#226044);color:#fff;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;box-shadow:0 7px 14px -9px rgba(34,96,68,.75),inset 0 1px 0 rgba(255,255,255,.18);transition:filter .2s,scale .15s}'
++'.acpp-buy::after{content:\"\";position:absolute;top:0;bottom:0;left:0;width:35%;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);transform:translateX(-160%) skewX(-18deg);animation:nbSubSheen 4.5s ease-in-out infinite}'
++'.acpp-buy:hover{filter:brightness(1.08)}.acpp-buy:active{scale:.98}'
++'.acpp-buy:disabled{background:#eef1ec;color:#53685e;box-shadow:inset 0 0 0 1px #d8dfd6;filter:none;cursor:default}.acpp-buy:disabled::after{display:none}'
++'.acpp button:focus-visible{outline:2px solid #8a681f;outline-offset:2px}'
++'@media(prefers-reduced-motion:reduce){.acpp-buy::after{display:none}}';
 document.head.appendChild(st);
 }
 function acPathBoxBody(pid){
 var pr=window.acGetPathPrice(pid);if(!pr)return'<div id="acpp-'+pid+'"></div>';
 var u=_acPUid(),cs=(u&&_acPathSt[pid]&&_acPathSt[pid].u===u)?_acPathSt[pid].s:'none';
-var LN='<svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg>';
 var cnt=pr.n===1?'كورس واحد':(pr.n===2?'كورسان':(pr.n>=11?pr.n+' كورس':pr.n+' كورسات'));
 var h='<div class="acpp" id="acpp-'+pid+'" style="--pc:'+pr.color+'"><div class="acpp-h"><div class="acpp-t">';
 if(cs==='paid')return h+'<b>المسار مفعّل ✓</b><span>كل كورسات «'+pr.title+'» ('+cnt+') متاحة لك.</span></div></div></div>';
@@ -1234,7 +1270,7 @@ if(cs==='pending')return h+'<b>طلب اشتراك المسار قيد المر�
 return h+'<b>اشترك في المسار كامل</b><span>يفتح لك كل كورسات «'+pr.title+'» ('+cnt+') بدفعة واحدة.</span></div>'
 +'<div class="acpp-pr">'+(pr.old?'<s>'+pr.old+' جنيه</s>':'')+'<strong>'+pr.price+'</strong><small>جنيه</small></div></div>'
 +'<div class="acpp-a"><button class="acpp-buy" onclick="NAcademy.payPath(\''+pid+'\')">اشترك في المسار كامل</button>'
-+'<button class="acpp-cp" onclick="NAcademy.copyPathLink(\''+pid+'\')" aria-label="نسخ رابط صفحة الدفع" title="نسخ رابط صفحة الدفع">'+LN+'</button></div></div>';
++'</div></div>';
 }
 function acPathBoxHTML(pid){acPathCss();setTimeout(function(){acPathLoadStatus(pid)},0);return acPathBoxBody(pid)}
 function acPathPaint(pid){var el=document.getElementById('acpp-'+pid);if(el)el.outerHTML=acPathBoxBody(pid)}
@@ -1358,7 +1394,7 @@ var liveCard='<div class="acad-cat-card premium" onclick="NAcademy.openCourse(\'
 '<div class="acad-cat-card-title">'+PEST_COURSE.title+'</div>'+
 '<div class="acad-cat-card-desc">'+PEST_COURSE.subtitle+'</div>'+
 '<div class="acad-cat-card-meta">'+
-'<span class="acad-chip-pro">'+CLOCK_ICO+PEST_COURSE.duration+'</span>'+
+'<span class="acad-chip-pro">'+CLOCK_ICO+PEST_COURSE.duration+' '+acFormatLabel('pest')+'</span>'+
 '<span class="acad-chip-pro">'+BARS_ICO+PEST_COURSE.level+'</span>'+
 '<span class="acad-chip-pro gold">'+CERT_ICO+'شهادة إتمام</span>'+
 '</div>'+
@@ -1374,7 +1410,7 @@ var molBioCard='<div class="acad-cat-card premium" onclick="NAcademy.openCourse(
 '<div class="acad-cat-card-title">'+MB_COURSE.title+'</div>'+
 '<div class="acad-cat-card-desc">'+MB_COURSE.subtitle+'</div>'+
 '<div class="acad-cat-card-meta">'+
-'<span class="acad-chip-pro">'+CLOCK_ICO+MB_COURSE.duration+'</span>'+
+'<span class="acad-chip-pro">'+CLOCK_ICO+MB_COURSE.duration+' '+acFormatLabel('mol-bio')+'</span>'+
 '<span class="acad-chip-pro">'+BARS_ICO+MB_COURSE.level+'</span>'+
 '<span class="acad-chip-pro gold">'+CERT_ICO+'شهادة إتمام</span>'+
 '</div>'+
@@ -1387,7 +1423,7 @@ var fqCard='<div class="acad-cat-card premium" onclick="NAcademy.openCourse(\'fo
 '<div class="acad-cat-card-title">'+FQ_COURSE.title+'</div>'+
 '<div class="acad-cat-card-desc">'+FQ_COURSE.subtitle+'</div>'+
 '<div class="acad-cat-card-meta">'+
-'<span class="acad-chip-pro">'+CLOCK_ICO+FQ_COURSE.duration+'</span>'+
+'<span class="acad-chip-pro">'+CLOCK_ICO+FQ_COURSE.duration+' '+acFormatLabel('food-quality')+'</span>'+
 '<span class="acad-chip-pro">'+BARS_ICO+FQ_COURSE.level+'</span>'+
 '<span class="acad-chip-pro gold">'+CERT_ICO+'شهادة إتمام</span>'+
 '</div>'+
@@ -1403,7 +1439,7 @@ var agCard='<div class="acad-cat-card premium" onclick="NAcademy.openCourse(\'ag
 '<div class="acad-cat-card-title">'+AG_COURSE.title+'</div>'+
 '<div class="acad-cat-card-desc">'+AG_COURSE.subtitle+'</div>'+
 '<div class="acad-cat-card-meta">'+
-'<span class="acad-chip-pro">'+CLOCK_ICO+AG_COURSE.duration+'</span>'+
+'<span class="acad-chip-pro">'+CLOCK_ICO+AG_COURSE.duration+' '+acFormatLabel('ag-english')+'</span>'+
 '<span class="acad-chip-pro">'+BARS_ICO+AG_COURSE.level+'</span>'+
 '<span class="acad-chip-pro gold">'+CERT_ICO+'شهادة إتمام</span>'+
 '</div>'+
@@ -1418,7 +1454,7 @@ var foodSafetyCard='<div class="acad-cat-card premium" onclick="NAcademy.openCou
 '<div class="acad-cat-card-title">'+FS_COURSE.title+'</div>'+
 '<div class="acad-cat-card-desc">'+FS_COURSE.subtitle+'</div>'+
 '<div class="acad-cat-card-meta">'+
-'<span class="acad-chip-pro">'+CLOCK_ICO+FS_COURSE.duration+'</span>'+
+'<span class="acad-chip-pro">'+CLOCK_ICO+FS_COURSE.duration+' '+acFormatLabel('food-safety')+'</span>'+
 '<span class="acad-chip-pro">'+BARS_ICO+FS_COURSE.level+'</span>'+
 '<span class="acad-chip-pro gold">'+CERT_ICO+'شهادة إتمام</span>'+
 '</div>'+
@@ -1433,7 +1469,7 @@ var glpCard='<div class="acad-cat-card premium" onclick="NAcademy.openCourse(\'g
 '<div class="acad-cat-card-title">'+GLP_COURSE.title+'</div>'+
 '<div class="acad-cat-card-desc">'+GLP_COURSE.subtitle+'</div>'+
 '<div class="acad-cat-card-meta">'+
-'<span class="acad-chip-pro">'+CLOCK_ICO+GLP_COURSE.duration+'</span>'+
+'<span class="acad-chip-pro">'+CLOCK_ICO+GLP_COURSE.duration+' '+acFormatLabel('glp')+'</span>'+
 '<span class="acad-chip-pro">'+BARS_ICO+GLP_COURSE.level+'</span>'+
 '<span class="acad-chip-pro gold">'+CERT_ICO+'شهادة إتمام</span>'+
 '</div>'+
@@ -1448,7 +1484,7 @@ var tcCard='<div class="acad-cat-card premium" onclick="NAcademy.openCourse(\'ti
 '<div class="acad-cat-card-title">'+TC_COURSE.title+'</div>'+
 '<div class="acad-cat-card-desc">'+TC_COURSE.subtitle+'</div>'+
 '<div class="acad-cat-card-meta">'+
-'<span class="acad-chip-pro">'+CLOCK_ICO+TC_COURSE.duration+'</span>'+
+'<span class="acad-chip-pro">'+CLOCK_ICO+TC_COURSE.duration+' '+acFormatLabel('tissue-culture')+'</span>'+
 '<span class="acad-chip-pro">'+BARS_ICO+TC_COURSE.level+'</span>'+
 '<span class="acad-chip-pro gold">'+CERT_ICO+'شهادة إتمام</span>'+
 '</div>'+
@@ -1463,7 +1499,7 @@ var lrCard='<div class="acad-cat-card premium" onclick="NAcademy.openCourse(\'la
 '<div class="acad-cat-card-title">'+LR_COURSE.title+'</div>'+
 '<div class="acad-cat-card-desc">'+LR_COURSE.subtitle+'</div>'+
 '<div class="acad-cat-card-meta">'+
-'<span class="acad-chip-pro">'+CLOCK_ICO+LR_COURSE.duration+'</span>'+
+'<span class="acad-chip-pro">'+CLOCK_ICO+LR_COURSE.duration+' '+acFormatLabel('land-reclamation')+'</span>'+
 '<span class="acad-chip-pro">'+BARS_ICO+LR_COURSE.level+'</span>'+
 '<span class="acad-chip-pro gold">'+CERT_ICO+'شهادة إتمام</span>'+
 '</div>'+
@@ -1478,7 +1514,7 @@ var hydCard='<div class="acad-cat-card premium" onclick="NAcademy.openCourse(\'h
 '<div class="acad-cat-card-title">'+HYD_COURSE.title+'</div>'+
 '<div class="acad-cat-card-desc">'+HYD_COURSE.subtitle+'</div>'+
 '<div class="acad-cat-card-meta">'+
-'<span class="acad-chip-pro">'+CLOCK_ICO+HYD_COURSE.duration+'</span>'+
+'<span class="acad-chip-pro">'+CLOCK_ICO+HYD_COURSE.duration+' '+acFormatLabel('hydroponics-professional')+'</span>'+
 '<span class="acad-chip-pro">'+BARS_ICO+HYD_COURSE.level+'</span>'+
 '<span class="acad-chip-pro gold">'+CERT_ICO+'شهادة إتمام</span>'+
 '</div>'+
@@ -1493,7 +1529,7 @@ var bfCard='<div class="acad-cat-card premium" onclick="NAcademy.openCourse(\'bi
 '<div class="acad-cat-card-title">'+BF_COURSE.title+'</div>'+
 '<div class="acad-cat-card-desc">'+BF_COURSE.subtitle+'</div>'+
 '<div class="acad-cat-card-meta">'+
-'<span class="acad-chip-pro">'+CLOCK_ICO+BF_COURSE.duration+'</span>'+
+'<span class="acad-chip-pro">'+CLOCK_ICO+BF_COURSE.duration+' '+acFormatLabel('biofertilizers-professional')+'</span>'+
 '<span class="acad-chip-pro">'+BARS_ICO+BF_COURSE.level+'</span>'+
 '<span class="acad-chip-pro gold">'+CERT_ICO+'شهادة إتمام</span>'+
 '</div>'+
@@ -1508,7 +1544,7 @@ var ptCard='<div class="acad-cat-card premium" onclick="NAcademy.openCourse(\'pe
 '<div class="acad-cat-card-title">'+PT_COURSE.title+'</div>'+
 '<div class="acad-cat-card-desc">'+PT_COURSE.subtitle+'</div>'+
 '<div class="acad-cat-card-meta">'+
-'<span class="acad-chip-pro">'+CLOCK_ICO+PT_COURSE.duration+'</span>'+
+'<span class="acad-chip-pro">'+CLOCK_ICO+PT_COURSE.duration+' '+acFormatLabel('pesticide-tech')+'</span>'+
 '<span class="acad-chip-pro">'+BARS_ICO+PT_COURSE.level+'</span>'+
 '<span class="acad-chip-pro gold">'+CERT_ICO+'شهادة إتمام</span>'+
 '</div>'+
@@ -1523,7 +1559,7 @@ var feedCard='<div class="acad-cat-card premium" onclick="NAcademy.openCourse(\'
 '<div class="acad-cat-card-title">'+FEED_COURSE.title+'</div>'+
 '<div class="acad-cat-card-desc">'+FEED_COURSE.subtitle+'</div>'+
 '<div class="acad-cat-card-meta">'+
-'<span class="acad-chip-pro">'+CLOCK_ICO+FEED_COURSE.duration+'</span>'+
+'<span class="acad-chip-pro">'+CLOCK_ICO+FEED_COURSE.duration+' '+acFormatLabel('feed-mgmt')+'</span>'+
 '<span class="acad-chip-pro">'+BARS_ICO+FEED_COURSE.level+'</span>'+
 '<span class="acad-chip-pro gold">'+CERT_ICO+'شهادة إتمام</span>'+
 '</div>'+
@@ -1538,7 +1574,7 @@ var fmbCard='<div class="acad-cat-card premium" onclick="NAcademy.openCourse(\'f
 '<div class="acad-cat-card-title">'+FMB_COURSE.title+'</div>'+
 '<div class="acad-cat-card-desc">'+FMB_COURSE.subtitle+'</div>'+
 '<div class="acad-cat-card-meta">'+
-'<span class="acad-chip-pro">'+CLOCK_ICO+FMB_COURSE.duration+'</span>'+
+'<span class="acad-chip-pro">'+CLOCK_ICO+FMB_COURSE.duration+' '+acFormatLabel('food-microbiology')+'</span>'+
 '<span class="acad-chip-pro">'+BARS_ICO+FMB_COURSE.level+'</span>'+
 '<span class="acad-chip-pro gold">'+CERT_ICO+'شهادة إتمام</span>'+
 '</div>'+
@@ -1553,7 +1589,7 @@ var pdCard='<div class="acad-cat-card premium" onclick="NAcademy.openCourse(\'pl
 '<div class="acad-cat-card-title">'+PD_COURSE.title+'</div>'+
 '<div class="acad-cat-card-desc">'+PD_COURSE.subtitle+'</div>'+
 '<div class="acad-cat-card-meta">'+
-'<span class="acad-chip-pro">'+CLOCK_ICO+PD_COURSE.duration+'</span>'+
+'<span class="acad-chip-pro">'+CLOCK_ICO+PD_COURSE.duration+' '+acFormatLabel('plant-diseases')+'</span>'+
 '<span class="acad-chip-pro">'+BARS_ICO+PD_COURSE.level+'</span>'+
 '<span class="acad-chip-pro gold">'+CERT_ICO+'شهادة إتمام</span>'+
 '</div>'+
@@ -1568,7 +1604,7 @@ var biCard='<div class="acad-cat-card premium" onclick="NAcademy.openCourse(\'bi
 '<div class="acad-cat-card-title">'+BI_COURSE.title+'</div>'+
 '<div class="acad-cat-card-desc">'+BI_COURSE.subtitle+'</div>'+
 '<div class="acad-cat-card-meta">'+
-'<span class="acad-chip-pro">'+CLOCK_ICO+BI_COURSE.duration+'</span>'+
+'<span class="acad-chip-pro">'+CLOCK_ICO+BI_COURSE.duration+' '+acFormatLabel('bioinformatics')+'</span>'+
 '<span class="acad-chip-pro">'+BARS_ICO+BI_COURSE.level+'</span>'+
 '<span class="acad-chip-pro gold">'+CERT_ICO+'شهادة إتمام</span>'+
 '</div>'+
@@ -1583,7 +1619,7 @@ var ldCard='<div class="acad-cat-card premium" onclick="NAcademy.openCourse(\'la
 '<div class="acad-cat-card-title">'+LD_COURSE.title+'</div>'+
 '<div class="acad-cat-card-desc">'+LD_COURSE.subtitle+'</div>'+
 '<div class="acad-cat-card-meta">'+
-'<span class="acad-chip-pro">'+CLOCK_ICO+LD_COURSE.duration+'</span>'+
+'<span class="acad-chip-pro">'+CLOCK_ICO+LD_COURSE.duration+' '+acFormatLabel('landscape-design')+'</span>'+
 '<span class="acad-chip-pro">'+BARS_ICO+LD_COURSE.level+'</span>'+
 '<span class="acad-chip-pro gold">'+CERT_ICO+'شهادة إتمام</span>'+
 '</div>'+
@@ -1598,7 +1634,7 @@ var bcCard='<div class="acad-cat-card premium" onclick="NAcademy.openCourse(\'bi
 '<div class="acad-cat-card-title">'+BC_COURSE.title+'</div>'+
 '<div class="acad-cat-card-desc">'+BC_COURSE.subtitle+'</div>'+
 '<div class="acad-cat-card-meta">'+
-'<span class="acad-chip-pro">'+CLOCK_ICO+BC_COURSE.duration+'</span>'+
+'<span class="acad-chip-pro">'+CLOCK_ICO+BC_COURSE.duration+' '+acFormatLabel('biochemistry-professional')+'</span>'+
 '<span class="acad-chip-pro">'+BARS_ICO+BC_COURSE.level+'</span>'+
 '<span class="acad-chip-pro gold">'+CERT_ICO+'شهادة إتمام</span>'+
 '</div>'+
@@ -1613,7 +1649,7 @@ var ggCard='<div class="acad-cat-card premium" onclick="NAcademy.openCourse(\'ge
 '<div class="acad-cat-card-title">'+GG_COURSE.title+'</div>'+
 '<div class="acad-cat-card-desc">'+GG_COURSE.subtitle+'</div>'+
 '<div class="acad-cat-card-meta">'+
-'<span class="acad-chip-pro">'+CLOCK_ICO+GG_COURSE.duration+'</span>'+
+'<span class="acad-chip-pro">'+CLOCK_ICO+GG_COURSE.duration+' '+acFormatLabel('general-genetics')+'</span>'+
 '<span class="acad-chip-pro">'+BARS_ICO+GG_COURSE.level+'</span>'+
 '<span class="acad-chip-pro gold">'+CERT_ICO+'شهادة إتمام</span>'+
 '</div>'+
@@ -1628,7 +1664,7 @@ var entCard='<div class="acad-cat-card premium" onclick="NAcademy.openCourse(\'e
 '<div class="acad-cat-card-title">'+ENT_COURSE.title+'</div>'+
 '<div class="acad-cat-card-desc">'+ENT_COURSE.subtitle+'</div>'+
 '<div class="acad-cat-card-meta">'+
-'<span class="acad-chip-pro">'+CLOCK_ICO+ENT_COURSE.duration+'</span>'+
+'<span class="acad-chip-pro">'+CLOCK_ICO+ENT_COURSE.duration+' '+acFormatLabel('entomology')+'</span>'+
 '<span class="acad-chip-pro">'+BARS_ICO+ENT_COURSE.level+'</span>'+
 '<span class="acad-chip-pro gold">'+CERT_ICO+'شهادة إتمام</span>'+
 '</div>'+
@@ -1643,7 +1679,7 @@ var amCard='<div class="acad-cat-card premium" onclick="NAcademy.openCourse(\'ag
 '<div class="acad-cat-card-title">'+AM_COURSE.title+'</div>'+
 '<div class="acad-cat-card-desc">'+AM_COURSE.subtitle+'</div>'+
 '<div class="acad-cat-card-meta">'+
-'<span class="acad-chip-pro">'+CLOCK_ICO+AM_COURSE.duration+'</span>'+
+'<span class="acad-chip-pro">'+CLOCK_ICO+AM_COURSE.duration+' '+acFormatLabel('agricultural-microbiology')+'</span>'+
 '<span class="acad-chip-pro">'+BARS_ICO+AM_COURSE.level+'</span>'+
 '<span class="acad-chip-pro gold">'+CERT_ICO+'شهادة إتمام</span>'+
 '</div>'+
@@ -1760,7 +1796,7 @@ return '<div class="acad-hero acad-hero--'+AC_CID+'"><div class="acad-hero-inner
  '<div class="acad-hs-div"></div>'+
  '<div class="acad-hs"><div class="acad-hs-n">'+AC_COURSE.modules.length+'</div><div class="acad-hs-l">وحدات</div></div>'+
  '<div class="acad-hs-div"></div>'+
- '<div class="acad-hs"><div class="acad-hs-n">'+acDurNum+'</div><div class="acad-hs-l">'+acDurUnit+'</div></div>'+
+ '<div class="acad-hs"><div class="acad-hs-n">'+acDurNum+'</div><div class="acad-hs-l">'+acDurUnit+' '+acFormatLabel(AC_CID)+'</div></div>'+
 '<div class="acad-hs"><div class="acad-hs-l">'+AC_COURSE.level+'</div></div>'+
 '</div></div></div>'+
 '<div class="acad-course-section acd"><div class="acad-wrap">'+
@@ -1773,14 +1809,14 @@ return '<div class="acad-hero acad-hero--'+AC_CID+'"><div class="acad-hero-inner
 '<div class="acad-prog-label"><span>التقدم في الدورة</span><span>'+pct+'%</span></div>'+
 '<div class="acad-prog-track"><div class="acad-prog-fill" style="width:'+pct+'%"></div></div>'+
 '</div>':'')+
-'<button class="acad-start-btn" onclick="'+btnAction+'">'+btnLabel+'</button>'+
+'<button class="acad-subscribe-btn" onclick="'+btnAction+'">'+btnLabel+'</button>'+
 '</div>'+
 '<div class="acad-card-body" style="padding-top:0">'+
 '<div class="acad-modules-preview">'+
-acdExtraHTML()+
 '<h2 class="acad-mp-title">منهج الدورة</h2>'+
 modulesHTML+
 finalExamHTML+
+acdExtraHTML()+
 '</div></div></div>'+
 acRvSatShell()+acSuggestedCoursesHTML()+
 '</div></div>'}
@@ -1832,7 +1868,7 @@ return '<div class="acad-hero acad-hero--'+AC_CID+'"><div class="acad-hero-inner
  '<div class="acad-hs-div"></div>'+
  '<div class="acad-hs"><div class="acad-hs-n">'+AC_COURSE.modules.length+'</div><div class="acad-hs-l">وحدات</div></div>'+
  '<div class="acad-hs-div"></div>'+
- '<div class="acad-hs"><div class="acad-hs-n">'+acDurNum+'</div><div class="acad-hs-l">'+acDurUnit+'</div></div>'+
+ '<div class="acad-hs"><div class="acad-hs-n">'+acDurNum+'</div><div class="acad-hs-l">'+acDurUnit+' '+acFormatLabel(AC_CID)+'</div></div>'+
 '<div class="acad-hs"><div class="acad-hs-l">'+AC_COURSE.level+'</div></div>'+
 '</div></div></div>'+
 '<div class="acad-course-section acd"><div class="acad-wrap">'+
@@ -1841,12 +1877,11 @@ return '<div class="acad-hero acad-hero--'+AC_CID+'"><div class="acad-hero-inner
 '<div class="acad-card-title">'+AC_COURSE.title+'</div>'+
 '<div class="acad-card-desc">'+AC_COURSE.description+'</div>'+
 acAdOfferHTML()+
+'<button class="acad-subscribe-btn" onclick="NAcademy.subscribeNow()">'+acIco('rocket',16)+' اضغط هنا للاشتراك</button>'+
 '<button class="acad-start-btn" onclick="NAcademy.openLesson(\''+firstId+'\')">'+acIco('play',15)+' ابدأ المحاضرة الأولى مجاناً</button>'+
-'<button class="acad-subscribe-btn" onclick="NAcademy.subscribeNow()">'+acIco('rocket',16)+' اشترك الآن</button>'+
 '</div>'+
 '<div class="acad-card-body" style="padding-top:0">'+
 '<div class="acad-modules-preview">'+
-acdExtraHTML()+
 '<h2 class="acad-mp-title">منهج الدورة</h2>'+
 modulesHTML+
 (AC_FINAL_EXAM&&AC_FINAL_EXAM.questions&&AC_FINAL_EXAM.questions.length?'<div class="acad-module-block"><div class="acad-fe-locked" role="button" tabindex="0" onclick="NAcademy.subscribeNow()">'+
@@ -1854,6 +1889,7 @@ modulesHTML+
 '<div class="acad-fe-lock-badge">الاختبار النهائي الشامل</div>'+
 '<div class="acad-fe-lock-msg">'+AC_FINAL_EXAM.questions.length+' سؤال · شرط النجاح 70% · يتطلب الاشتراك</div>'+
 '</div></div>':'')+
+acdExtraHTML()+
 '</div></div></div>'+
 acRvSatShell()+acRvOpShell()+acSuggestedCoursesHTML()+
 '</div></div>'}
@@ -1922,7 +1958,7 @@ return '<div class="acad-lesson-row" onclick="NAcademy.openCourse(\''+id+'\')" r
 '<div class="acad-lesson-check">'+acIco('cap',14)+'</div>'+
 '<div class="acad-lesson-info">'+
 '<div class="acad-lesson-name">'+c.title+'</div>'+
-'<div class="acad-lesson-dur">'+acIco('clock',12)+' '+c.duration+' &nbsp;·&nbsp; '+n+' محاضرة</div>'+
+'<div class="acad-lesson-dur">'+acIco('clock',12)+' '+c.duration+' '+acFormatLabel(id)+' &nbsp;·&nbsp; '+n+' محاضرة</div>'+
 '</div>'+
 '<span class="acad-lesson-arr">‹</span>'+
 '</div>'}).join('');
@@ -23361,7 +23397,7 @@ function acFontsReady(cb){
 acEnsureCertFont(function(){
 if(document.fonts&&document.fonts.load){
 Promise.race([
-Promise.all([document.fonts.load("140px 'Mrs Saint Delafield'"),document.fonts.ready]),
+Promise.all([document.fonts.load("140px 'Mrs Saint Delafield'"),document.fonts.load("600 90px 'Cormorant Garamond'"),document.fonts.load("italic 400 40px 'Cormorant Garamond'"),document.fonts.load("400 32px 'Cairo'"),document.fonts.load("800 32px 'Cairo'"),document.fonts.ready]),
 new Promise(function(res){setTimeout(res,1500)})
 ]).then(cb,cb)
 }else{cb()}
@@ -23430,76 +23466,332 @@ ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);
 ctx.strokeStyle='rgba(255,255,255,.4)';ctx.lineWidth=2*s;ctx.stroke();
 ctx.restore()}
 
-function acDrawCertCanvas(name,dateStr,logoImg){
-var W=2200,H=1460,M=82;
+/* التوقيع: path رسم التوقيع بخط اليد، title الصفة تحت الخط، name اسم صاحب التوقيع (اختياري).
+   لو حطيت اسم شخص خلّي path:'' وهيتكتب الاسم بخط التوقيع تلقائياً */
+var AC_CERT_SIGNER={name:'',title:'Authorized Signature',
+path:'M14 138C34 150 62 112 80 72C90 48 98 26 90 24C80 22 82 62 92 92C102 122 116 150 128 148C142 146 154 100 166 62C174 38 190 22 204 30'+
+'M222 106C208 92 184 106 180 128C176 152 200 156 212 132C218 120 222 110 226 102C220 122 212 148 226 149C238 150 250 130 260 114'+
+'C278 86 304 42 292 30C280 20 270 72 264 112C260 134 258 150 270 148C288 146 304 126 298 114C293 105 280 116 282 126C286 138 308 136 324 116'+
+'C338 98 354 62 364 32C352 72 332 128 338 143C344 156 362 142 374 126C390 120 408 108 402 100C394 92 378 108 376 128C374 150 396 152 412 138'+
+'C422 128 430 108 444 104C458 102 462 118 468 132C474 148 484 152 500 134'+
+'M506 100C486 108 462 142 438 151M318 76C344 76 374 68 412 58'+
+'M500 134C540 92 590 96 560 128C500 184 250 190 70 174'};
+var AC_CERT_RECOGNITION="This certificate is awarded in recognition of the recipient's successful completion of the course and final examination, as well as their commitment to professional development in the field of agriculture.";
+/* نفس مسارات لوجو نبتيكس المستخدم في رأس الموقع */
+var AC_CERT_MARK='M12 22V12M12 12C12 8 8 5 4 6M12 12C12 8 16 5 20 6';
+var AC_CERT_MARK_LEAF='M5 20c2-3 5-5 7-8';
+function acIsArabic(s){return /[\u0600-\u06FF]/.test(String(s||''))}
+function acCertId(name,date){return 'NBX-'+nbCertSign(name,date,AC_CID||'pest').toUpperCase()}
+
+function acCertGold(ctx,x1,y1,x2,y2){
+var g=ctx.createLinearGradient(x1,y1,x2,y2);
+[[0,'#8a6412'],[.25,'#d9b45a'],[.5,'#f7e6a8'],[.75,'#c9992f'],[1,'#8a6412']].forEach(function(s){g.addColorStop(s[0],s[1])});
+return g}
+function acCertDisc(ctx,x,y,r,fill){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill()}
+function acCertRing(ctx,x,y,r,stroke,lw){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.strokeStyle=stroke;ctx.lineWidth=lw;ctx.stroke()}
+
+function acDrawNbxMark(ctx,cx,cy,size,color){
+var k=size/18;
+ctx.save();ctx.translate(cx,cy);ctx.scale(k,k);ctx.translate(-12,-13.6);
+ctx.strokeStyle=color;ctx.lineWidth=2.1;ctx.lineCap='round';ctx.lineJoin='round';
+ctx.stroke(new Path2D(AC_CERT_MARK));
+ctx.globalAlpha*=.55;ctx.stroke(new Path2D(AC_CERT_MARK_LEAF));
+ctx.restore()}
+
+/* مسار إطار بأركان مقعّرة */
+function acCertNotched(ctx,m,r,W,H,color,lw){
+var x=m,y=m,X=W-m,Y=H-m,P=Math.PI;
+ctx.strokeStyle=color;ctx.lineWidth=lw;ctx.beginPath();
+ctx.moveTo(x+r,y);ctx.lineTo(X-r,y);ctx.arc(X,y,r,P,P/2,true);
+ctx.lineTo(X,Y-r);ctx.arc(X,Y,r,P*1.5,P,true);
+ctx.lineTo(x+r,Y);ctx.arc(x,Y,r,0,P*1.5,true);
+ctx.lineTo(x,y+r);ctx.arc(x,y,r,P/2,0,true);
+ctx.closePath();ctx.stroke()}
+
+/* ورقة نبات مدببة (زخرفة الأركان) */
+function acCertLeaf(ctx,x,y,angle,len,wid,fill){
+ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.fillStyle=fill;
+ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(len*.45,-wid,len,0);ctx.quadraticCurveTo(len*.45,wid,0,0);ctx.fill();
+ctx.strokeStyle='rgba(255,250,230,.75)';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(len*.12,0);ctx.lineTo(len*.8,0);ctx.stroke();
+ctx.restore()}
+
+/* زخرفة ركن: لفائف ذهبية وأوراق نبات، نصفين متماثلين على قطر الركن */
+function acDrawCertFiligree(ctx,gold){
+var P=Math.PI;
+ctx.lineCap='round';ctx.strokeStyle=gold;
+[false,true].forEach(function(mirror){
+ctx.save();if(mirror)ctx.transform(0,1,1,0,0,0);
+ctx.lineWidth=4.5;ctx.stroke(new Path2D('M52 22C120 10 190 16 262 22C292 25 296 58 270 60C252 61 246 40 262 36'));
+ctx.lineWidth=2.2;ctx.stroke(new Path2D('M58 40C96 36 146 34 170 58C186 76 172 98 155 90C142 83 147 65 160 68'));
+ctx.stroke(new Path2D('M108 37C122 54 118 66 100 68M205 20C214 38 232 42 244 34'));
+ctx.lineWidth=2.5;ctx.stroke(new Path2D('M270 22C300 22 318 20 346 18'));
+acCertDisc(ctx,362,18,5,gold);acCertDisc(ctx,380,18,3,gold);
+acCertLeaf(ctx,62,62,P*.06,66,17,gold);
+acCertLeaf(ctx,190,21,P*.14,38,9,gold);
+ctx.restore()});
+acCertLeaf(ctx,50,50,P/4,104,24,gold);
+acCertDisc(ctx,38,38,17,gold);acCertDisc(ctx,38,38,9,'#0f3d27');acCertDisc(ctx,38,38,3.5,gold);
+acCertDisc(ctx,136,136,5,gold)}
+
+/* فاصل زخرفي صغير */
+function acDrawCertFlourish(ctx,cx,cy,w,gold){
+ctx.save();ctx.translate(cx,cy);ctx.strokeStyle=gold;ctx.lineCap='round';
+[1,-1].forEach(function(d){
+ctx.save();ctx.scale(d,1);
+ctx.lineWidth=2.5;ctx.stroke(new Path2D('M24 0C54 0 64-18 86-16C104-14 100 6 88 4C80 2 81-7 88-7'));
+ctx.beginPath();ctx.moveTo(54,0);ctx.lineTo(w/2,0);ctx.lineWidth=1.8;ctx.stroke();
+acCertDisc(ctx,w/2+8,0,3.5,gold);ctx.restore()});
+ctx.fillStyle=gold;ctx.beginPath();ctx.moveTo(0,-14);ctx.lineTo(14,0);ctx.lineTo(0,14);ctx.lineTo(-14,0);ctx.closePath();ctx.fill();
+ctx.restore()}
+
+/* الفريم: حافة ذهبية + إطار زمردي + حلية ذهبية بارزة + خطوط داخلية بأركان مقعّرة */
+function acDrawCertFrame(ctx,W,H){
+var gold=acCertGold(ctx,0,0,W,H),metal=acCertGold(ctx,W*.15,0,W*.85,H);
+function box(m,color,lw){ctx.strokeStyle=color;ctx.lineWidth=lw;ctx.strokeRect(m,m,W-2*m,H-2*m)}
+ctx.fillStyle=metal;ctx.fillRect(0,0,W,H);
+box(13,'rgba(70,48,4,.55)',2);
+var green=ctx.createLinearGradient(0,0,W,H);
+green.addColorStop(0,'#0a2e1d');green.addColorStop(.5,'#17543a');green.addColorStop(1,'#0a2e1d');
+ctx.fillStyle=green;ctx.fillRect(16,16,W-32,H-32);
+/* نسيج معيّنات خفيف داخل الإطار الأخضر */
+ctx.save();ctx.beginPath();ctx.rect(16,16,W-32,H-32);ctx.rect(78,78,W-156,H-156);ctx.clip('evenodd');
+ctx.strokeStyle='rgba(247,230,168,.11)';ctx.lineWidth=1;ctx.beginPath();
+for(var i=-H;i<W+H;i+=14){ctx.moveTo(i,0);ctx.lineTo(i+H,H);ctx.moveTo(i,H);ctx.lineTo(i+H,0)}
+ctx.stroke();ctx.restore();
+box(31,gold,2.5);box(63,gold,2.5);
+/* الحلية الذهبية البارزة */
+box(83,metal,14);box(75,'rgba(60,40,0,.6)',2);box(83,'rgba(255,248,215,.85)',1.5);box(91,'rgba(60,40,0,.5)',2);
+var paper=ctx.createRadialGradient(W/2,H/2,100,W/2,H/2,1300);
+paper.addColorStop(0,'#fffefa');paper.addColorStop(1,'#f7f0dd');
+ctx.fillStyle=paper;ctx.fillRect(92,92,W-184,H-184);
+acCertNotched(ctx,112,40,W,H,gold,4);
+acCertNotched(ctx,124,40,W,H,'#b08a2e',1.3);
+[[134,134,1,1],[W-134,134,-1,1],[134,H-134,1,-1],[W-134,H-134,-1,-1]].forEach(function(p){
+ctx.save();ctx.translate(p[0],p[1]);ctx.scale(p[2]*.84,p[3]*.84);
+var fg=ctx.createLinearGradient(0,0,320,320);fg.addColorStop(0,'#8a6412');fg.addColorStop(.5,'#c29432');fg.addColorStop(1,'#96701c');
+acDrawCertFiligree(ctx,fg);ctx.restore()});
+/* جواهر منتصف الأضلاع */
+[[W/2,47],[W/2,H-47],[47,H/2],[W-47,H/2]].forEach(function(p){
+ctx.save();ctx.translate(p[0],p[1]);ctx.rotate(Math.PI/4);
+ctx.fillStyle=gold;ctx.fillRect(-19,-19,38,38);ctx.fillStyle='#0f3d27';ctx.fillRect(-11,-11,22,22);ctx.fillStyle=gold;ctx.fillRect(-5,-5,10,10);ctx.restore()})}
+
+/* أغصان الغار حوالين الدرجة */
+function acDrawLaurel(ctx,cx,cy,r,dir){
+ctx.save();ctx.translate(cx,cy);ctx.scale(dir,1);
+ctx.strokeStyle='#b08a2e';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,r,Math.PI*.62,Math.PI*1.34);ctx.stroke();
+ctx.fillStyle='#b08a2e';
+for(var i=0;i<7;i++){
+var a=Math.PI*(.68+i*.105),px=Math.cos(a)*r,py=Math.sin(a)*r,s=1-i*.06;
+[-1,1].forEach(function(side){
+ctx.save();ctx.translate(px,py);ctx.rotate(a+Math.PI/2+side*.62);
+ctx.beginPath();ctx.ellipse(15*s,0,17*s,6.5*s,0,0,Math.PI*2);ctx.fill();ctx.restore()})}
+ctx.restore()}
+
+function acArcText(ctx,text,cx,cy,r,mid,flip){
+var chars=text.split(''),sp=3,total=chars.reduce(function(s,ch){return s+ctx.measureText(ch).width+sp},-sp);
+var dir=flip?-1:1,a=mid-dir*total/(2*r);
+ctx.textAlign='center';ctx.textBaseline='middle';
+chars.forEach(function(ch){
+var w=ctx.measureText(ch).width;a+=dir*w/(2*r);
+ctx.save();ctx.translate(cx+Math.cos(a)*r,cy+Math.sin(a)*r);ctx.rotate(a+dir*Math.PI/2);ctx.fillText(ch,0,0);ctx.restore();
+a+=dir*(w/2+sp)/r});
+ctx.textBaseline='alphabetic'}
+
+/* الختم الذهبي */
+function acDrawCertSeal(ctx,cx,cy,r){
+var gold=acCertGold(ctx,cx-r,cy-r,cx+r,cy+r);
+ctx.save();
+[-1,1].forEach(function(d){
+ctx.save();ctx.translate(cx,cy);ctx.rotate(-d*.36);
+ctx.beginPath();ctx.moveTo(-r*.3,r*.4);ctx.lineTo(r*.3,r*.4);ctx.lineTo(r*.3,r*1.56);ctx.lineTo(0,r*1.36);ctx.lineTo(-r*.3,r*1.56);ctx.closePath();
+ctx.fillStyle=d<0?'#0f3d27':'#1d5c39';ctx.fill();ctx.strokeStyle='#c9992f';ctx.lineWidth=2;ctx.stroke();ctx.restore()});
+ctx.shadowColor='rgba(70,50,5,.3)';ctx.shadowBlur=18;ctx.shadowOffsetY=6;
+ctx.beginPath();
+for(var i=0;i<96;i++){var a=i*Math.PI/48,rr=i%2?r*.93:r;ctx.lineTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr)}
+ctx.closePath();ctx.fillStyle=gold;ctx.fill();
+ctx.shadowColor='transparent';
+acCertDisc(ctx,cx,cy,r*.86,'#0f3d27');
+acCertRing(ctx,cx,cy,r*.83,'#e8cd80',2);acCertRing(ctx,cx,cy,r*.53,'#e8cd80',2);
+ctx.fillStyle='#f7e6a8';ctx.font="800 "+Math.round(r*.14)+"px 'Cairo', sans-serif";
+acArcText(ctx,'NABTEX ACADEMY',cx,cy,r*.68,-Math.PI/2,false);
+acArcText(ctx,'CERTIFIED',cx,cy,r*.68,Math.PI/2,true);
+acCertDisc(ctx,cx-r*.68,cy,r*.045,'#f7e6a8');acCertDisc(ctx,cx+r*.68,cy,r*.045,'#f7e6a8');
+var g=ctx.createLinearGradient(cx-r/2,cy-r/2,cx+r/2,cy+r/2);
+g.addColorStop(0,'#2f8f57');g.addColorStop(1,'#0c3a22');
+acCertDisc(ctx,cx,cy,r*.49,g);acCertRing(ctx,cx,cy,r*.49,gold,4);
+acDrawNbxMark(ctx,cx,cy,r*.54,'#fff');
+ctx.restore()}
+
+/* ختم الأكاديمية الرسمي (حبر أزرق) — حافة مسننة وحلقات ونص دائري، بيترسم فوق طرف التوقيع.
+   بيترسم على canvas منفصل عشان ملمس الحبر ما يأثرش على باقي الشهادة، وبنفس الشكل في كل مرة */
+function acDrawCertStamp(ctx,cx,cy,r){
+var S=Math.ceil(r*2+24),m=S/2,INK='#1d3a8a',P=Math.PI;
+var c=document.createElement('canvas');c.width=c.height=S;
+var t=c.getContext('2d');
+t.fillStyle=INK;t.strokeStyle=INK;t.lineCap='round';t.lineJoin='round';
+function star(x,y,R){t.beginPath();
+for(var i=0;i<10;i++){var a=-P/2+i*P/5,rr=i%2?R*.42:R;t.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}
+t.closePath();t.fill()}
+/* الحافة المسننة */
+var N=64,step=2*P/N;
+t.lineWidth=2.4;t.beginPath();t.moveTo(m+r*.96,m);
+for(var i=0;i<N;i++){var a=i*step;t.quadraticCurveTo(m+Math.cos(a+step/2)*r*1.04,m+Math.sin(a+step/2)*r*1.04,m+Math.cos(a+step)*r*.96,m+Math.sin(a+step)*r*.96)}
+t.stroke();
+/* الحلقات */
+acCertRing(t,m,m,r*.915,INK,4.5);acCertRing(t,m,m,r*.865,INK,1.5);
+acCertRing(t,m,m,r*.575,INK,2.8);
+for(var d=0;d<60;d++){var da=d*P/30;acCertDisc(t,m+Math.cos(da)*r*.625,m+Math.sin(da)*r*.625,1.3,INK)}
+/* النص الدائري */
+t.fillStyle=INK;t.font="800 "+Math.round(r*.145)+"px 'Cairo', sans-serif";
+acArcText(t,'NABTEX ACADEMY',m,m,r*.75,-P/2,false);
+acArcText(t,'OFFICIAL SEAL',m,m,r*.75,P/2,true);
+star(m-r*.75,m,r*.065);star(m+r*.75,m,r*.065);
+/* المنتصف: اللوجو + شريط APPROVED + ثلاث نجوم */
+acDrawNbxMark(t,m,m-r*.3,r*.27,INK);
+t.lineWidth=2.4;
+[-.13,.14].forEach(function(k){t.beginPath();t.moveTo(m-r*.53,m+r*k);t.lineTo(m+r*.53,m+r*k);t.stroke()});
+t.textAlign='center';t.textBaseline='middle';
+t.font="800 "+Math.round(r*.17)+"px 'Cairo', sans-serif";t.fillText('APPROVED',m,m+r*.01,r);
+star(m,m+r*.33,r*.075);star(m-r*.18,m+r*.3,r*.05);star(m+r*.18,m+r*.3,r*.05);
+/* ملمس الحبر: نقط فراغ صغيرة (عشوائية ثابتة) */
+var seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+t.globalCompositeOperation='destination-out';
+for(var n=0;n<600;n++){acCertDisc(t,rnd()*S,rnd()*S,.4+rnd(),'rgba(0,0,0,'+(.2+rnd()*.5).toFixed(2)+')')}
+ctx.save();ctx.translate(cx,cy);ctx.rotate(-.2);
+ctx.globalCompositeOperation='multiply';ctx.globalAlpha=.86;
+ctx.drawImage(c,-m,-m);
+ctx.restore()}
+
+/* لمسات الشهادات الدولية: علامة مائية بالشعار + زخرفة أمنية متشابكة (Guilloche) على الجانبين
+   + كتابة مجهرية بين خطّي الإطار. كلها رسم فقط تحت محتوى الشهادة */
+function acDrawCertSecurity(ctx,W,H){
+ctx.save();
+/* العلامة المائية */
+ctx.globalAlpha=.055;acDrawNbxMark(ctx,W/2,H/2+20,250,'#1a5636');ctx.globalAlpha=1;
+/* الزخرفة الأمنية الجانبية */
+var y1=488,y2=H-488,P=Math.PI;
+[182,W-182].forEach(function(x){
+for(var k=0;k<8;k++){
+ctx.beginPath();
+for(var y=y1;y<=y2;y+=2){
+var env=Math.sin(P*(y-y1)/(y2-y1));
+var px=x+24*env*Math.sin((y-y1)*2*P/96+k*P/4);
+if(y===y1)ctx.moveTo(px,y);else ctx.lineTo(px,y)}
+ctx.strokeStyle=k%2?'rgba(26,86,54,.38)':'rgba(166,124,36,.62)';ctx.lineWidth=1.1;ctx.stroke()}
+acCertDisc(ctx,x,y1-9,4,'#b08a2e');acCertDisc(ctx,x,y2+9,4,'#b08a2e')});
+/* الكتابة المجهرية */
+var unit='NABTEX ACADEMY \u2022 CERTIFICATE OF COMPLETION \u2022 ';
+ctx.font="800 9px 'Cairo', sans-serif";ctx.fillStyle='#80600f';ctx.textAlign='left';ctx.textBaseline='middle';
+var uw=ctx.measureText(unit).width;
+function micro(x,y,angle,len){
+var n=Math.floor(len/uw),txt='';for(var i=0;i<n;i++)txt+=unit;
+ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.scale(len/(n*uw),1);ctx.fillText(txt,0,0);ctx.restore()}
+var e=170,o=118.7;
+micro(e,o,0,W-2*e);micro(W-e,H-o,P,W-2*e);
+micro(o,H-e,-P/2,H-2*e);micro(W-o,e,P/2,H-2*e);
+ctx.restore()}
+
+/* توقيع بقلم حبر: نفس المسار مرسوم بإزاحة مائلة فيطلع سُمك الخط متغيّر */
+function acDrawCertSignature(ctx,cx,baseY,width){
+var k=width/600;
+ctx.save();ctx.translate(cx-300*k,baseY-150*k);ctx.scale(k,k);ctx.transform(1,0,-.12,1,18,0);
+ctx.strokeStyle='#14306b';ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=1.9;
+var p=new Path2D(AC_CERT_SIGNER.path);
+for(var i=0;i<5;i++){ctx.save();ctx.translate(i*.6,-i*.6);ctx.stroke(p);ctx.restore()}
+ctx.restore()}
+
+/* الرسّام الوحيد للشهادة: المعاينة والتنزيل والطباعة والمشاركة كلهم منه */
+function acDrawCertCanvas(name,dateStr,logoImg,hideName){
+var W=2200,H=1556,CX=W/2;
 var c=document.createElement('canvas');
 c.width=W;c.height=H;
 var ctx=c.getContext('2d');
-ctx.fillStyle='#dbe4dd';ctx.fillRect(0,0,W,H);
-var cx0=M,cy0=M,cw=W-2*M,ch=H-2*M;
-ctx.fillStyle='#ffffff';ctx.fillRect(cx0,cy0,cw,ch);
-ctx.strokeStyle='#84958d';ctx.lineWidth=3;ctx.strokeRect(cx0+1.5,cy0+1.5,cw-3,ch-3);
-ctx.save();ctx.beginPath();ctx.rect(cx0,cy0,cw,ch);ctx.clip();
-ctx.save();ctx.globalAlpha=.055;ctx.fillStyle='#1f5c39';
-ctx.font="600 1180px 'Cormorant Garamond', serif";
-ctx.textAlign='center';ctx.textBaseline='middle';
-ctx.fillText('N',cx0+cw*0.78,cy0+ch*0.52);
+var DARK='#0f3d27',GREEN='#1a5636',GOLD='#b08a2e',GOLD_D='#80600f',INK='#222b27',MUTED='#59655f';
+var SERIF="'Cormorant Garamond', serif",SANS="'Cairo', sans-serif",SCRIPT="'Mrs Saint Delafield', 'Cairo', cursive";
+function font(w,s,f){ctx.font=w+' '+s+"px "+f}
+function text(t,x,y,color){ctx.fillStyle=color;ctx.fillText(t,x,y)}
+function fit(t,w,size,min,maxW,fam){font(w,size,fam);while(ctx.measureText(t).width>maxW&&size>min){size-=2;font(w,size,fam)}}
+function line(x1,y1,x2,y2,color,lw){ctx.strokeStyle=color;ctx.lineWidth=lw;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()}
+function spaced(t,x,y,gap,color){
+var chars=t.split(''),total=chars.reduce(function(s,ch){return s+ctx.measureText(ch).width+gap},-gap),px=x-total/2;
+ctx.textAlign='left';chars.forEach(function(ch){text(ch,px,y,color);px+=ctx.measureText(ch).width+gap});ctx.textAlign='center'}
+function diamond(x,y,r){ctx.fillStyle=GOLD;ctx.beginPath();ctx.moveTo(x,y-r);ctx.lineTo(x+r,y);ctx.lineTo(x,y+r);ctx.lineTo(x-r,y);ctx.closePath();ctx.fill()}
+
+/* الورق والإطار */
+acDrawCertFrame(ctx,W,H);
+
+/* علامة مائية */
+ctx.save();ctx.globalAlpha=.05;ctx.strokeStyle=GREEN;ctx.lineWidth=1.5;
+for(var i=0;i<30;i++){ctx.beginPath();ctx.ellipse(CX,H/2+20,480,170,i*Math.PI/30,0,Math.PI*2);ctx.stroke()}
 ctx.restore();
-var padX=128,padTop=118;
-var contentLeft=cx0+padX,contentRight=cx0+cw-padX,contentTop=cy0+padTop;
-acDrawRibbonOnCanvas(ctx,contentLeft,contentTop,210,logoImg);
-var textLeft=contentLeft+210+80,textRight=contentRight;
-var textCenterX=(textLeft+textRight)/2,textWidth=textRight-textLeft;
-var y=contentTop+10;
-ctx.textBaseline='alphabetic';ctx.textAlign='left';ctx.fillStyle='#33453f';
-ctx.font="600 92px 'Cormorant Garamond', serif";
-y+=80;ctx.fillText('CERTIFICATE OF',textLeft,y);
-var certCourse=acCertCourseInfo(AC_CID);
-y+=100;ctx.fillText(certCourse.en,textLeft,y);
-y+=100;ctx.fillText('NABTEX PLATFORM',textLeft,y);
-y+=70;ctx.font="400 36px 'Cairo', sans-serif";ctx.fillStyle='#5e6f69';
-ctx.fillText('This certificate is proudly presented to',textLeft,y);
-y+=110;
+
+ctx.textBaseline='alphabetic';ctx.textAlign='center';
 var safeName=(name&&name.trim())?name.trim():'Your Name';
-var nameFontSize=140;
-ctx.font="400 "+nameFontSize+"px 'Mrs Saint Delafield', cursive";
-var nameWidth=ctx.measureText(safeName).width;
-var maxNameWidth=textWidth*0.96;
-while(nameWidth>maxNameWidth&&nameFontSize>56){
-nameFontSize-=4;
-ctx.font="400 "+nameFontSize+"px 'Mrs Saint Delafield', cursive";
-nameWidth=ctx.measureText(safeName).width}
-ctx.fillStyle='#1f5c39';ctx.textAlign='left';
-ctx.fillText(safeName,textLeft,y);
-ctx.strokeStyle='#c6d2cb';ctx.lineWidth=2;
-ctx.beginPath();ctx.moveTo(textLeft,y+24);ctx.lineTo(textLeft+Math.max(nameWidth,300),y+24);ctx.stroke();
-y+=90;
-ctx.font="700 42px 'Cairo', sans-serif";ctx.fillStyle='#28352f';ctx.textAlign='left';
-var completedLines=acWrapLines(ctx,'has successfully completed the '+certCourse.enFull+' Course offered by Nabtex Platform.',textWidth*0.92);
-completedLines.forEach(function(line){y+=58;ctx.fillText(line,textLeft,y)});
-y+=50;
-ctx.font="700 34px 'Cairo', sans-serif";ctx.fillStyle='#1f5c39';
-var recogLines=acWrapLines(ctx,"This certificate is awarded in recognition of the recipient's successful completion of the course and final examination, as well as their commitment to professional development in the field of agriculture.",textWidth*0.95);
-recogLines.forEach(function(line){y+=52;ctx.fillText(line,textLeft,y)});
-var textBlockBottom=y;
-y+=90;ctx.textAlign='left';
-var colW=340,col1X=textLeft,col2X=textLeft+colW+110;
-ctx.strokeStyle='#84958d';ctx.lineWidth=2;
-ctx.beginPath();ctx.moveTo(col1X,y);ctx.lineTo(col1X+colW,y);ctx.stroke();
-ctx.beginPath();ctx.moveTo(col2X,y);ctx.lineTo(col2X+colW,y);ctx.stroke();
-var footerLineY=y;
-y+=46;ctx.font="800 38px 'Cairo', sans-serif";ctx.fillStyle='#28352f';
-ctx.fillText('Authorized Signature',col1X,y);ctx.fillText('Date of Issue',col2X,y);
-y+=40;ctx.font="400 32px 'Cairo', sans-serif";ctx.fillStyle='#5e6f69';
-ctx.fillText('Nabtex Platform',col1X,y);ctx.fillText(dateStr,col2X,y);
-var qrSize=170;
-var qrX=textRight-qrSize,qrY=Math.max(footerLineY-qrSize+18,textBlockBottom+24);
+var course=acCertCourseInfo(AC_CID);
+acDrawCertSecurity(ctx,W,H);
+
+/* رقم الشهادة والـ QR */
+var qrSize=132,qrX=W-300-qrSize,qrY=202;
+ctx.fillStyle='#fff';ctx.fillRect(qrX,qrY,qrSize,qrSize);
 nbqrDrawOnCanvas(ctx,nbCertVerifyUrl(safeName,dateStr,AC_CID),'M',qrX,qrY,qrSize);
-ctx.strokeStyle='#c6d2cb';ctx.lineWidth=1.5;ctx.strokeRect(qrX,qrY,qrSize,qrSize);
-ctx.font="700 20px 'Cairo', sans-serif";ctx.fillStyle='#5e6f69';ctx.textAlign='center';
-ctx.fillText('Scan to verify',qrX+qrSize/2,qrY+qrSize+30);
-ctx.restore();
+ctx.strokeStyle=GOLD;ctx.lineWidth=2;ctx.strokeRect(qrX,qrY,qrSize,qrSize);
+font(700,20,SANS);text('Scan to verify',qrX+qrSize/2,qrY+qrSize+30,MUTED);
+ctx.textAlign='left';font(800,21,SANS);text('CERTIFICATE ID',300,238,GOLD_D);
+font(600,36,SERIF);text(acCertId(safeName,dateStr),300,278,INK);ctx.textAlign='center';
+
+/* العنوان */
+acDrawCertFlourish(ctx,CX,188,420,acCertGold(ctx,CX-220,170,CX+220,206));
+font(600,132,SERIF);spaced('CERTIFICATE',CX,330,16,DARK);
+font(600,46,SERIF);spaced('OF COMPLETION',CX,404,12,GOLD_D);
+line(CX-600,390,CX-290,390,GOLD,2);line(CX+290,390,CX+600,390,GOLD,2);diamond(CX-280,390,7);diamond(CX+280,390,7);
+font('italic 400',44,SERIF);text('This certificate is proudly presented to',CX,494,MUTED);
+
+var ar=acIsArabic(safeName);
+if(!hideName){fit(safeName,ar?700:400,ar?94:166,40,1500,ar?SANS:SCRIPT);text(safeName,CX,640,GREEN)}
+line(CX-560,682,CX+560,682,GOLD,2);diamond(CX-560,682,6);diamond(CX+560,682,6);
+
+font('italic 400',40,SERIF);text('has successfully completed the',CX,748,MUTED);
+fit(course.enFull,600,78,40,1780,SERIF);text(course.enFull,CX,838,INK);
+font('italic 400',40,SERIF);text('Course offered by Nabtex Platform.',CX,896,MUTED);
+font(400,26,SANS);
+var y=952;
+acWrapLines(ctx,AC_CERT_RECOGNITION,1450).forEach(function(l){text(l,CX,y,MUTED);y+=42});
+
+/* درجة الاختبار النهائي */
+acDrawLaurel(ctx,CX-150,1122,56,1);acDrawLaurel(ctx,CX+150,1122,56,-1);
+font(800,22,SANS);spaced('FINAL COMPREHENSIVE EXAM SCORE',CX,1052,2,GOLD_D);
+font(600,92,SERIF);text(acFEScore()+'%',CX,1152,GREEN);
+
+/* التوقيع */
+var sx=580,dx=W-580,ly=1326,S=AC_CERT_SIGNER;
+if(S.path)acDrawCertSignature(ctx,sx,ly-22,420);
+else{fit(S.name,400,110,44,470,SCRIPT);text(S.name,sx,ly-28,'#14306b')}
+line(sx-250,ly,sx+250,ly,'#6f7d75',2);
+if(S.name){font(600,40,SERIF);text(S.name,sx,ly+48,INK);font(700,22,SANS);text(S.title,sx,ly+84,MUTED)}
+else{font(600,40,SERIF);text(S.title,sx,ly+50,INK)}
+
+/* تاريخ الإصدار */
+font(600,58,SERIF);text(dateStr,dx,ly-22,INK);
+line(dx-250,ly,dx+250,ly,'#6f7d75',2);
+font(600,40,SERIF);text('Date of Issue',dx,ly+50,INK);
+
+acDrawCertSeal(ctx,CX,1272,100);
+acDrawCertStamp(ctx,815,1259,106);
 return c}
+
+/* رسم المعاينة على الشاشة (الاسم يختفي من الرسم أثناء تعديله) */
+function acPaintCert(){
+var view=document.getElementById('acad-cert-canvas'),el=document.getElementById('acad-cert-name');
+if(!view||!el)return;
+try{
+var src=acDrawCertCanvas(el.textContent,acCertDate(),null,document.activeElement===el);
+view.width=src.width;view.height=src.height;view.getContext('2d').drawImage(src,0,0);
+/* صغّر خط حقل التعديل لو الاسم أطول من عرضه */
+el.style.fontSize='';
+var fs=parseFloat(getComputedStyle(el).fontSize);
+while(el.scrollWidth>el.clientWidth&&fs>8){fs-=1;el.style.fontSize=fs+'px'}
+}catch(e){console.warn('[Academy] certificate preview failed',e)}
+}
 
 function acExportCert(mode,btn){
 var nameEl=document.getElementById('acad-cert-name');
@@ -23525,7 +23817,7 @@ restore();
 var w=window.open('','_blank');
 if(!w){if(typeof showToast==='function')showToast('⚠️ يرجى السماح بالنوافذ المنبثقة لطباعة الشهادة','err');return}
 w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>شهادة نبتيكس أكاديمي</title>'+
-'<style>@page{margin:0}html,body{margin:0;padding:0}body{display:flex;align-items:center;justify-content:center;min-height:100vh;background:#fff}img{width:100%;height:auto;display:block;max-width:1100px}</style>'+
+'<style>@page{size:A4 landscape;margin:0}html,body{margin:0;padding:0}body{display:flex;align-items:center;justify-content:center;min-height:100vh;background:#fff}img{width:100%;height:auto;display:block;max-width:1100px}</style>'+
 '</head><body><img decoding="async" src="'+dataUrl+'" alt="شهادة" onload="setTimeout(function(){window.print()},300)"></body></html>');
 w.document.close();
 return}
@@ -23556,6 +23848,7 @@ var userName=(typeof currentUser!=='undefined'&&currentUser&&currentUser.display
 var eligible=pct===100&&feScore>=70;
 var certDate=acCertDate();
 var bannerHTML='';
+if(eligible){setTimeout(acPaintCert,0);acFontsReady(acPaintCert)}
 if(pct<100){
 bannerHTML='<div class="acad-coming" style="margin-bottom:24px"><div class="acad-coming-ico">'+acIco('medal',30)+'</div><h4>أكمل الدورة للحصول على الشهادة</h4><p>لقد أكملت '+pct+'% من المحاضرات. أكمل باقي المحاضرات واجتز اختباراتها، ثم اجتز الاختبار النهائي الشامل للحصول على شهادة الإتمام.</p></div>'
 }else if(feScore<70){
@@ -23568,22 +23861,8 @@ bannerHTML+
 (eligible?
 '<div class="acad-cert-frame">'+
 '<div class="acad-cert-card">'+
-'<div class="acad-cert-watermark"><span>N</span></div>'+
-'<div class="acad-cert-row">'+
-'<div class="acad-cert-ribbon">'+ACAD_CERT_RIBBON_SVG+'</div>'+
-'<div class="acad-cert-main">'+
-'<div class="acad-cert-titles"><div>CERTIFICATE OF</div><div>'+acEsc(acCertCourseInfo(AC_CID).en)+'</div><div>NABTEX PLATFORM</div></div>'+
-'<div class="acad-cert-presented">This certificate is proudly presented to</div>'+
-'<div class="acad-cert-name" id="acad-cert-name" contenteditable="true" spellcheck="false" data-placeholder="Your Name" oninput="NAcademy.refreshCertQR()" onpaste="event.preventDefault();document.execCommand(\'insertText\',false,(event.clipboardData||window.clipboardData).getData(\'text\'))" onkeydown="if(event.key===\'Enter\'){event.preventDefault();this.blur()}" onblur="if(!this.textContent.trim())this.innerHTML=\'\'">'+(userName?acEsc(userName):'')+'</div>'+
-'<div class="acad-cert-completed">has successfully completed the '+acEsc(acCertCourseInfo(AC_CID).enFull)+' Course offered by Nabtex Platform.</div>'+
-'<div class="acad-cert-recognition">This certificate is awarded in recognition of the recipient\'s successful completion of the course and final examination, as well as their commitment to professional development in the field of agriculture.</div>'+
-'<div class="acad-cert-footer">'+
-'<div class="acad-cert-footer-col"><div class="acad-cert-footer-line"></div><div class="acad-cert-footer-label">Authorized Signature</div><div class="acad-cert-footer-value">Nabtex Platform</div></div>'+
-'<div class="acad-cert-footer-col"><div class="acad-cert-footer-line"></div><div class="acad-cert-footer-label">Date of Issue</div><div class="acad-cert-footer-value">'+certDate+'</div></div>'+
-'<div class="acad-cert-footer-qr" data-date="'+acEsc(certDate)+'"><div class="acad-cert-qr-box" id="acad-cert-qr">'+nbqrSvgString(nbCertVerifyUrl(userName||'Your Name',certDate,AC_CID))+'</div><div class="acad-cert-qr-cap">Scan to verify</div></div>'+
-'</div>'+
-'</div>'+
-'</div>'+
+'<canvas id="acad-cert-canvas" class="acad-cert-canvas" width="2200" height="1556" role="img" aria-label="Certificate of Completion — '+acEsc(acCertCourseInfo(AC_CID).enFull)+' — '+feScore+'%"></canvas>'+
+'<div class="acad-cert-name'+(acIsArabic(userName)?' is-ar':'')+'" id="acad-cert-name" contenteditable="true" spellcheck="false" aria-label="اسم صاحب الشهادة" oninput="NAcademy.refreshCertQR()" onfocus="NAcademy.refreshCertQR()" onpaste="event.preventDefault();document.execCommand(\'insertText\',false,(event.clipboardData||window.clipboardData).getData(\'text\'))" onkeydown="if(event.key===\'Enter\'){event.preventDefault();this.blur()}" onblur="if(!this.textContent.trim())this.innerHTML=\'\';NAcademy.refreshCertQR()">'+(userName?acEsc(userName):'')+'</div>'+
 '</div>'+
 '</div>'+
 '<div class="acad-cert-edit-hint">'+acIco('pencil',13)+' اضغط على الاسم في الشهادة لتعديله، ثم نزّلها أو شاركها</div>'+
@@ -23596,13 +23875,11 @@ bannerHTML+
 '</div>'}
 
 function acRefreshCertQR(){
-var nameEl=document.getElementById('acad-cert-name');
-var qrEl=document.getElementById('acad-cert-qr');
-if(!nameEl||!qrEl)return;
-var wrap=qrEl.closest('.acad-cert-footer-qr');
-var dt=wrap?wrap.getAttribute('data-date'):acCertDate();
-var nm=nameEl.textContent.trim()||'Your Name';
-try{qrEl.innerHTML=nbqrSvgString(nbCertVerifyUrl(nm,dt,AC_CID))}catch(e){}
+var el=document.getElementById('acad-cert-name');
+if(!el)return;
+el.classList.toggle('is-ar',acIsArabic(el.textContent));
+cancelAnimationFrame(acRefreshCertQR.raf);
+acRefreshCertQR.raf=requestAnimationFrame(acPaintCert)
 }
 
 /* ── Food Quality Lesson Content ───────────────────────────── */
