@@ -786,7 +786,7 @@ tasks:'<polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2
 award:'<circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>',
 wallet:'<path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/>'};
 function ic(n,z,c){return'<svg viewBox="0 0 24 24" width="'+z+'" height="'+z+'" fill="none" stroke="'+(c||'currentColor')+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;vertical-align:-2px">'+IP[n]+'</svg>'}
-function tt(n,x){return'<div class="nbxp-t">'+ic(n,15)+x+'</div>'}
+function tt(n,x){return'</section><section class="nbxp-sec"><div class="nbxp-t">'+ic(n,15)+x+'</div>'}
 function uid(){return(typeof currentUser!=='undefined'&&currentUser&&currentUser.uid)||null}
 function DB(){return(typeof db!=='undefined'&&db)||null}
 function sx(s){return String(s).replace(/[^\w-]/g,'_')}
@@ -963,16 +963,16 @@ return'<div class="nbxp-perf" style="display:flex;align-items:center;justify-con
 function view(w,lb){
 var d=dayN(),L=lvl(w.xp),cur=LV[L],nx=LV[L+1],same=w.dn===d,dx=same?w.dx:0,un=w.xp-w.spent,cr=Math.floor(un/CRED),rem=un%CRED,
 rk=0,gap='',i;for(i=0;i<lb.length;i++)if(lb[i].me){rk=i+1;if(i>0)gap=lb[i-1].v-lb[i].v;break}
-var st=(w.sd>=d-1)?w.st:0,h='<div class="nbxp" data-lv="'+L+'"><div class="nbxp-h"><div class="nbxp-lv">'+(L+1)+'</div><div class="nbxp-hm"><b>المستوى '+(L+1)+' — '+LVN[L]+'</b><span>'+w.xp+' XP'+(nx?' • التالي عند '+nx:' • أعلى مستوى')+'</span></div><div class="nbxp-rk">'+(rk?'#'+rk:'—')+'<small>ترتيبك</small></div></div>'+
+var st=(w.sd>=d-1)?w.st:0,h='<div class="nbxp" data-lv="'+L+'"><section class="nbxp-sec"><div class="nbxp-h"><div class="nbxp-lv">'+(L+1)+'</div><div class="nbxp-hm"><b>المستوى '+(L+1)+' — '+LVN[L]+'</b><span>'+w.xp+' XP'+(nx?' • التالي عند '+nx:' • أعلى مستوى')+'</span></div><div class="nbxp-rk">'+(rk?'#'+rk:'—')+'<small>ترتيبك</small></div></div>'+
 bar(nx?(w.xp-cur)/(nx-cur)*100:100)+'<div class="nbxp-sm"><span>'+(nx?'باقي '+(nx-w.xp)+' XP للمستوى التالي':'وصلت لأعلى مستوى')+'</span>'+(gap!==''?'<span>'+gap+' XP للمركز الأعلى</span>':'')+'</div>'+
 tt('cal','اليوم')+'<div class="nbxp-sm"><span>'+ic('bolt',13,'#d4a017')+' XP اليوم: <b>'+dx+' / '+CAP+'</b></span><span>'+ic('flame',13,'#e8590c')+' سلسلة التعلّم: <b>'+st+'</b> يوم</span></div>'+bar(dx/CAP*100)+perf(w,dx,same)+
 tt('tasks','المهام اليومية');
-Object.keys(MIS).forEach(function(m){var v=same?w[MIS[m][2]]:0,dn=v>=MIS[m][1];h+='<div class="nbxp-ms"><span class="'+(dn?'d':'p')+'">'+ic(dn?'check':'circle',17)+'</span><span>'+MIS[m][0]+' <small style="opacity:.65;font-weight:800">+'+MIS[m][3]+' XP</small></span><em>'+Math.min(v,MIS[m][1])+'/'+MIS[m][1]+'</em></div>'});
+Object.keys(MIS).forEach(function(m){var v=same?w[MIS[m][2]]:0,dn=v>=MIS[m][1];var tg=dn?'div':'button',at=dn?'':' type="button" onclick="showPage(\'academy\');window.scrollTo(0,0)"';h+='<'+tg+at+' class="nbxp-ms" style="--p:'+Math.min(100,v/MIS[m][1]*100)+'%"><span class="'+(dn?'d':'p')+'">'+ic(dn?'check':'circle',17)+'</span><span>'+MIS[m][0]+' <small style="opacity:.65;font-weight:800">+'+MIS[m][3]+' XP</small></span><em>'+Math.min(v,MIS[m][1])+'/'+MIS[m][1]+'</em></'+tg+'>'});
 h+=tt('chart','إحصائياتك')+'<div class="nbxp-g"><div class="nbxp-c">'+ic('cap',18)+'<b>'+w.cc+'</b><span>دورات مكتملة</span></div><div class="nbxp-c">'+ic('target',18)+'<b>'+w.qc+'</b><span>إجابات صحيحة</span></div><div class="nbxp-c">'+ic('chart',18)+'<b>'+(w.zc?Math.round(w.zs/w.zc)+'%':'—')+'</b><span>متوسط الاختبارات ('+w.zc+')</span></div><div class="nbxp-c">'+ic('flame',18,'#e8590c')+'<b>'+w.bs+'</b><span>أطول سلسلة • '+w.ld+' يوم تعلّم</span></div></div>'+
 tt('wallet','محفظة المكافآت')+'<div class="nbxp-w"><b>'+cr+' كريدت دورة + '+rem+' XP</b><div class="nbxp-sm"><span>1000 XP = 1 كريدت دورة (XP ليست نقداً)</span><span>'+rem+'/1000</span></div>'+bar(rem/CRED*100)+'<button class="nbxp-btn" id="nbxp-rd" '+(cr>0?'':'disabled')+' onclick="NBXP.pick()">'+ic('gift',14)+' استبدل كريدت بدورة</button><div id="nbxp-pk"></div></div>'+
 tt('award','الإنجازات')+'<div class="nbxp-ac">';
 Object.keys(ACH).forEach(function(a){h+='<span class="'+(w.ac.indexOf(a)>-1?'on':'')+'">'+ic(ACH[a][2],14)+ACH[a][1]+'</span>'});
-return h+'</div>'+tt('trophy','أعلى 15 متصدر')+'<div id="nbxp-pn">'+rows(lb)+'</div></div>'}
+return h+'</div>'+tt('trophy','أعلى 15 متصدر')+'<div id="nbxp-pn">'+rows(lb)+'</div></section></div>'}
 function rows(lb){
 if(!lb.length)return'<div class="nbxp-e">لا توجد بيانات بعد — ابدأ التعلّم لتظهر هنا</div>';
 return lb.slice(0,15).map(function(r,i){return'<div class="nbxp-r'+(i<3?' top t'+(i+1):'')+(r.me?' me':'')+'"><i>'+(i<3?ic('trophy',15,['#fff','#3a2400','#1b1f26'][i]):i+1)+'</i><span>'+acEsc(r.me?nm():r.nm)+(r.me?' (أنت)':'')+'</span><em>'+r.v+' XP</em></div>'}).join('')}
@@ -1246,31 +1246,42 @@ window.acPathLoadStatus=acPathLoadStatus;
 function acPathCss(){
 if(document.getElementById('acpp-css'))return;
 var st=document.createElement('style');st.id='acpp-css';
-st.textContent='.acpp{position:relative;overflow:hidden;margin:0 0 14px;padding:14px;border-radius:16px;direction:rtl;color:#10382b;border:1px solid transparent;background:linear-gradient(155deg,#fffefa 0%,#fbf8ee 55%,#eef6f0 100%) padding-box,linear-gradient(150deg,#d9b76f,#eadfc0 40%,#dce8df 70%,#d9b76f) border-box;box-shadow:0 10px 22px -16px rgba(16,56,43,.35),0 1px 3px rgba(16,56,43,.06)}'
-+'.acpp-h{display:flex;align-items:center;justify-content:space-between;gap:12px}.acpp-t{min-width:0}'
-+'.acpp-t b{display:block;font-size:15px;font-weight:800;line-height:1.55;color:#10382b}.acpp-t span{display:block;margin-top:2px;font-size:12px;line-height:1.7;color:#53685e}'
-+'.acpp-pr{flex-shrink:0;box-sizing:border-box;min-width:68px;padding:0 12px 0 0;border-right:1px solid rgba(166,126,44,.25);text-align:center;line-height:1.2}'
-+'.acpp-pr strong{display:block;font-size:27px;font-weight:900;font-variant-numeric:lining-nums tabular-nums;color:#8a681f}.acpp-pr small{display:block;font-size:11px;font-weight:700;color:#8a681f}.acpp-pr s{display:block;font-size:11px;color:#6d7b73}'
-+'.acpp-a{display:flex;gap:8px;margin-top:11px}'
-+'.acpp-buy{position:relative;overflow:hidden;flex:1;height:40px;border:0;border-radius:11px;background:linear-gradient(180deg,#2f7a59,#226044);color:#fff;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;box-shadow:0 7px 14px -9px rgba(34,96,68,.75),inset 0 1px 0 rgba(255,255,255,.18);transition:filter .2s,scale .15s}'
-+'.acpp-buy::after{content:\"\";position:absolute;top:0;bottom:0;left:0;width:35%;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);transform:translateX(-160%) skewX(-18deg);animation:nbSubSheen 4.5s ease-in-out infinite}'
-+'.acpp-buy:hover{filter:brightness(1.08)}.acpp-buy:active{scale:.98}'
-+'.acpp-buy:disabled{background:#eef1ec;color:#53685e;box-shadow:inset 0 0 0 1px #d8dfd6;filter:none;cursor:default}.acpp-buy:disabled::after{display:none}'
-+'.acpp button:focus-visible{outline:2px solid #8a681f;outline-offset:2px}'
-+'@media(prefers-reduced-motion:reduce){.acpp-buy::after{display:none}}';
+st.textContent=[
+'.acpp{position:relative;z-index:5;overflow:hidden;box-sizing:border-box;max-width:620px;margin:0 auto 14px;padding:13px 14px 14px;border-radius:18px;direction:rtl;color:#fff;background:linear-gradient(150deg,#154634 0%,#0a241a 100%);border:1px solid rgba(143,208,168,.22);box-shadow:0 14px 28px -16px rgba(8,40,28,.65)}',
+'.acpp-h{display:flex;align-items:center;justify-content:space-between;gap:10px}',
+'.acpp-t{font-size:15.5px;font-weight:800;line-height:1.55;color:#fff}',
+'.acpp-save{flex-shrink:0;padding:3px 10px;border-radius:20px;background:#e8b04a;color:#23180a;font-size:11px;font-weight:800;line-height:1.6}',
+'.acpp-f{display:flex;flex-wrap:wrap;gap:0 14px;margin-top:2px;font-size:11.5px;line-height:1.9;color:#cfe3d8}',
+'.acpp-f i{font-style:normal}.acpp-f i::before{content:\"✓ \";color:#7fd3a3;font-weight:900}',
+'.acpp-row{display:flex;align-items:center;gap:14px;margin-top:9px;padding-top:10px;border-top:1px solid rgba(255,255,255,.12)}',
+'.acpp-pr{flex-shrink:0;line-height:1.3}.acpp-pr div{display:flex;align-items:baseline;gap:5px}',
+'.acpp-pr strong{font-size:27px;font-weight:900;line-height:1.15;font-variant-numeric:lining-nums tabular-nums}.acpp-pr small{font-size:11.5px;font-weight:700}.acpp-pr s{margin-inline-start:4px;font-size:12px;color:rgba(255,255,255,.55)}',
+'.acpp-pr em{display:block;font-style:normal;font-size:10.5px;color:#9fc7b1}',
+'.acpp-buy{position:relative;overflow:hidden;flex:1;min-width:0;height:42px;border:0;border-radius:12px;background:#f3faf5;color:#10402b;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer;transition:filter .2s,scale .15s}',
+'.acpp-buy::after{content:\"\";position:absolute;top:0;bottom:0;left:0;width:35%;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(46,125,91,.2),transparent);transform:translateX(-160%) skewX(-18deg);animation:nbSubSheen 4.5s ease-in-out infinite}',
+'.acpp-buy:hover{filter:brightness(.96)}.acpp-buy:active{scale:.98}',
+'.acpp-buy:disabled{width:100%;background:rgba(255,255,255,.1);color:#cfe3d8;cursor:default;filter:none}.acpp-buy:disabled::after{display:none}',
+'.acpp-buy:focus-visible{outline:2px solid #e8b04a;outline-offset:2px}',
+'@media(prefers-reduced-motion:reduce){.acpp-buy::after{display:none}}',
+'/* الكارت متداخل مع رأس صفحة المسار (بس لما يكون فيه كارت) */',
+'#pg-academy .acad-hero.acd-path:has(+.acad-course-section .acpp-h){padding-bottom:42px!important}',
+'#pg-academy .acad-hero.acd-path+.acad-course-section:has(.acpp-h){padding-top:0!important}',
+'#pg-academy .acad-hero.acd-path+.acad-course-section .acpp{margin-top:-28px}'
+].join('');
 document.head.appendChild(st);
 }
 function acPathBoxBody(pid){
 var pr=window.acGetPathPrice(pid);if(!pr)return'<div id="acpp-'+pid+'"></div>';
 var u=_acPUid(),cs=(u&&_acPathSt[pid]&&_acPathSt[pid].u===u)?_acPathSt[pid].s:'none';
 var cnt=pr.n===1?'كورس واحد':(pr.n===2?'كورسان':(pr.n>=11?pr.n+' كورس':pr.n+' كورسات'));
-var h='<div class="acpp" id="acpp-'+pid+'" style="--pc:'+pr.color+'"><div class="acpp-h"><div class="acpp-t">';
-if(cs==='paid')return h+'<b>المسار مفعّل ✓</b><span>كل كورسات «'+pr.title+'» ('+cnt+') متاحة لك.</span></div></div></div>';
-if(cs==='pending')return h+'<b>طلب اشتراك المسار قيد المراجعة</b><span>هيتفعّل كل المسار فور التأكد من التحويل.</span></div></div><div class="acpp-a"><button class="acpp-buy" disabled>قيد المراجعة…</button></div></div>';
-return h+'<b>اشترك في المسار كامل</b><span>يفتح لك كل كورسات «'+pr.title+'» ('+cnt+') بدفعة واحدة.</span></div>'
-+'<div class="acpp-pr">'+(pr.old?'<s>'+pr.old+' جنيه</s>':'')+'<strong>'+pr.price+'</strong><small>جنيه</small></div></div>'
-+'<div class="acpp-a"><button class="acpp-buy" onclick="NAcademy.payPath(\''+pid+'\')">اشترك في المسار كامل</button>'
-+'</div></div>';
+var h='<div class="acpp" id="acpp-'+pid+'">';
+if(cs==='paid')return h+'<div class="acpp-h"><b class="acpp-t">المسار مفعّل ✓</b></div><div class="acpp-f"><span>كل كورسات «'+pr.title+'» ('+cnt+') متاحة لك.</span></div></div>';
+if(cs==='pending')return h+'<div class="acpp-h"><b class="acpp-t">طلب اشتراك المسار قيد المراجعة</b></div><div class="acpp-f"><span>هيتفعّل كل المسار فور التأكد من التحويل.</span></div><div class="acpp-row"><button class="acpp-buy" disabled>قيد المراجعة…</button></div></div>';
+var save=pr.old>pr.price?pr.old-pr.price:0,each=pr.n>1?pr.price/pr.n:0;
+return h+'<div class="acpp-h"><b class="acpp-t">المسار الكامل</b>'+(save?'<span class="acpp-save">وفّر '+save+' جنيه</span>':'')+'</div>'
++'<div class="acpp-f"><i>'+cnt+' بدفعة واحدة</i><i>شهادة إتمام لكل كورس</i></div>'
++'<div class="acpp-row"><div class="acpp-pr"><div><strong>'+pr.price+'</strong><small>جنيه</small>'+(save?'<s>'+pr.old+'</s>':'')+'</div>'+(each?'<em>'+(each%1?'حوالي ':'')+Math.round(each)+' جنيه للكورس</em>':'')+'</div>'
++'<button class="acpp-buy" onclick="NAcademy.payPath(\''+pid+'\')">اشترك في المسار</button></div></div>';
 }
 function acPathBoxHTML(pid){acPathCss();setTimeout(function(){acPathLoadStatus(pid)},0);return acPathBoxBody(pid)}
 function acPathPaint(pid){var el=document.getElementById('acpp-'+pid);if(el)el.outerHTML=acPathBoxBody(pid)}
